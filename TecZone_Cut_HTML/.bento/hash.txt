@@ -1,26 +1,27 @@
 Version=58
 LANGUAGE=EN
-Folders=110
-Pages=494
+Folders=109
+Pages=488
 UIXlate=False, DebugUIXlate=False, Language=EN
 
-contents.txt • 261717.121701
+contents.txt • 261206.111242
 Cuttingprogram.adoc • Cutting program
 index.adoc • Welcome to TecZone Cut
-manifest.txt • 262303.052354
+manifest.txt • 260928.010938
 Sheetprogram.adoc • Sheet program
 Sheetprogramprofiles.adoc • Sheet program profiles
 Basicsgeneral\Boosttechnology.adoc • Boost technology
-Basicsgeneral\contents.txt • 263804.113834
+Basicsgeneral\contents.txt • 261206.111242
 Basicsgeneral\Fileformatssupp.adoc • File formats
 Basicsgeneral\index.adoc • General
 Basicsgeneral\Mousegesturesan.adoc • Mouse and touch gestures
 Basicsgeneral\Multitouch.adoc • Multi-touch
-Basicsgeneral\Startingandexit.adoc • Start/exit TruTops Boost
+Basicsgeneral\Startingandexit.adoc • Start TruTops Boost
 Basicsgeneral\Supportedmachin.adoc • Supported machines
-ConfiguringmachinesD\contents.txt • 260617.110634
+ConfiguringmachinesD\contents.txt • 265506.025547
 ConfiguringmachinesD\index.adoc • Configure machines
 ConfiguringmachinesD\LaserrulesNamingther.adoc • Laser rules
+ConfiguringmachinesD\open.adoc • Data manager cut
 ConfiguringmachinesD\ProcessruleData.adoc • Process rule - Data: Parameter
 ConfiguringmachinesD\Technologytable.adoc • Technology table selection
 ConfiguringmachinesD\Technologytables.adoc • Technology tables
@@ -32,10 +33,10 @@ img\259448587__Web copy 2.svg
 img\259448587__Web copy 3.svg
 img\259448587__Web copy.svg
 img\259448587__Web.svg
-Loading\contents.txt • 261317.121337
+Loading\contents.txt • 261206.111242
 Loading\index.adoc • Loading
 Loading\TruLaserCenter7030L2.adoc • TruLaser Center 7030 (L26)
-NCfileofthesheetprog\contents.txt • 262211.032248
+NCfileofthesheetprog\contents.txt • 261206.111242
 NCfileofthesheetprog\CreatinganNCfileinTe.adoc • Create NC file in TecZone Cut
 NCfileofthesheetprog\Creatingchamfersandc.adoc • Chamfers and countersinks
 NCfileofthesheetprog\Displayingandpr.adoc • Display/process NC program
@@ -48,7 +49,7 @@ NCfileofthesheetprog\ToolCheckFormingHeig.adoc • Tool Check Forming Height
 NCfileofthesheetprog\UsingtheNCpostp.adoc • NC post-processing program
 Nestingsettings\contents.txt • 260925.120959
 Nestingsettings\index.adoc • Nesting settings
-Optimization\contents.txt • 261417.121405
+Optimization\contents.txt • 261206.111242
 Optimization\index.adoc • Optimization
 Optimization\Optimizationlevels.adoc • Optimization levels
 Optimization\Programmingrepositio.adoc • Programming repositioning
@@ -58,7 +59,7 @@ Palletizing\Changestackingm.adoc • Change stacking method
 Palletizing\Changingthepall.adoc • Change palletizing parameter
 Palletizing\Clearingcollisi.adoc • Clear collisions
 Palletizing\Combiningdiffer.adoc • Combine different stacks
-Palletizing\contents.txt • 262303.052354
+Palletizing\contents.txt • 261206.111242
 Palletizing\Draggingstackbe.adoc • Drag stack between pallets
 Palletizing\Graphicdisplay.adoc • Graphic display
 Palletizing\index.adoc • Palletizing
@@ -69,11 +70,11 @@ Palletizing\Palletizingparameter.adoc • Palletizing parameters
 Palletizing\Palletizingview.adoc • Palletizing view
 Palletizing\Processingastack.adoc • Processing a stack
 Palletizing\Repalletizingsh.adoc • Repalletize sheet by sheet
-Removal\contents.txt • 262303.052354
+Removal\contents.txt • 260928.010937
 Removal\index.adoc • Removal
 Removal\TruLaserCenter7030L2.adoc • TruLaser Center 7030 (L26): Removing sheet or parts
 Sheetlayout\Changingtheorderlist.adoc • Change the order list
-Sheetlayout\contents.txt • 262303.052354
+Sheetlayout\contents.txt • 260928.010937
 Sheetlayout\index.adoc • Sheet layout
 Sheetlayout\Parts.adoc • Parts
 Sheetlayout\Sheetlayouts.adoc • Sheet layouts
@@ -83,7 +84,7 @@ Specialmachines\contents.txt • 264618.114613
 Specialmachines\index.adoc • Special machines
 Specialmachines\ProgrammingtheT.adoc • TruLaser 8000 Coil Edition
 Specialmachines\Punchingmachin1.adoc • NC file parameters
-Technology\contents.txt • 265717.125722
+Technology\contents.txt • 261206.111242
 Technology\index.adoc • Technology
 Technology\Integratedflattening.adoc • Integrated flattening
 Technology\Punchingmachinesandp.adoc • Technology > Roller technology
@@ -91,7 +92,7 @@ Technology\Punchingmachinespunc.adoc • Technology > Compulsory sequence
 Technology\TechnologyRemainders.adoc • Technology > Remainder sheets
 TecZoneCutbasics\AdditionalEquipment.adoc • Additional equipment
 TecZoneCutbasics\Configuringatoo.adoc • Configure toolbars
-TecZoneCutbasics\contents.txt • 261317.111310
+TecZoneCutbasics\contents.txt • 261206.111242
 TecZoneCutbasics\Displayofclamps.adoc • Clamps and dead areas
 TecZoneCutbasics\index.adoc • TecZone Cut basics
 TecZoneCutbasics\Measurementunit.adoc • Measurement units
@@ -106,7 +107,7 @@ TecZoneCutbasics\TecZoneCutuseri.adoc • TecZone Cut user interface
 TecZoneCutbasics\Workingareasfor.adoc • Punch laser working range
 TecZoneCutbasics\WorkingRange.adoc • Working range setup
 TecZoneCutOrg\index.html
-Workflows\contents.txt • 261117.121108
+Workflows\contents.txt • 261206.111242
 Workflows\Creatingasheetp.adoc • Create sheet program profile
 Workflows\Creatingexecutingand.adoc • Create, release bending order
 Workflows\CreatingTwinLin.adoc • Create TwinLine processing
@@ -122,26 +123,24 @@ Workflows\Skeletonfreepro.adoc • Skeleton-free processing
 Workflows\Subsequentworks.adoc • Setup subsequent workstation
 Workflows\Usingprocessing.adoc • Use processing samples
 Basicsgeneral\Helpwhenproblemsaris\Analysispackage.adoc • Analysis package
-Basicsgeneral\Helpwhenproblemsaris\contents.txt • 263804.113834
+Basicsgeneral\Helpwhenproblemsaris\contents.txt • 260928.010937
 Basicsgeneral\Helpwhenproblemsaris\Errorscausesand.adoc • Errors, causes and solutions
 Basicsgeneral\Helpwhenproblemsaris\index.adoc • Help when problems arise
-ConfiguringmachinesD\ConfigureTruLaserCen\contents.txt • 260917.110921
+ConfiguringmachinesD\ConfigureTruLaserCen\contents.txt • 260928.010937
 ConfiguringmachinesD\ConfigureTruLaserCen\IdentificationAndRemoval.adoc • Part identification and part removal
-ConfiguringmachinesD\ConfigureTruLaserCen\index.adoc • TruLaser Center 7030 (L26)
-ConfiguringmachinesD\Configuringpunchingm\contents.txt • 263111.113115
-ConfiguringmachinesD\Configuringpunchingm\index.adoc • Punching / punch laser
-ConfiguringmachinesD\Configuringthe2Dlase\contents.txt • 263711.113750
-ConfiguringmachinesD\Configuringthe2Dlase\index.adoc • 2D laser machine
-ConfiguringmachinesD\Machinerulesforpunch\contents.txt • 265304.115318
-ConfiguringmachinesD\Machinerulesforpunch\index.adoc • Machine rules: punching / punch laser / L26
-ConfiguringmachinesD\Machinerulesforpunch\Managingvariable.adoc • Managing variables in the machine rules
-ConfiguringmachinesD\ProcessruleMachineMa\contents.txt • 265304.115318
-ConfiguringmachinesD\ProcessruleMachineMa\index.adoc • Machine rules: 2D laser machine
-ConfiguringmachinesD\ProcessruleMachineMa\Managingvariable.adoc • Managing variables in the machine rules
-ConfiguringmachinesD\ProcessruleSystemPro\contents.txt • 265304.115318
-ConfiguringmachinesD\ProcessruleSystemPro\index.adoc • System process rules
+ConfiguringmachinesD\ConfigureTruLaserCen\index.adoc • Configure TruLaserCenter 7030
+ConfiguringmachinesD\Configuringpunchingm\contents.txt • 260928.010937
+ConfiguringmachinesD\Configuringpunchingm\index.adoc • Configure Punching and Punch laser
+ConfiguringmachinesD\Configuringthe2Dlase\BasicMachineData.adoc • Basic machine data
+ConfiguringmachinesD\Configuringthe2Dlase\contents.txt • 261206.111242
+ConfiguringmachinesD\Configuringthe2Dlase\index.adoc • Configure2D laser machine
+ConfiguringmachinesD\Configuringthe2Dlase\MachineOptions.adoc • Machine options
+ConfiguringmachinesD\ProcessRuleMachine\contents.txt • 264606.114642
+ConfiguringmachinesD\ProcessRuleMachine\index.adoc • Process rule > Machine
+ConfiguringmachinesD\ProcessruleSystemPro\contents.txt • 260928.010937
+ConfiguringmachinesD\ProcessruleSystemPro\index.adoc • Process rule > System
 ConfiguringmachinesD\ProcessruleSystemPro\Managingvariable.adoc • Managing variables in the process rules
-Loading\2DlasermachinesLoadi\contents.txt • 262303.052354
+Loading\2DlasermachinesLoadi\contents.txt • 260928.010937
 Loading\2DlasermachinesLoadi\index.adoc • 2D laser machines
 Loading\2DlasermachinesLoadi\Sheetposition.adoc • Sheet position
 Loading\2DlasermachinesLoadi\Slats.adoc • Slats
@@ -149,7 +148,7 @@ Loading\img\689389323Web.gif
 Loading\img\689389323__Web.gif
 Loading\img\690316171Web.gif
 Loading\img\690316171__Web.gif
-Loading\Punchingmachinespunc\contents.txt • 262303.052354
+Loading\Punchingmachinespunc\contents.txt • 260928.010937
 Loading\Punchingmachinespunc\index.adoc • Punching / Punch laser machines
 NCfileofthesheetprog\img\1441923211Web.svg
 NCfileofthesheetprog\img\1441923211__Web.svg
@@ -168,32 +167,32 @@ Nestingsettings\NestingsettingsPalle\Palletizationca.adoc • Palletizing calcul
 Nestingsettings\NestingsettingsPalle\Palletizingpara.adoc • Palletizing parameters
 Nestingsettings\NestingsettingsPalle\Stackitem.adoc • Stack item
 Nestingsettings\NestingsettingsPalle\Strategy.adoc • Palletizing strategy
-Nestingsettings\NestingsettingsTechn\contents.txt • 262303.052354
+Nestingsettings\NestingsettingsTechn\contents.txt • 260928.010937
 Nestingsettings\NestingsettingsTechn\index.adoc • Technology parameters
-Optimization\Automaticoptimizatio\contents.txt • 262303.052354
+Optimization\Automaticoptimizatio\contents.txt • 260928.010937
 Optimization\Automaticoptimizatio\index.adoc • Automatic optimization
 Optimization\Automaticoptimizatio\TruLaserCenter7.adoc • TruLaser Center 7030 (L26)
-Optimization\Checkingmachining\contents.txt • 262303.052354
+Optimization\Checkingmachining\contents.txt • 260928.010937
 Optimization\Checkingmachining\index.adoc • Checking machining
-Optimization\Optimizeinteractivel\contents.txt • 262303.052354
+Optimization\Optimizeinteractivel\contents.txt • 260928.010937
 Optimization\Optimizeinteractivel\index.adoc • Optimize interactively
-Optimization\Punchingmachinepunch\contents.txt • 262303.052354
+Optimization\Punchingmachinepunch\contents.txt • 260928.010937
 Optimization\Punchingmachinepunch\Deletingapositi.adoc • Delete a positioning path
 Optimization\Punchingmachinepunch\index.adoc • Positioning path
 Optimization\Punchingmachinepunch\Punchingmachine.adoc • Punching / Punch laser machines
 Optimization\Punchingmachinepunch\TruLaserCenter7.adoc • TruLaser Center 7030 (L26)
 Optimization\Rearranging\2Dlasermachiner.adoc • 2D laser machine
-Optimization\Rearranging\contents.txt • 262303.052354
+Optimization\Rearranging\contents.txt • 260928.010937
 Optimization\Rearranging\index.adoc • Rearranging
 Optimization\Rearranging\Punchingmachinespunc.adoc • Punching machines, punch laser machines, TruLaser Center 7030 (L26)
 Palletizing\img\1442032651__Web.svg
 Palletizing\img\1442034571__Web.svg
 Palletizing\img\688317579__Web.gif
-Removal\2DlasermachineRemovi\contents.txt • 262303.052354
+Removal\2DlasermachineRemovi\contents.txt • 260928.010937
 Removal\2DlasermachineRemovi\index.adoc • 2D laser machine: Removing sheet or parts
 Removal\2DlasermachineRemovi\Showingpartswit.adoc • Showing parts without removal
 Removal\2DlasermachineRemovi\SortingGuideGra.adoc • Sorting Guide: Graphic part separation
-Removal\Punchingmachineorpun\contents.txt • 262303.052354
+Removal\Punchingmachineorpun\contents.txt • 260928.010937
 Removal\Punchingmachineorpun\index.adoc • Punching machine or punch laser machine: Removing sheets or parts
 Removal\TruLaserCenter7030L2\contents.txt • 264618.114612
 Removal\TruLaserCenter7030L2\index.adoc • TruLaser Center 7030 (L26): Removing sheet or parts
@@ -208,14 +207,14 @@ Sheetlayout\img\690043531Web.gif
 Sheetlayout\img\690043531__Web.gif
 Sheetlayout\img\690158219Web.gif
 Sheetlayout\img\690158219__Web.gif
-Sheetlayout\NestingsettingsNesti\contents.txt • 262303.052354
+Sheetlayout\NestingsettingsNesti\contents.txt • 260928.010937
 Sheetlayout\NestingsettingsNesti\index.adoc • Nesting parameters
 Sheetlayout\NestingsettingsNesti\Nestingparamet1.adoc • Tab Options
 Sheetlayout\NestingsettingsNesti\Nestingparamet2.adoc • Tab Part distances
 Sheetlayout\NestingsettingsNesti\Nestingparamet3.adoc • Tab technology
 Sheetlayout\NestingsettingsNesti\Nestingparamete.adoc • Tab Sheet data
 Sheetlayout\Processingsheetsofas\Addinganewsheet.adoc • Add a new sheet
-Sheetlayout\Processingsheetsofas\contents.txt • 262303.052354
+Sheetlayout\Processingsheetsofas\contents.txt • 260928.010937
 Sheetlayout\Processingsheetsofas\Importingasheet.adoc • Import a sheet layout
 Sheetlayout\Processingsheetsofas\index.adoc • Processing sheets
 Sheetlayout\Processingsheetsofas\Managingsheets.adoc • Manage sheets
@@ -223,10 +222,10 @@ Sheetlayout\Processingsheetsofas\Sheetdata.adoc • Sheet data
 Technology\img\1441882891__Web.svg
 Technology\img\259448587__Web.svg
 Technology\img\688542091__Web.gif
-Technology\NCcycle\contents.txt • 263910.013931
+Technology\NCcycle\contents.txt • 260928.010938
 Technology\NCcycle\index.adoc • NC cycle
 Technology\NCcycle\PastingNCtext.adoc • Pasting NC text
-Technology\Processingsample\contents.txt • 260210.030239
+Technology\Processingsample\contents.txt • 261206.111242
 Technology\Processingsample\Definingplaceho.adoc • Define placeholders for a complex processing
 Technology\Processingsample\Deletingprocessingsa.adoc • Delete processing samples from database
 Technology\Processingsample\Groupingprocessingsa.adoc • Group processing samples
@@ -235,11 +234,11 @@ Technology\Processingsample\Savingmachining.adoc • Save machining as processin
 Technology\Processingsample\SettingPresserfootpu.adoc • Set Presser foot punching mode
 Technology\Processingsample\Usingprocessingsampl.adoc • Using processing samples
 Technology\Processingsample\UsingTRUMPFproc.adoc • Using TRUMPF processing samples for threads
-Technology\TechnologyCreatingpr\contents.txt • 262408.032428
+Technology\TechnologyCreatingpr\contents.txt • 261206.111242
 Technology\TechnologyCreatingpr\index.adoc • Create manual processing
 Technology\TechnologyLasertechn\2Dlasermachines.adoc • Filtering rules
 Technology\TechnologyLasertechn\Changingrules.adoc • Changing rules
-Technology\TechnologyLasertechn\contents.txt • 261108.051115
+Technology\TechnologyLasertechn\contents.txt • 261206.111242
 Technology\TechnologyLasertechn\Copyingalaserte.adoc • Copying a LTT
 Technology\TechnologyLasertechn\index.adoc • LTT and rules
 Technology\TechnologyLasertechn\Selectlasertech.adoc • Select LTT and rules
@@ -251,26 +250,26 @@ Technology\TechnologyPartidenti\DialogPartident.adoc • Dialog Part identificat
 Technology\TechnologyPartidenti\index.adoc • Technology > Part identification
 Technology\TechnologyPartidenti\Movingapartiden.adoc • Move a part identification
 Technology\TechnologyPartidenti\Punchingmachine.adoc • Create a part identification manually
-Technology\TechnologyProcessing\contents.txt • 262908.032951
+Technology\TechnologyProcessing\contents.txt • 261206.111242
 Technology\TechnologyProcessing\index.adoc • Automated Processing
-Technology\TechnologyPunchingto\contents.txt • 263709.123729
+Technology\TechnologyPunchingto\contents.txt • 261206.111242
 Technology\TechnologyPunchingto\index.adoc • Punching tools
 Technology\TechnologyToolPath\2Dlasermachinesandpu.adoc • Tool path > Approaching
-Technology\TechnologyToolPath\contents.txt • 262517.012541
+Technology\TechnologyToolPath\contents.txt • 261206.111242
 Technology\TechnologyToolPath\index.adoc • Technology > Tool Path
 Technology\TechnologyToolPath\Pathcorrection.adoc • Tool path > Path correction
 Technology\TechnologyToolPath\Punchlasermachinesan.adoc • Tool path > Measuring point
 Technology\TechnologyToolPath\TechnologyToolpathMi.adoc • Tool path > Microweld
-TecZoneCutbasics\ColorsAndSymbols\2DLaserMachines.adoc • 2D Laser Machines
-TecZoneCutbasics\ColorsAndSymbols\contents.txt • 262303.052354
+TecZoneCutbasics\ColorsAndSymbols\2DLaserMachines.adoc • 2D Laser machines
+TecZoneCutbasics\ColorsAndSymbols\contents.txt • 260928.010938
 TecZoneCutbasics\ColorsAndSymbols\Index.adoc • Colors and symbols
-TecZoneCutbasics\ColorsAndSymbols\PunchLaserMachines.adoc • Punch machine/Punch laser machine
+TecZoneCutbasics\ColorsAndSymbols\PunchLaserMachines.adoc • Punching machine, Punch laser machine
 TecZoneCutbasics\img\689552139__Web.gif
 TecZoneCutbasics\img\690010507.gif
 TecZoneCutbasics\img\690122251__Web.gif
 TecZoneCutbasics\img\701809931__Web.gif
 TecZoneCutbasics\Views\2Dlasermachines.adoc • Highlight parts, part groups
-TecZoneCutbasics\Views\contents.txt • 262303.052354
+TecZoneCutbasics\Views\contents.txt • 260928.010938
 TecZoneCutbasics\Views\Highlightingpar.adoc • Highlight parts / contour sizes
 TecZoneCutbasics\Views\index.adoc • Views
 TecZoneCutbasics\Views\Information.adoc • Information
@@ -1194,7 +1193,7 @@ TecZoneCutOrg\en-US\78429648139.html
 TecZoneCutOrg\en-US\index.html
 TecZoneCutOrg\en-US\index_content.html
 TecZoneCutOrg\en-US\search.html
-Workflows\CreatePartIdentity\contents.txt • 262303.052354
+Workflows\CreatePartIdentity\contents.txt • 261206.111242
 Workflows\CreatePartIdentity\Creatingapartid.adoc • For punching machines
 Workflows\CreatePartIdentity\Creatingpartide.adoc • For 2D laser machines
 Workflows\CreatePartIdentity\index.adoc • Create part identification
@@ -1233,77 +1232,71 @@ Workflows\img\690079499__Web.gif
 Workflows\img\690113035__Web.gif
 Workflows\img\690237963__Web.gif
 Workflows\img\690239883__Web.gif
-ConfiguringmachinesD\ConfigureTruLaserCen\AutomationAandPalletizing\contents.txt • 262411.112428
+ConfiguringmachinesD\ConfigureTruLaserCen\AutomationAandPalletizing\contents.txt • 260928.010937
 ConfiguringmachinesD\ConfigureTruLaserCen\AutomationAandPalletizing\DialogAutomatio.adoc • System pallet types
 ConfiguringmachinesD\ConfigureTruLaserCen\AutomationAandPalletizing\DialogMachinesD.adoc • Unloading area (palletizing)
 ConfiguringmachinesD\ConfigureTruLaserCen\AutomationAandPalletizing\index.adoc • Automation and palletizing
 ConfiguringmachinesD\ConfigureTruLaserCen\AutomationAandPalletizing\SortMasterBoxLi.adoc • SortMaster Box Linear
-ConfiguringmachinesD\ConfigureTruLaserCen\MachineConfiguration\contents.txt • 262411.112428
+ConfiguringmachinesD\ConfigureTruLaserCen\MachineConfiguration\contents.txt • 260928.010937
 ConfiguringmachinesD\ConfigureTruLaserCen\MachineConfiguration\DialogMachines1.adoc • Automation components
 ConfiguringmachinesD\ConfigureTruLaserCen\MachineConfiguration\DialogMachinesA.adoc • Adapt dialog
 ConfiguringmachinesD\ConfigureTruLaserCen\MachineConfiguration\index.adoc • Machine configuration
 ConfiguringmachinesD\ConfigureTruLaserCen\MachineConfiguration\ParameterData7N.adoc • Data 7: NC output
-ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\contents.txt • 263111.113115
+ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\contents.txt • 260928.010937
 ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogAutomatio.adoc • Automation: System pallet types
 ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesAdaptG.adoc • GripMaster
 ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\index.adoc • Automation components
-ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\contents.txt • 265917.035934
+ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\contents.txt • 260928.010937
 ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\index.adoc • Clamps and machine options
-ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\TruPunch5000S12.adoc • TruPunch 5000 (S12): Retractable clamps
+ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\TruPunch5000S12.adoc • Retractable clamps
 ConfiguringmachinesD\Configuringpunchingm\MachineConfiguration\AdjustdialogPar.adoc • Adjust dialog: Parameters
-ConfiguringmachinesD\Configuringpunchingm\MachineConfiguration\contents.txt • 263111.113115
+ConfiguringmachinesD\Configuringpunchingm\MachineConfiguration\contents.txt • 260928.010937
 ConfiguringmachinesD\Configuringpunchingm\MachineConfiguration\DialogMachines1.adoc • Basic data
 ConfiguringmachinesD\Configuringpunchingm\MachineConfiguration\DialogMachines2.adoc • Tool system data
 ConfiguringmachinesD\Configuringpunchingm\MachineConfiguration\DialogMachinesA.adoc • Repositioning devices
 ConfiguringmachinesD\Configuringpunchingm\MachineConfiguration\index.adoc • Machine configuration
 ConfiguringmachinesD\Configuringpunchingm\MachineConfiguration\NCoutputparamet.adoc • NC output parameters
-ConfiguringmachinesD\Configuringpunchingm\RemovalAndUnloading\contents.txt • 263111.113115
+ConfiguringmachinesD\Configuringpunchingm\RemovalAndUnloading\contents.txt • 260928.010937
 ConfiguringmachinesD\Configuringpunchingm\RemovalAndUnloading\DialogMachinesD.adoc • Unloading area (palletizing)
 ConfiguringmachinesD\Configuringpunchingm\RemovalAndUnloading\index.adoc • Removal and unloading
 ConfiguringmachinesD\Configuringpunchingm\RemovalAndUnloading\Removalofsmallpartsa.adoc • Small parts: removal and sorting
 ConfiguringmachinesD\Configuringpunchingm\RemovalAndUnloading\TruMatic1000K07.adoc • TruMatic 1000 / TruPunch 1000: SortMaster Compact
 ConfiguringmachinesD\Configuringpunchingm\RemovalAndUnloading\UnloadingareaUn.adoc • Unloading area: Units
-ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\contents.txt • 263711.113750
+ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\contents.txt • 260928.010937
 ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\index.adoc • Automation and palletizing
 ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\Openingtheconfi.adoc • System pallet types
-ConfiguringmachinesD\Configuringthe2Dlase\BasicMachineData\contents.txt • 263711.113750
-ConfiguringmachinesD\Configuringthe2Dlase\BasicMachineData\DialogBasicdat1.adoc • Limit values
-ConfiguringmachinesD\Configuringthe2Dlase\BasicMachineData\DialogBasicdata.adoc • Dimensions
-ConfiguringmachinesD\Configuringthe2Dlase\BasicMachineData\DialogLaserdata.adoc • Laser data 3
-ConfiguringmachinesD\Configuringthe2Dlase\BasicMachineData\index.adoc • Basic machine data
-ConfiguringmachinesD\Configuringthe2Dlase\BasicMachineData\ProcessingNCout.adoc • NC output parameters
-ConfiguringmachinesD\Configuringthe2Dlase\MachineOptions\contents.txt • 263711.113750
-ConfiguringmachinesD\Configuringthe2Dlase\MachineOptions\DialogOptionsGe.adoc • Options: General
-ConfiguringmachinesD\Configuringthe2Dlase\MachineOptions\DialogOptionsTw.adoc • Options: Two head
-ConfiguringmachinesD\Configuringthe2Dlase\MachineOptions\Importingdatato.adoc • Importing data
-ConfiguringmachinesD\Configuringthe2Dlase\MachineOptions\index.adoc • Machine options
-ConfiguringmachinesD\Configuringthe2Dlase\MachineOptions\TRUMPFfunctions.adoc • TRUMPF functions
 ConfiguringmachinesD\Configuringthe2Dlase\WorkpieceAndProcessing\Configuringunlo.adoc • Configure unloading area
-ConfiguringmachinesD\Configuringthe2Dlase\WorkpieceAndProcessing\contents.txt • 263711.113750
+ConfiguringmachinesD\Configuringthe2Dlase\WorkpieceAndProcessing\contents.txt • 260928.010937
 ConfiguringmachinesD\Configuringthe2Dlase\WorkpieceAndProcessing\DialogBasicdataStops.adoc • Stops
 ConfiguringmachinesD\Configuringthe2Dlase\WorkpieceAndProcessing\DialogBasicdataWorkp.adoc • Workpiece support
 ConfiguringmachinesD\Configuringthe2Dlase\WorkpieceAndProcessing\index.adoc • Workpiece and processing
+ConfiguringmachinesD\ProcessRuleMachine\Machinerulesforpunch\contents.txt • 260928.010937
+ConfiguringmachinesD\ProcessRuleMachine\Machinerulesforpunch\index.adoc • Machine rules: Punching, Punch laser, L26
+ConfiguringmachinesD\ProcessRuleMachine\Machinerulesforpunch\Managingvariable.adoc • Managing variables in the machine rules
+ConfiguringmachinesD\ProcessRuleMachine\ProcessruleMachineMa\contents.txt • 260928.010937
+ConfiguringmachinesD\ProcessRuleMachine\ProcessruleMachineMa\index.adoc • Machine rules: 2D laser machine
+ConfiguringmachinesD\ProcessRuleMachine\ProcessruleMachineMa\Managingvariable.adoc • Managing variables in the machine rules
 Loading\Punchingmachinespunc\Loadingparameters\Adjustingtheloa.adoc • Adjust loading position
-Loading\Punchingmachinespunc\Loadingparameters\contents.txt • 262303.052354
+Loading\Punchingmachinespunc\Loadingparameters\contents.txt • 261206.111242
 Loading\Punchingmachinespunc\Loadingparameters\index.adoc • Loading parameters
 Loading\Punchingmachinespunc\Loadingparameters\LoadingwithShee.adoc • Loading with SheetMaster Compact (AS18)
 Loading\Punchingmachinespunc\Loadingparameters\Machineconfigur.adoc • Machine without SheetMaster
 Loading\Punchingmachinespunc\Loadingparameters\MachinewithShee.adoc • Machine with SheetMaster
 Loading\Punchingmachinespunc\Loadingparameters\Modifyingtheins.adoc • Modify insertion position
-Loading\Punchingmachinespunc\Machinespecific\contents.txt • 262303.052354
+Loading\Punchingmachinespunc\Machinespecific\contents.txt • 260928.010937
 Loading\Punchingmachinespunc\Machinespecific\index.adoc • Machine-specific loading functions
 Loading\Punchingmachinespunc\Machinespecific\TruMatic3000fib.adoc • Measuring material thickness with presser foot
 Loading\Punchingmachinespunc\Machinespecific\TruMatic7000onl.adoc • Bar 1
 Loading\Punchingmachinespunc\Machinespecific\TruPunch5000Tru.adoc • Release sheet tension
 Loading\Punchingmachinespunc\SheetMastercomponents\Changingthegrip.adoc • Changing the gripping unit
-Loading\Punchingmachinespunc\SheetMastercomponents\contents.txt • 262303.052354
+Loading\Punchingmachinespunc\SheetMastercomponents\contents.txt • 261206.111242
 Loading\Punchingmachinespunc\SheetMastercomponents\index.adoc • SheetMaster components
 Loading\Punchingmachinespunc\SheetMastercomponents\Movingclamps.adoc • Moving clamps
 Loading\Punchingmachinespunc\SheetMastercomponents\SheetMasterCarr.adoc • Carrier suction cup
 Loading\Punchingmachinespunc\SheetMastercomponents\SheetMasterPivo.adoc • Pivot suction cup
 Nestingsettings\NestingsettingsTechn\Shared\Automaticproces.adoc • Automatic processing
 Nestingsettings\NestingsettingsTechn\Shared\CheckTruMaticTr.adoc • Check
-Nestingsettings\NestingsettingsTechn\Shared\contents.txt • 262303.052354
+Nestingsettings\NestingsettingsTechn\Shared\contents.txt • 260928.010937
 Nestingsettings\NestingsettingsTechn\Shared\index.adoc • TruMatic, TruPunch, TruLaser Center
 Nestingsettings\NestingsettingsTechn\Shared\NCparametersTr1.adoc • NC parameters
 Nestingsettings\NestingsettingsTechn\Shared\OptimizeTruMati.adoc • Optimization settings
@@ -1311,7 +1304,7 @@ Nestingsettings\NestingsettingsTechn\Shared\RemovalTruMatic.adoc • Removal
 Nestingsettings\NestingsettingsTechn\Shared\ScrapcuttingTru.adoc • Scrap cutting
 Nestingsettings\NestingsettingsTechn\Shared\ToolsTruMaticTr.adoc • Tools
 Nestingsettings\NestingsettingsTechn\TruLaser\2-headAndOptimiz.adoc • 2-head processing & Optimization
-Nestingsettings\NestingsettingsTechn\TruLaser\contents.txt • 262303.052354
+Nestingsettings\NestingsettingsTechn\TruLaser\contents.txt • 261206.111242
 Nestingsettings\NestingsettingsTechn\TruLaser\index.adoc • TruLaser
 Nestingsettings\NestingsettingsTechn\TruLaser\NCparametersTru.adoc • NC parameters
 Nestingsettings\NestingsettingsTechn\TruLaser\RepositioningTr.adoc • Repositioning
@@ -1322,42 +1315,42 @@ Nestingsettings\NestingsettingsTechn\TruLaser\UnloadingTruLa1.adoc • SortMaste
 Nestingsettings\NestingsettingsTechn\TruLaser\UnloadingTruLas.adoc • LiftMaster unloading
 Optimization\Automaticoptimizatio\2DLaserMachines\2Dlasermachine1.adoc • Start the automatic optimization
 Optimization\Automaticoptimizatio\2DLaserMachines\2Dlasermachines.adoc • Parameters
-Optimization\Automaticoptimizatio\2DLaserMachines\contents.txt • 262303.052354
+Optimization\Automaticoptimizatio\2DLaserMachines\contents.txt • 260928.010937
 Optimization\Automaticoptimizatio\2DLaserMachines\index.adoc • 2D laser machines
-Optimization\Automaticoptimizatio\PunchingAndPunchLaserMachines\contents.txt • 262303.052354
+Optimization\Automaticoptimizatio\PunchingAndPunchLaserMachines\contents.txt • 260928.010937
 Optimization\Automaticoptimizatio\PunchingAndPunchLaserMachines\index.adoc • Punching and punch laser machines
 Optimization\Automaticoptimizatio\PunchingAndPunchLaserMachines\Punchingmachin1.adoc • Starting automatic optimization
 Optimization\Automaticoptimizatio\PunchingAndPunchLaserMachines\Punchingmachine.adoc • Parameter Processing optimization
 Optimization\Checkingmachining\2DLaserMachines\2Dlasermachine1.adoc • Performing a collision check
 Optimization\Checkingmachining\2DLaserMachines\2Dlasermachine2.adoc • Displaying a collision log
 Optimization\Checkingmachining\2DLaserMachines\2Dlasermachines.adoc • Collision check
-Optimization\Checkingmachining\2DLaserMachines\contents.txt • 262303.052354
+Optimization\Checkingmachining\2DLaserMachines\contents.txt • 260928.010937
 Optimization\Checkingmachining\2DLaserMachines\index.adoc • 2D laser machines, TruLaser Center 7030 (L26)
-Optimization\Checkingmachining\PunchingAndPunchLaserMachines\contents.txt • 262303.052354
+Optimization\Checkingmachining\PunchingAndPunchLaserMachines\contents.txt • 260928.010937
 Optimization\Checkingmachining\PunchingAndPunchLaserMachines\index.adoc • Punching machines and punch laser machines
 Optimization\Checkingmachining\PunchingAndPunchLaserMachines\Punchingmachin1.adoc • Automatic testing
 Optimization\Checkingmachining\PunchingAndPunchLaserMachines\Punchingmachine.adoc • Starting a check cycle manually
 Optimization\Optimizeinteractivel\2DLaserMachines\2Dlasermachine1.adoc • Chang the order interactively
 Optimization\Optimizeinteractivel\2DLaserMachines\2Dlasermachines.adoc • Parameters: Change the order interactively
-Optimization\Optimizeinteractivel\2DLaserMachines\contents.txt • 262303.052354
+Optimization\Optimizeinteractivel\2DLaserMachines\contents.txt • 261206.111242
 Optimization\Optimizeinteractivel\2DLaserMachines\index.adoc • 2D Laser Machines
-Optimization\Optimizeinteractivel\PunchingAndPunchLaserMachines\contents.txt • 262303.052354
+Optimization\Optimizeinteractivel\PunchingAndPunchLaserMachines\contents.txt • 260928.010937
 Optimization\Optimizeinteractivel\PunchingAndPunchLaserMachines\Definingthetool.adoc • Define the tool sequence
 Optimization\Optimizeinteractivel\PunchingAndPunchLaserMachines\index.adoc • Punching / Punch laser machines
 Optimization\Punchingmachinepunch\2DLaserMachines\2Dlasermachine1.adoc • Create a positioning path automatically
 Optimization\Punchingmachinepunch\2DLaserMachines\2Dlasermachine2.adoc • Change a positioning path manually
 Optimization\Punchingmachinepunch\2DLaserMachines\2Dlasermachines.adoc • Positioning path
-Optimization\Punchingmachinepunch\2DLaserMachines\contents.txt • 262303.052354
+Optimization\Punchingmachinepunch\2DLaserMachines\contents.txt • 260928.010937
 Optimization\Punchingmachinepunch\2DLaserMachines\index.adoc • 2D laser machines
 Removal\2DlasermachineRemovi\Automaticcalculation\Automaticcalcul.adoc • General
-Removal\2DlasermachineRemovi\Automaticcalculation\contents.txt • 262303.052354
+Removal\2DlasermachineRemovi\Automaticcalculation\contents.txt • 260928.010937
 Removal\2DlasermachineRemovi\Automaticcalculation\index.adoc • Automatic calculation of part removal
 Removal\2DlasermachineRemovi\Automaticcalculation\LiftMasterSortL.adoc • Machine specific
-Removal\2DlasermachineRemovi\Partremoval\contents.txt • 262303.052354
+Removal\2DlasermachineRemovi\Partremoval\contents.txt • 260928.010937
 Removal\2DlasermachineRemovi\Partremoval\index.adoc • Part removal
 Removal\2DlasermachineRemovi\Partremoval\LiftMasterSortremova.adoc • LiftMaster Sort removal
 Removal\2DlasermachineRemovi\Partremoval\SortMasterremoval.adoc • SortMaster removal
-Removal\2DlasermachineRemovi\Sheetremoval\contents.txt • 262303.052354
+Removal\2DlasermachineRemovi\Sheetremoval\contents.txt • 261206.111242
 Removal\2DlasermachineRemovi\Sheetremoval\index.adoc • Sheet removal
 Removal\2DlasermachineRemovi\Sheetremoval\LiftMasterremov.adoc • LiftMaster removal
 Removal\2DlasermachineRemovi\Sheetremoval\LiftMasterStore.adoc • LiftMaster Store removal
@@ -1366,29 +1359,29 @@ Removal\Punchingmachineorpun\img\1441894411Web.svg
 Removal\Punchingmachineorpun\img\1441930891Web.svg
 Removal\Punchingmachineorpun\img\259448587Web.svg
 Removal\Punchingmachineorpun\img\259448587__Web.svg
-Removal\Punchingmachineorpun\MachineSpecificRemoval\contents.txt • 262303.052354
+Removal\Punchingmachineorpun\MachineSpecificRemoval\contents.txt • 260928.010937
 Removal\Punchingmachineorpun\MachineSpecificRemoval\index.adoc • Machine-specific removal
 Removal\Punchingmachineorpun\MachineSpecificRemoval\JFYTAPMautomati.adoc • JFY T-APM automation devices: Removal
 Removal\Punchingmachineorpun\MachineSpecificRemoval\TruMatic7000FinalCut.adoc • TruMatic 7000: FinalCut
 Removal\Punchingmachineorpun\ManagingRemoval\Changingremoval.adoc • Change removal
-Removal\Punchingmachineorpun\ManagingRemoval\contents.txt • 262303.052354
+Removal\Punchingmachineorpun\ManagingRemoval\contents.txt • 260928.010937
 Removal\Punchingmachineorpun\ManagingRemoval\Deletingaremova.adoc • Delete a removal
 Removal\Punchingmachineorpun\ManagingRemoval\index.adoc • Manage removal
-Removal\Punchingmachineorpun\ManualAndSpecialRemoval\contents.txt • 262303.052354
+Removal\Punchingmachineorpun\ManualAndSpecialRemoval\contents.txt • 260928.010937
 Removal\Punchingmachineorpun\ManualAndSpecialRemoval\index.adoc • Manual and special removal
 Removal\Punchingmachineorpun\ManualAndSpecialRemoval\Manualremoval.adoc • Manual removal
 Removal\Punchingmachineorpun\ManualAndSpecialRemoval\TruPunch1000S05TruPu.adoc • Remainder strips
 Removal\Punchingmachineorpun\ManualAndSpecialRemoval\TruPunch1000TruPunch.adoc • Clamping and rotating
-Removal\Punchingmachineorpun\PartAndScrapRemoval\contents.txt • 262303.052354
+Removal\Punchingmachineorpun\PartAndScrapRemoval\contents.txt • 260928.010937
 Removal\Punchingmachineorpun\PartAndScrapRemoval\index.adoc • Part and scrap removal
 Removal\Punchingmachineorpun\PartAndScrapRemoval\Removalofpartsusingt.adoc • Removal of parts using the ejector tool
 Removal\Punchingmachineorpun\PartAndScrapRemoval\Removalofpartsviapar.adoc • Removal of parts via part removal flap or part chute
-Removal\Punchingmachineorpun\SheetMaster\contents.txt • 265917.095907
+Removal\Punchingmachineorpun\SheetMaster\contents.txt • 260928.010937
 Removal\Punchingmachineorpun\SheetMaster\index.adoc • SheetMaster removal
 Removal\Punchingmachineorpun\SheetMaster\SheetMasterandGripMa.adoc • SheetMaster and GripMaster
 Removal\Punchingmachineorpun\SheetMaster\SheetMasterCom1.adoc • SheetMaster Compact
 Removal\Punchingmachineorpun\SheetMaster\TruMatic5000K11orTru.adoc • TruMatic 5000 (K11) or TruPunch 3000 (S20) with SheetMaster (AK09)
-Removal\Punchingmachineorpun\SortMaster\contents.txt • 262303.052354
+Removal\Punchingmachineorpun\SortMaster\contents.txt • 260928.010937
 Removal\Punchingmachineorpun\SortMaster\index.adoc • SortMaster removal
 Removal\Punchingmachineorpun\SortMaster\Optimizingconta.adoc • Optimize container arrangement
 Removal\Punchingmachineorpun\SortMaster\TruMatic1000K07TruMa.adoc • SortMaster Compact removal
@@ -1415,11 +1408,11 @@ Sheetlayout\NestingsettingsNesti\img\259448587__Web.svg
 Sheetlayout\Processingsheetsofas\img\259448587__Web.svg
 Sheetlayout\Processingsheetsofas\img\318709003__Web.svg
 Technology\NCcycle\2DLaserMachines\2Dlasermachines.adoc • Inserting saved NC cycle
-Technology\NCcycle\2DLaserMachines\contents.txt • 263910.013931
+Technology\NCcycle\2DLaserMachines\contents.txt • 260928.010938
 Technology\NCcycle\2DLaserMachines\Deletinga2Dlasermach.adoc • Delete a 2D laser machine NC cycle
 Technology\NCcycle\2DLaserMachines\index.adoc • 2D laser machines: NC cycle
 Technology\NCcycle\img\1441859851__Web.svg
-Technology\NCcycle\PunchingMachines\contents.txt • 263910.013931
+Technology\NCcycle\PunchingMachines\contents.txt • 261206.111242
 Technology\NCcycle\PunchingMachines\index.adoc • Punching machines and punch laser machines: NC cycle
 Technology\NCcycle\PunchingMachines\Punchingmachin1.adoc • Calibrating sheet thickness
 Technology\NCcycle\PunchingMachines\Punchingmachin2.adoc • Switch flap
@@ -1427,14 +1420,14 @@ Technology\NCcycle\PunchingMachines\Punchingmachin3.adoc • Deleting NC cycle
 Technology\NCcycle\PunchingMachines\Punchingmachine.adoc • Die spray lubrication
 Technology\NCcycle\PunchingMachines\TruPunch5000Retracta.adoc • Retractable clamps
 Technology\TechnologyCreatingpr\AdvancedProcessing\2headprocessing.adoc • 2-head processing
-Technology\TechnologyCreatingpr\AdvancedProcessing\contents.txt • 260808.100837
+Technology\TechnologyCreatingpr\AdvancedProcessing\contents.txt • 260928.010938
 Technology\TechnologyCreatingpr\AdvancedProcessing\index.adoc • Advanced processing
 Technology\TechnologyCreatingpr\img\1441859851__Web.svg
 Technology\TechnologyCreatingpr\img\259448587__Web.svg
 Technology\TechnologyCreatingpr\img\688784139__Web.gif
 Technology\TechnologyCreatingpr\img\689456395__Web.gif
 Technology\TechnologyCreatingpr\LaserAndMachineSettings\2DlasermachinesMachi.adoc • Machine-dependent parameters
-Technology\TechnologyCreatingpr\LaserAndMachineSettings\contents.txt • 260808.100837
+Technology\TechnologyCreatingpr\LaserAndMachineSettings\contents.txt • 261206.111242
 Technology\TechnologyCreatingpr\LaserAndMachineSettings\CoolLineoption.adoc • CoolLine (option)
 Technology\TechnologyCreatingpr\LaserAndMachineSettings\FlyLine.adoc • FlyLine
 Technology\TechnologyCreatingpr\LaserAndMachineSettings\index.adoc • Laser and machine settings
@@ -1442,24 +1435,24 @@ Technology\TechnologyCreatingpr\LaserAndMachineSettings\Punchlasermachi.adoc •
 Technology\TechnologyCreatingpr\LaserAndMachineSettings\PunchlasermachinesSe.adoc • Setting the cutting start
 Technology\TechnologyCreatingpr\ManualProcessing\2DlasermachinesCreat.adoc • 2D laser machines
 Technology\TechnologyCreatingpr\ManualProcessing\Applyingthetool.adoc • Apply tool cutting edge to the element
-Technology\TechnologyCreatingpr\ManualProcessing\contents.txt • 260808.100837
+Technology\TechnologyCreatingpr\ManualProcessing\contents.txt • 261206.111242
 Technology\TechnologyCreatingpr\ManualProcessing\index.adoc • Manual processing
 Technology\TechnologyCreatingpr\ManualProcessing\Movingapart.adoc • Moving a part
 Technology\TechnologyCreatingpr\ManualProcessing\Processingoncontour.adoc • Processing on contour
 Technology\TechnologyCreatingpr\ManualProcessing\Punchingmachine.adoc • Punching, punch laser
 Technology\TechnologyCreatingpr\ManualProcessing\TruLaserCenter7.adoc • TruLaser Center 7030 (L26)
 Technology\TechnologyCreatingpr\PunchingTechnologies\2Dlasermachinespunch.adoc • TwinLine processing
-Technology\TechnologyCreatingpr\PunchingTechnologies\contents.txt • 261911.011953
+Technology\TechnologyCreatingpr\PunchingTechnologies\contents.txt • 261206.111242
 Technology\TechnologyCreatingpr\PunchingTechnologies\index.adoc • Punching technologies
 Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachine.adoc • Cut to pieces
 Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinesandp.adoc • Nibble processing
-Technology\TechnologyCreatingpr\SheetAndScrap\contents.txt • 260808.100837
+Technology\TechnologyCreatingpr\SheetAndScrap\contents.txt • 261206.111242
 Technology\TechnologyCreatingpr\SheetAndScrap\Cuttingupscrap.adoc • Cutting up scrap
 Technology\TechnologyCreatingpr\SheetAndScrap\index.adoc • Sheet and scrap
 Technology\TechnologyCreatingpr\SheetAndScrap\Sheetcuts.adoc • Sheet cuts
 Technology\TechnologyCreatingpr\TransferAndEdit\Adaptingsheetsi.adoc • Adapt sheet size to part size
 Technology\TechnologyCreatingpr\TransferAndEdit\Changingthetech.adoc • Change technology parameters
-Technology\TechnologyCreatingpr\TransferAndEdit\contents.txt • 260808.100837
+Technology\TechnologyCreatingpr\TransferAndEdit\contents.txt • 260928.010938
 Technology\TechnologyCreatingpr\TransferAndEdit\Creatingablanksheets.adoc • Create a blank
 Technology\TechnologyCreatingpr\TransferAndEdit\index.adoc • Transfer and edit
 Technology\TechnologyCreatingpr\TransferAndEdit\Transferringpr1.adoc • Transfer processing to a part sample
@@ -1467,22 +1460,22 @@ Technology\TechnologyCreatingpr\TransferAndEdit\Transferringpro.adoc • Transfe
 Technology\TechnologyLasertechn\img\259448587__Web.svg
 Technology\TechnologyProcessing\AutomaticProcessing\Automaticallyp1.adoc • Automatic processing of a sheet or cutting program
 Technology\TechnologyProcessing\AutomaticProcessing\Automaticallypr.adoc • Automatic processing of a sheet or cutting program
-Technology\TechnologyProcessing\AutomaticProcessing\contents.txt • 264108.034145
+Technology\TechnologyProcessing\AutomaticProcessing\contents.txt • 260928.010938
 Technology\TechnologyProcessing\AutomaticProcessing\index.adoc • Automatic processing
 Technology\TechnologyProcessing\AutomaticProcessing\Punchingmachin1.adoc • Automatic processing of selected elements
-Technology\TechnologyProcessing\CopyingProcessing\contents.txt • 264208.034214
+Technology\TechnologyProcessing\CopyingProcessing\contents.txt • 261206.111242
 Technology\TechnologyProcessing\CopyingProcessing\Copyprocessing.adoc • Copy processing
 Technology\TechnologyProcessing\CopyingProcessing\Generatecopypro.adoc • Generate copy processing
 Technology\TechnologyProcessing\CopyingProcessing\index.adoc • Copying processing
 Technology\TechnologyProcessing\CopyingProcessing\Punchingmachin7.adoc • Freely copy processing
 Technology\TechnologyProcessing\CopyingProcessing\Punchingmachine.adoc • Make multiple copies of single strokes and rows of holes
-Technology\TechnologyProcessing\DeletingProcessing\contents.txt • 264416.124448
+Technology\TechnologyProcessing\DeletingProcessing\contents.txt • 260928.010938
 Technology\TechnologyProcessing\DeletingProcessing\Deletingprocess.adoc • Deleting processings of the active tool
 Technology\TechnologyProcessing\DeletingProcessing\index.adoc • Delete processing
 Technology\TechnologyProcessing\img\612151307__Web.svg
 Technology\TechnologyProcessing\img\689227019__Web.gif
 Technology\TechnologyProcessing\img\689360651__Web.gif
-Technology\TechnologyProcessing\MovingAndEditing\contents.txt • 264208.034214
+Technology\TechnologyProcessing\MovingAndEditing\contents.txt • 261206.111242
 Technology\TechnologyProcessing\MovingAndEditing\index.adoc • Move and edit processing
 Technology\TechnologyProcessing\MovingAndEditing\Invertprocessin.adoc • Invert processing
 Technology\TechnologyProcessing\MovingAndEditing\Movingaprocessi.adoc • Move processing with reference to geometry
@@ -1496,31 +1489,31 @@ Technology\TechnologyProcessing\ProcessingParameters\2Dlasermachine22.adoc • 2
 Technology\TechnologyProcessing\ProcessingParameters\2Dlasermachines.adoc • 2D laser machines: Locking processing
 Technology\TechnologyProcessing\ProcessingParameters\2Dlasermachines1.adoc • 2D laser machines: Processing unprocessed parts
 Technology\TechnologyProcessing\ProcessingParameters\Activatingpunch.adoc • Activating punching tool
-Technology\TechnologyProcessing\ProcessingParameters\contents.txt • 264208.034214
+Technology\TechnologyProcessing\ProcessingParameters\contents.txt • 261206.111242
 Technology\TechnologyProcessing\ProcessingParameters\index.adoc • Processing parameters
 Technology\TechnologyProcessing\ProcessingParameters\Processingconto3.adoc • Processing contours changed In TecZone Design
 Technology\TechnologyProcessing\ProcessingParameters\Punchingmachin4.adoc • Punching machines and punch laser machines: Changing tool parameters
 Technology\TechnologyProcessing\ProcessingParameters\Punchingmachin5.adoc • Punching machines and punch laser machines: Replacing a tool
-Technology\TechnologyProcessing\PunchingAndLaserProcessing\contents.txt • 264208.034214
+Technology\TechnologyProcessing\PunchingAndLaserProcessing\contents.txt • 260928.010938
 Technology\TechnologyProcessing\PunchingAndLaserProcessing\index.adoc • Punching and laser processing
 Technology\TechnologyProcessing\PunchingAndLaserProcessing\Punchingmachin1.adoc • Punching machines and punch laser machines: Extending single holes into nibbling paths
 Technology\TechnologyProcessing\PunchingAndLaserProcessing\Punchingmachin2.adoc • Punching machines and punch laser machines: Rotating the processing around the anchor point
 Technology\TechnologyProcessing\PunchingAndLaserProcessing\Punchingmachin3.adoc • Punching machines and punch laser machines: Rotating the processing with the mouse wheel
 Technology\TechnologyProcessing\PunchingAndLaserProcessing\Punchlasermach1.adoc • Punch laser machines and TruLaser Center 7030 (L26): Stretching laser processing
 Technology\TechnologyProcessing\PunchingAndLaserProcessing\Punchlasermachi.adoc • Punch laser machines and TruLaser Center 7030 (L26): Connecting processing
-Technology\TechnologyProcessing\ViewingProcessing\contents.txt • 264208.034214
+Technology\TechnologyProcessing\ViewingProcessing\contents.txt • 260928.010938
 Technology\TechnologyProcessing\ViewingProcessing\Displayinginfor.adoc • Displaying information
 Technology\TechnologyProcessing\ViewingProcessing\index.adoc • Viewing processing
 Technology\TechnologyProcessing\ViewingProcessing\Showinginformat.adoc • Showing information for a contour
 Technology\TechnologyPunchingto\img\1441859851__Web.svg
 Technology\TechnologyPunchingto\img\259448587__Web.svg
-Technology\TechnologyPunchingto\ToolCreationAndImport\contents.txt • 263709.123729
+Technology\TechnologyPunchingto\ToolCreationAndImport\contents.txt • 260928.010938
 Technology\TechnologyPunchingto\ToolCreationAndImport\Creatingapunchingtoo.adoc • Create a punching tool
 Technology\TechnologyPunchingto\ToolCreationAndImport\Importingpunchingtoo.adoc • Import punching tool data
 Technology\TechnologyPunchingto\ToolCreationAndImport\index.adoc • Tool creation and import
 Technology\TechnologyPunchingto\ToolTypesAndSpecialTools\Calibrationtool.adoc • Calibration tool with adaptive stroke calibration
 Technology\TechnologyPunchingto\ToolTypesAndSpecialTools\Configuringasiz.adoc • Configure a size 5 slitting die
-Technology\TechnologyPunchingto\ToolTypesAndSpecialTools\contents.txt • 263709.123729
+Technology\TechnologyPunchingto\ToolTypesAndSpecialTools\contents.txt • 261206.111242
 Technology\TechnologyPunchingto\ToolTypesAndSpecialTools\Displayingthedr.adoc • Display the drawing of a formed section
 Technology\TechnologyPunchingto\ToolTypesAndSpecialTools\index.adoc • Tool types and special tools
 Technology\TechnologyPunchingto\ToolTypesAndSpecialTools\MultiBendSettin.adoc • MultiBend: Set the angle of a formed section
@@ -1531,7 +1524,7 @@ Technology\TechnologyPunchingto\ToolTypesAndSpecialTools\Rollercuttingto.adoc �
 Technology\TechnologyPunchingto\ToolTypesAndSpecialTools\Rolleroffsettin.adoc • Roller offsetting tool
 Technology\TechnologyPunchingto\ToolTypesAndSpecialTools\Tappingtool.adoc • Tapping tool
 Technology\TechnologyPunchingto\ToolTypesAndSpecialTools\TRUMPFstandardp.adoc • TRUMPF standard punching tool set
-Technology\TechnologyPunchingto\ToolUseAndManagement\contents.txt • 263709.123729
+Technology\TechnologyPunchingto\ToolUseAndManagement\contents.txt • 261206.111242
 Technology\TechnologyPunchingto\ToolUseAndManagement\Definingparamet.adoc • Define parameters for used tools
 Technology\TechnologyPunchingto\ToolUseAndManagement\Deletingapunchi.adoc • Delete a punching tool
 Technology\TechnologyPunchingto\ToolUseAndManagement\Enablingdisabli.adoc • Enable/disable the punching tool
@@ -1541,26 +1534,26 @@ Technology\TechnologyPunchingto\ToolUseAndManagement\Selectingasheet.adoc • Se
 Technology\TechnologyPunchingto\ToolUseAndManagement\Toollistforpunchingt.adoc • Tool list for punching tools
 Technology\TechnologyPunchingto\ToolUseAndManagement\Usingapunchingtool.adoc • Using a punching tool
 Technology\TechnologyToolPath\2Dlasermachinespunch\2DContour.adoc • 2D laser machine
-Technology\TechnologyToolPath\2Dlasermachinespunch\contents.txt • 264809.044844
+Technology\TechnologyToolPath\2Dlasermachinespunch\contents.txt • 260928.010938
 Technology\TechnologyToolPath\2Dlasermachinespunch\Contourparamete.adoc • Punch laser machine and TruLaser Center 7030 (L26)
 Technology\TechnologyToolPath\2Dlasermachinespunch\index.adoc • Tool path > Contour parameters
-Technology\TechnologyToolPath\Nanojoints\contents.txt • 265410.125449
+Technology\TechnologyToolPath\Nanojoints\contents.txt • 260928.010938
 Technology\TechnologyToolPath\Nanojoints\Deletingananojo.adoc • Delete a nanojoint
 Technology\TechnologyToolPath\Nanojoints\index.adoc • Tool path > Nanojoints
 Technology\TechnologyToolPath\Nanojoints\NanojointsParam.adoc • Nanojoints: Parameters
 Technology\TechnologyToolPath\Nanojoints\Settingananojoi.adoc • Set a nanojoint manually
 Technology\TechnologyToolPath\Nanojoints\SortLineandSort.adoc • Create nanojoints automatically
-Technology\TechnologyToolPath\TechnologyToolpathCo\contents.txt • 261310.101339
+Technology\TechnologyToolPath\TechnologyToolpathCo\contents.txt • 261206.111242
 Technology\TechnologyToolPath\TechnologyToolpathCo\index.adoc • Tool path > Contours with approach dimple
 Technology\TechnologyToolPath\ToolPath\2Dlasermachines.adoc • Tool path not corrected
 Technology\TechnologyToolPath\ToolPath\CircleCorrection.adoc • Circle correction
-Technology\TechnologyToolPath\ToolPath\contents.txt • 260416.050447
+Technology\TechnologyToolPath\ToolPath\contents.txt • 260928.010938
 Technology\TechnologyToolPath\ToolPath\Cuttingatoolpat.adoc • Cutting a tool path without correction
 Technology\TechnologyToolPath\ToolPath\Cuttingcirclese.adoc • Cut exact circles
 Technology\TechnologyToolPath\ToolPath\Cuttingexactcir.adoc • Cut exact circles: Parameters
 Technology\TechnologyToolPath\ToolPath\Deletingacircle.adoc • Delete a circle correction
 Technology\TechnologyToolPath\ToolPath\index.adoc • Tool path > Tool path
-Technology\TechnologyToolPath\WithdrawalFlags\contents.txt • 265410.125449
+Technology\TechnologyToolPath\WithdrawalFlags\contents.txt • 260928.010938
 Technology\TechnologyToolPath\WithdrawalFlags\Creatingawithdr.adoc • Creating a withdrawal flag
 Technology\TechnologyToolPath\WithdrawalFlags\index.adoc • Tool path > Withdrawal
 Technology\TechnologyToolPath\WithdrawalFlags\Modifyingthefor.adoc • Modify the form of withdrawal flag
@@ -1667,13 +1660,13 @@ ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesDat
 ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesDataSh\ChangingtheShee.adoc • SheetMaster configuration
 ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesDataSh\Configuringpar1.adoc • Parameters: SheetMaster AK05/AK09
 ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesDataSh\Configuringpara.adoc • SheetMaster parameters
-ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesDataSh\contents.txt • 260317.110325
+ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesDataSh\contents.txt • 260928.010937
 ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesDataSh\index.adoc • SheetMaster
-ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\DialogMachinesAdaptC\contents.txt • 265917.035934
+ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\DialogMachinesAdaptC\contents.txt • 260928.010937
 ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\DialogMachinesAdaptC\index.adoc • Clamp data
-ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\DialogMachinesAdaptS\contents.txt • 265917.035934
+ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\DialogMachinesAdaptS\contents.txt • 260928.010937
 ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\DialogMachinesAdaptS\index.adoc • Stop pin data
-ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\DialogMachinesAdaptS\IndexpindataPar.adoc • Index pin data: Parameters
+ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\DialogMachinesAdaptS\IndexpindataPar.adoc • Parameters of Index pin data
 ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\DialogMachinesAdaptS\Machinespecific.adoc • Machine-specific stop situations
 ConfiguringmachinesD\Configuringpunchingm\ClampsAndMachineOptions\DialogMachinesAdaptS\Settingtheindex.adoc • Set index pin data
 ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationLift\Activatingadapt.adoc • Activate adaptive grippers
@@ -1681,23 +1674,23 @@ ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomat
 ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationLift\AssigningtheLif.adoc • Assign the LiftMaster
 ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationLift\ChangingtheLift.adoc • LiftMaster configuration
 ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationLift\ChangingtheSort.adoc • SortMaster configuration
-ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationLift\contents.txt • 264618.114612
+ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationLift\contents.txt • 260928.010937
 ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationLift\Importingadapti.adoc • Import adaptive grippers
 ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationLift\index.adoc • Automation: Lifts
 ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationLift\SortMasterOptio.adoc • SortMaster: Options
-ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationPall\contents.txt • 264618.114612
-ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationPall\DialogMachinesD.adoc • Unloading area (palletizing)
+ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationPall\contents.txt • 260928.010937
+ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationPall\DialogMachinesD.adoc • Machines > Data: Unloading area (palletizing)
 ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationPall\DialogPalletspa.adoc • Pallets: parameters
 ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationPall\index.adoc • Automation: Palletizing
-ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationPall\PalletizingUnlo.adoc • Unloading area units
-ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationPall\Unloadingareaun.adoc • Unit parameters
+ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationPall\PalletizingUnlo.adoc • Palletizing: Unloading area units
+ConfiguringmachinesD\Configuringthe2Dlase\AutomationAndPalletizing\DialogAutomationPall\Unloadingareaun.adoc • Unloading area units: Parameters
 Removal\TruLaserCenter7030L2\TruLaserCenter7030L2\img\689494283__Web.gif
 Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\AdaptingMultiSh.adoc • Adapt MultiShear processing
 Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\Adapttheconfigu.adoc • Adapt the configuration
 Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\Changingthepara.adoc • Change the parameters for forming taps
 Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\Configuringauto.adoc • Configure automatic processing
 Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\Configuringproc.adoc • Configure processing samples
-Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\contents.txt • 260025.120052
+Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\contents.txt • 260928.010938
 Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\Creatingandadju.adoc • Create and adjust processing with MultiShear
 Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\Creatingthreads.adoc • Creat threads individually
 Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\index.adoc • Process inner contours with MultiShear
@@ -1711,11 +1704,11 @@ Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\Punchl
 Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\Punchlasermachi.adoc • Parameters in the area Laser
 Technology\TechnologyCreatingpr\PunchingTechnologies\Punchingmachinespunc\Usingatappingto.adoc • Using a tapping tool
 Technology\TechnologyToolPath\TechnologyToolpathCo\ApproachDimples\2DlasermachineC.adoc • 2D laser machine
-Technology\TechnologyToolPath\TechnologyToolpathCo\ApproachDimples\contents.txt • 260210.100219
+Technology\TechnologyToolPath\TechnologyToolpathCo\ApproachDimples\contents.txt • 260928.010938
 Technology\TechnologyToolPath\TechnologyToolpathCo\ApproachDimples\index.adoc • Approach dimples
 Technology\TechnologyToolPath\TechnologyToolpathCo\ApproachDimples\Punchlasermachi.adoc • Punch laser machine and TruLaser Center (L26)
 Technology\TechnologyToolPath\TechnologyToolpathCo\Cornertreatment\2Dlasermachines.adoc • Corner cooling
-Technology\TechnologyToolPath\TechnologyToolpathCo\Cornertreatment\contents.txt • 260210.100219
+Technology\TechnologyToolPath\TechnologyToolpathCo\Cornertreatment\contents.txt • 261206.111242
 Technology\TechnologyToolPath\TechnologyToolpathCo\Cornertreatment\Cuttingacuteang.adoc • Cutting acute angles
 Technology\TechnologyToolPath\TechnologyToolpathCo\Cornertreatment\DeleteCornerTre.adoc • Delete Corner Treatment
 Technology\TechnologyToolPath\TechnologyToolpathCo\Cornertreatment\index.adoc • Corner treatment
@@ -1730,7 +1723,7 @@ Technology\TechnologyToolPath\TechnologyToolpathCo\img\689998859__Web.gif
 Technology\TechnologyToolPath\TechnologyToolpathCo\img\690000779__Web.svg
 Technology\TechnologyToolPath\TechnologyToolpathCo\img\690306955__Web.gif
 Technology\TechnologyToolPath\TechnologyToolpathCo\MachineSpecific\2DlasermachineCorner.adoc • 2D laser machine
-Technology\TechnologyToolPath\TechnologyToolpathCo\MachineSpecific\contents.txt • 260210.100220
+Technology\TechnologyToolPath\TechnologyToolpathCo\MachineSpecific\contents.txt • 261206.111242
 Technology\TechnologyToolPath\TechnologyToolpathCo\MachineSpecific\index.adoc • Machine-specific corner treatment
 Technology\TechnologyToolPath\TechnologyToolpathCo\MachineSpecific\PunchlasermachinesCo.adoc • Punch laser machines
 Technology\TechnologyToolPath\TechnologyToolpathCo\MachineSpecific\TruLaserCenter7030L2.adoc • TruLaser Center 7030 (L26)
@@ -1813,7 +1806,7 @@ TecZoneCutOrg\assets\img\languages\tr.svg
 TecZoneCutOrg\assets\img\languages\tw.svg
 TecZoneCutOrg\assets\img\languages\us.svg
 TecZoneCutOrg\assets\img\languages\vi.svg
-ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesDataSh\ParameterData\contents.txt • 260217.110250
+ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesDataSh\ParameterData\contents.txt • 260928.010937
 ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesDataSh\ParameterData\index.adoc • Parameter data
 ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesDataSh\ParameterData\Parameterdata1G.adoc • Parameter data 1: General lift data
 ConfiguringmachinesD\Configuringpunchingm\AutomationComponents\DialogMachinesDataSh\ParameterData\Parameterdata2D.adoc • Parameter data 2: Dimensions and dynamics

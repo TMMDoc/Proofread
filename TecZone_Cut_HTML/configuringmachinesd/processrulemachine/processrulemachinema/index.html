@@ -1,0 +1,2228 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../res/bento.css">
+  <link rel="stylesheet" href="../../../res/site.css">
+  <link rel="stylesheet" href="../../../res/tree.css">
+  <link rel="stylesheet" href="../../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" type="image/x-icon" href="../../../img/trumpf-icon.png">
+  <title>Machine rules: 2D laser machine</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <header id="site-header">
+        <div id="header-logo"><img src="../../../img/boostlogo.png" width="30" height="30" /></div>
+        <div><p>TecZone Cut reference manual</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../../index.html">Welcome to TecZone Cut</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../basicsgeneral/index.html">General</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../../basicsgeneral/startingandexit.html">Start TruTops Boost</a></li>
+    <li><button class="tree blank"></button><a href="../../../basicsgeneral/multitouch.html">Multi-touch</a></li>
+    <li><button class="tree blank"></button><a href="../../../basicsgeneral/mousegesturesan.html">Mouse and touch gestures</a></li>
+    <li><button class="tree blank"></button><a href="../../../basicsgeneral/boosttechnology.html">Boost technology</a></li>
+    <li><button class="tree blank"></button><a href="../../../basicsgeneral/supportedmachin.html">Supported machines</a></li>
+    <li><button class="tree blank"></button><a href="../../../basicsgeneral/fileformatssupp.html">File formats</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../basicsgeneral/helpwhenproblemsaris/index.html">Help when problems arise</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../basicsgeneral/helpwhenproblemsaris/analysispackage.html">Analysis package</a></li>
+      <li><button class="tree blank"></button><a href="../../../basicsgeneral/helpwhenproblemsaris/errorscausesand.html">Errors, causes and solutions</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../workflows/index.html">Workflows</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../../workflows/editingthesheet.html">Edit sheet program manually</a></li>
+    <li><button class="tree blank"></button><a href="../../../workflows/processingthesheetpr.html">Process a sheet program</a></li>
+    <li><button class="tree blank"></button><a href="../../../workflows/processingasing.html">Process single bending part</a></li>
+    <li><button class="tree blank"></button><a href="../../../workflows/creatingexecutingand.html">Create, release bending order</a></li>
+    <li><button class="tree blank"></button><a href="../../../workflows/loadinganassemblyand.html">Load and break down assembly</a></li>
+    <li><button class="tree blank"></button><a href="../../../workflows/creatingasheetp.html">Create sheet program profile</a></li>
+    <li><button class="tree blank"></button><a href="../../../workflows/usingprocessing.html">Use processing samples</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../workflows/createpartidentity/index.html">Create part identification</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../workflows/createpartidentity/creatingpartide.html">For 2D laser machines</a></li>
+      <li><button class="tree blank"></button><a href="../../../workflows/createpartidentity/creatingapartid.html">For punching machines</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../../workflows/skeletonfreepro.html">Skeleton-free processing</a></li>
+    <li><button class="tree blank"></button><a href="../../../workflows/creatingtwinlin.html">Create TwinLine processing</a></li>
+    <li><button class="tree blank"></button><a href="../../../workflows/inteczonecutnew.html">Palletizing after a part change</a></li>
+    <li><button class="tree blank"></button><a href="../../../workflows/separatinggeome.html">Separate geometries</a></li>
+    <li><button class="tree blank"></button><a href="../../../workflows/preparingdxffil.html">Prepare DXF files</a></li>
+    <li><button class="tree blank"></button><a href="../../../workflows/subsequentworks.html">Setup subsequent workstation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../../index.html">Configure machines</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../../open.html">Data manager cut</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../configuringthe2dlase/index.html">Configure2D laser machine</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../configuringthe2dlase/basicmachinedata.html">Basic machine data</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../configuringthe2dlase/workpieceandprocessing/index.html">Workpiece and processing</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../configuringthe2dlase/workpieceandprocessing/dialogbasicdataworkp.html">Workpiece support</a></li>
+        <li><button class="tree blank"></button><a href="../../configuringthe2dlase/workpieceandprocessing/dialogbasicdatastops.html">Stops</a></li>
+        <li><button class="tree blank"></button><a href="../../configuringthe2dlase/workpieceandprocessing/configuringunlo.html">Configure unloading area</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../../configuringthe2dlase/machineoptions.html">Machine options</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../configuringthe2dlase/automationandpalletizing/index.html">Automation and palletizing</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../configuringthe2dlase/automationandpalletizing/openingtheconfi.html">System pallet types</a></li>
+        <li>
+         <button class="tree closed"></button>
+         <a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationlift/index.html">Automation: Lifts</a>
+         <ul class="hide">
+          <li><button class="tree blank"></button><a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationlift/assigningthelif.html">Assign the LiftMaster</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationlift/changingthelift.html">LiftMaster configuration</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationlift/assigningasortm.html">Assign a SortMaster</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationlift/sortmasteroptio.html">SortMaster: Options</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationlift/changingthesort.html">SortMaster configuration</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationlift/activatingadapt.html">Activate adaptive grippers</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationlift/importingadapti.html">Import adaptive grippers</a></li>
+         </ul>
+        </li>
+        <li>
+         <button class="tree closed"></button>
+         <a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationpall/index.html">Automation: Palletizing</a>
+         <ul class="hide">
+          <li><button class="tree blank"></button><a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationpall/dialogpalletspa.html">Pallets: parameters</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationpall/dialogmachinesd.html">Machines > Data: Unloading area (palletizing)</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationpall/unloadingareaun.html">Unloading area units: Parameters</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringthe2dlase/automationandpalletizing/dialogautomationpall/palletizingunlo.html">Palletizing: Unloading area units</a></li>
+         </ul>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../configuringpunchingm/index.html">Configure Punching and Punch laser</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../configuringpunchingm/machineconfiguration/index.html">Machine configuration</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/machineconfiguration/adjustdialogpar.html">Adjust dialog: Parameters</a></li>
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/machineconfiguration/ncoutputparamet.html">NC output parameters</a></li>
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/machineconfiguration/dialogmachines1.html">Basic data</a></li>
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/machineconfiguration/dialogmachines2.html">Tool system data</a></li>
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/machineconfiguration/dialogmachinesa.html">Repositioning devices</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../configuringpunchingm/clampsandmachineoptions/index.html">Clamps and machine options</a>
+       <ul class="hide">
+        <li>
+         <button class="tree closed"></button>
+         <a href="../../configuringpunchingm/clampsandmachineoptions/dialogmachinesadapts/index.html">Stop pin data</a>
+         <ul class="hide">
+          <li><button class="tree blank"></button><a href="../../configuringpunchingm/clampsandmachineoptions/dialogmachinesadapts/machinespecific.html">Machine-specific stop situations</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringpunchingm/clampsandmachineoptions/dialogmachinesadapts/indexpindatapar.html">Parameters of Index pin data</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringpunchingm/clampsandmachineoptions/dialogmachinesadapts/settingtheindex.html">Set index pin data</a></li>
+         </ul>
+        </li>
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/clampsandmachineoptions/dialogmachinesadaptc/index.html">Clamp data</a></li>
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/clampsandmachineoptions/trupunch5000s12.html">Retractable clamps</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../configuringpunchingm/removalandunloading/index.html">Removal and unloading</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/removalandunloading/removalofsmallpartsa.html">Small parts: removal and sorting</a></li>
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/removalandunloading/dialogmachinesd.html">Unloading area (palletizing)</a></li>
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/removalandunloading/unloadingareaun.html">Unloading area: Units</a></li>
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/removalandunloading/trumatic1000k07.html">TruMatic 1000 / TruPunch 1000: SortMaster Compact</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../configuringpunchingm/automationcomponents/index.html">Automation components</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogautomatio.html">Automation: System pallet types</a></li>
+        <li>
+         <button class="tree closed"></button>
+         <a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/index.html">SheetMaster</a>
+         <ul class="hide">
+          <li>
+           <button class="tree closed"></button>
+           <a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/parameterdata/index.html">Parameter data</a>
+           <ul class="hide">
+            <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/parameterdata/parameterdata1g.html">Parameter data 1: General lift data</a></li>
+            <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/parameterdata/parameterdata2d.html">Parameter data 2: Dimensions and dynamics</a></li>
+            <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/parameterdata/parameterdata3l.html">Parameter data 3: Loading data</a></li>
+            <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/parameterdata/parameterdata5d.html">Parameter data 5: Unloading dimensions and dynamics</a></li>
+            <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/parameterdata/parameterdata6u.html">Parameter data 6: Unloading data</a></li>
+            <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/parameterdata/parameterdata7s.html">Parameter data 7: Stripping sheet metal</a></li>
+           </ul>
+          </li>
+          <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/configuringpara.html">SheetMaster parameters</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/configuringpar1.html">Parameters: SheetMaster AK05/AK09</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/assigningsheetm.html">Assigning SheetMaster</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/assigningautoma.html">JFY T-APM automation devices</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/changingtheshee.html">SheetMaster configuration</a></li>
+          <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesdatash/changingtheposi.html">Changing prong position (tool clamp)</a></li>
+         </ul>
+        </li>
+        <li><button class="tree blank"></button><a href="../../configuringpunchingm/automationcomponents/dialogmachinesadaptg.html">GripMaster</a></li>
+       </ul>
+      </li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../configuretrulasercen/index.html">Configure TruLaserCenter 7030</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../configuretrulasercen/machineconfiguration/index.html">Machine configuration</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../configuretrulasercen/machineconfiguration/dialogmachinesa.html">Adapt dialog</a></li>
+        <li><button class="tree blank"></button><a href="../../configuretrulasercen/machineconfiguration/dialogmachines1.html">Automation components</a></li>
+        <li><button class="tree blank"></button><a href="../../configuretrulasercen/machineconfiguration/parameterdata7n.html">Data 7: NC output</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../configuretrulasercen/automationaandpalletizing/index.html">Automation and palletizing</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../configuretrulasercen/automationaandpalletizing/sortmasterboxli.html">SortMaster Box Linear</a></li>
+        <li><button class="tree blank"></button><a href="../../configuretrulasercen/automationaandpalletizing/dialogmachinesd.html">Unloading area (palletizing)</a></li>
+        <li><button class="tree blank"></button><a href="../../configuretrulasercen/automationaandpalletizing/dialogautomatio.html">System pallet types</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../../configuretrulasercen/identificationandremoval.html">Part identification and part removal</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../updatingmachineseria.html">Update machine serial release</a></li>
+    <li><button class="tree blank"></button><a href="../../technologytables.html">Technology tables</a></li>
+    <li><button class="tree blank"></button><a href="../../processruledata.html">Process rule - Data: Parameter</a></li>
+    <li><button class="tree blank"></button><a href="../../technologytable.html">Technology table selection</a></li>
+    <li>
+     <button class="tree open"></button>
+     <a href="../index.html">Process rule > Machine</a>
+     <ul>
+      <li>
+       <button class="tree open"></button>
+       <a class="active" href="index.html">Machine rules: 2D laser machine</a>
+       <ul>
+        <li><button class="tree blank"></button><a href="managingvariable.html">Managing variables in the machine rules</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../machinerulesforpunch/index.html">Machine rules: Punching, Punch laser, L26</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../machinerulesforpunch/managingvariable.html">Managing variables in the machine rules</a></li>
+       </ul>
+      </li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../processrulesystempro/index.html">Process rule > System</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../processrulesystempro/managingvariable.html">Managing variables in the process rules</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../laserrulesnamingther.html">Laser rules</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../teczonecutbasics/index.html">TecZone Cut basics</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/teczonecutuseri.html">TecZone Cut user interface</a></li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/configuringatoo.html">Configure toolbars</a></li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/workingrange.html">Working range setup</a></li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/workingareasfor.html">Punch laser working range</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../teczonecutbasics/views/index.html">Views</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../teczonecutbasics/views/2dlasermachines.html">Highlight parts, part groups</a></li>
+      <li><button class="tree blank"></button><a href="../../../teczonecutbasics/views/information.html">Information</a></li>
+      <li><button class="tree blank"></button><a href="../../../teczonecutbasics/views/highlightingpar.html">Highlight parts / contour sizes</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/additionalequipment.html">Additional equipment</a></li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/displayofclamps.html">Clamps and dead areas</a></li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/sheetoverview.html">Sheet overview</a></li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/singlesheetview.html">Single sheet view</a></li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/palletizingview.html">Palletizing view</a></li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/partoverview.html">Part overview</a></li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/singlepartmode.html">Single-part mode</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../teczonecutbasics/colorsandsymbols/index.html">Colors and symbols</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../teczonecutbasics/colorsandsymbols/2dlasermachines.html">2D Laser machines</a></li>
+      <li><button class="tree blank"></button><a href="../../../teczonecutbasics/colorsandsymbols/punchlasermachines.html">Punching machine, Punch laser machine</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/measurementunit.html">Measurement units</a></li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/punchingmachine.html">Change clamping</a></li>
+    <li><button class="tree blank"></button><a href="../../../teczonecutbasics/tablealignmentt.html">Transfer data to machine</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../nestingsettings/index.html">Nesting settings</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../nestingsettings/nestingsettingsnesti/index.html">Nesting parameters</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingsnesti/sheetdata.html">Sheet data</a></li>
+      <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingsnesti/options.html">Options</a></li>
+      <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingsnesti/partdistances.html">Part distances</a></li>
+      <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingsnesti/sheetmargins.html">Sheet margins</a></li>
+      <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingsnesti/nestingprofiles.html">Lean Nesting profile</a></li>
+      <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingsnesti/technology.html">Technology</a></li>
+      <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingsnesti/align.html">Align</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../nestingsettings/nestingsettingstechn/index.html">Technology parameters</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../nestingsettings/nestingsettingstechn/trulaser/index.html">TruLaser</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/trulaser/safetytrulasere.html">Safety parameters</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/trulaser/2-headandoptimiz.html">2-head processing & Optimization</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/trulaser/separatingcutst.html">Separating cuts</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/trulaser/twinline.html">TwinLine parameters</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/trulaser/repositioningtr.html">Repositioning</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/trulaser/unloadingtrulas.html">LiftMaster unloading</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/trulaser/unloadingtrula1.html">SortMaster unloading</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/trulaser/ncparameterstru.html">NC parameters</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../nestingsettings/nestingsettingstechn/shared/index.html">TruMatic, TruPunch, TruLaser Center</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/shared/automaticproces.html">Automatic processing</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/shared/scrapcuttingtru.html">Scrap cutting</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/shared/removaltrumatic.html">Removal</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/shared/toolstrumatictr.html">Tools</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/shared/checktrumatictr.html">Check</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/shared/optimizetrumati.html">Optimization settings</a></li>
+        <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingstechn/shared/ncparameterstr1.html">NC parameters</a></li>
+       </ul>
+      </li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../nestingsettings/nestingsettingspalle/index.html">Palletizing parameters</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingspalle/palletizationca.html">Palletizing calculation</a></li>
+      <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingspalle/stackitem.html">Stack item</a></li>
+      <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingspalle/strategy.html">Palletizing strategy</a></li>
+      <li><button class="tree blank"></button><a href="../../../nestingsettings/nestingsettingspalle/palletizingpara.html">Palletizing parameters</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../../../sheetprogramprofiles.html">Sheet program profiles</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../sheetlayout/index.html">Sheet layout</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../../sheetlayout/parts.html">Parts</a></li>
+    <li><button class="tree blank"></button><a href="../../../sheetlayout/sheetlayouts.html">Sheet layouts</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../sheetlayout/nestingsettingsnesti/index.html">Nesting parameters</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../sheetlayout/nestingsettingsnesti/nestingparamete.html">Tab Sheet data</a></li>
+      <li><button class="tree blank"></button><a href="../../../sheetlayout/nestingsettingsnesti/nestingparamet1.html">Tab Options</a></li>
+      <li><button class="tree blank"></button><a href="../../../sheetlayout/nestingsettingsnesti/nestingparamet2.html">Tab Part distances</a></li>
+      <li><button class="tree blank"></button><a href="../../../sheetlayout/nestingsettingsnesti/nestingparamet3.html">Tab technology</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../../sheetlayout/changingtheorderlist.html">Change the order list</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../sheetlayout/processingsheetsofas/index.html">Processing sheets</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../sheetlayout/processingsheetsofas/addinganewsheet.html">Add a new sheet</a></li>
+      <li><button class="tree blank"></button><a href="../../../sheetlayout/processingsheetsofas/importingasheet.html">Import a sheet layout</a></li>
+      <li><button class="tree blank"></button><a href="../../../sheetlayout/processingsheetsofas/managingsheets.html">Manage sheets</a></li>
+      <li><button class="tree blank"></button><a href="../../../sheetlayout/processingsheetsofas/sheetdata.html">Sheet data</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li><button class="tree blank"></button><a href="../../../sheetprogram.html">Sheet program</a></li>
+  <li><button class="tree blank"></button><a href="../../../cuttingprogram.html">Cutting program</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../technology/index.html">Technology</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../technology/technologycreatingpr/index.html">Create manual processing</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologycreatingpr/punchingtechnologies/index.html">Punching technologies</a>
+       <ul class="hide">
+        <li>
+         <button class="tree closed"></button>
+         <a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/index.html">Process inner contours with MultiShear</a>
+         <ul class="hide">
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/configuringauto.html">Configure automatic processing</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/parameterinthea.html">Parameter in the area Sample</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/parameterinthe1.html">Parameter in the area Punching</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/punchlasermachi.html">Parameters in the area Laser</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/adapttheconfigu.html">Adapt the configuration</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/punchingmachine.html">Configure individual processing type</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/configuringproc.html">Configure processing samples</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/punchingmachin1.html">Setting punching parameters</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/punchingmachin2.html">Configuring removal methods</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/punchingmachin3.html">Bypassing formed sections</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/punchlasermach1.html">Set parameters for chamfered laser edge</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/usingatappingto.html">Using a tapping tool</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/changingthepara.html">Change the parameters for forming taps</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/creatingthreads.html">Creat threads individually</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/adaptingmultish.html">Adapt MultiShear processing</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinespunc/creatingandadju.html">Create and adjust processing with MultiShear</a></li>
+         </ul>
+        </li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/2dlasermachinespunch.html">TwinLine processing</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachinesandp.html">Nibble processing</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/punchingtechnologies/punchingmachine.html">Cut to pieces</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologycreatingpr/laserandmachinesettings/index.html">Laser and machine settings</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/laserandmachinesettings/2dlasermachinesmachi.html">Machine-dependent parameters</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/laserandmachinesettings/punchlasermachinesse.html">Setting the cutting start</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/laserandmachinesettings/flyline.html">FlyLine</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/laserandmachinesettings/coollineoption.html">CoolLine (option)</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/laserandmachinesettings/punchlasermachi.html">Switching path correction</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologycreatingpr/manualprocessing/index.html">Manual processing</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/manualprocessing/punchingmachine.html">Punching, punch laser</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/manualprocessing/2dlasermachinescreat.html">2D laser machines</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/manualprocessing/trulasercenter7.html">TruLaser Center 7030 (L26)</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/manualprocessing/processingoncontour.html">Processing on contour</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/manualprocessing/applyingthetool.html">Apply tool cutting edge to the element</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/manualprocessing/movingapart.html">Moving a part</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologycreatingpr/sheetandscrap/index.html">Sheet and scrap</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/sheetandscrap/cuttingupscrap.html">Cutting up scrap</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/sheetandscrap/sheetcuts.html">Sheet cuts</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologycreatingpr/transferandedit/index.html">Transfer and edit</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/transferandedit/transferringpro.html">Transfer processing to a single part</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/transferandedit/transferringpr1.html">Transfer processing to a part sample</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/transferandedit/changingthetech.html">Change technology parameters</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/transferandedit/adaptingsheetsi.html">Adapt sheet size to part size</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/transferandedit/creatingablanksheets.html">Create a blank</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologycreatingpr/advancedprocessing/index.html">Advanced processing</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologycreatingpr/advancedprocessing/2headprocessing.html">2-head processing</a></li>
+       </ul>
+      </li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../technology/technologyprocessing/index.html">Automated Processing</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologyprocessing/automaticprocessing/index.html">Automatic processing</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/automaticprocessing/automaticallypr.html">Automatic processing of a sheet or cutting program</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/automaticprocessing/punchingmachin1.html">Automatic processing of selected elements</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/automaticprocessing/automaticallyp1.html">Automatic processing of a sheet or cutting program</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologyprocessing/processingparameters/index.html">Processing parameters</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/processingparameters/2dlasermachine10.html">2D laser machines: Processing unprocessed contours</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/processingparameters/2dlasermachines1.html">2D laser machines: Processing unprocessed parts</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/processingparameters/processingconto3.html">Processing contours changed In TecZone Design</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/processingparameters/2dlasermachine22.html">2D laser machines: Processing part groups</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/processingparameters/2dlasermachines.html">2D laser machines: Locking processing</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/processingparameters/2dlasermachine1.html">2D laser machines: Unlocking locked processing</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/processingparameters/2dlasermachine2.html">2D laser machines: Changing the processing side</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/processingparameters/punchingmachin4.html">Punching machines and punch laser machines: Changing tool parameters</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/processingparameters/punchingmachin5.html">Punching machines and punch laser machines: Replacing a tool</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/processingparameters/activatingpunch.html">Activating punching tool</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologyprocessing/copyingprocessing/index.html">Copying processing</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/copyingprocessing/copyprocessing.html">Copy processing</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/copyingprocessing/punchingmachine.html">Make multiple copies of single strokes and rows of holes</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/copyingprocessing/generatecopypro.html">Generate copy processing</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/copyingprocessing/punchingmachin7.html">Freely copy processing</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologyprocessing/punchingandlaserprocessing/index.html">Punching and laser processing</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/punchingandlaserprocessing/punchingmachin1.html">Punching machines and punch laser machines: Extending single holes into nibbling paths</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/punchingandlaserprocessing/punchingmachin2.html">Punching machines and punch laser machines: Rotating the processing around the anchor point</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/punchingandlaserprocessing/punchingmachin3.html">Punching machines and punch laser machines: Rotating the processing with the mouse wheel</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/punchingandlaserprocessing/punchlasermachi.html">Punch laser machines and TruLaser Center 7030 (L26): Connecting processing</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/punchingandlaserprocessing/punchlasermach1.html">Punch laser machines and TruLaser Center 7030 (L26): Stretching laser processing</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologyprocessing/deletingprocessing/index.html">Delete processing</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/deletingprocessing/deletingprocess.html">Deleting processings of the active tool</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologyprocessing/movingandediting/index.html">Move and edit processing</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/movingandediting/invertprocessin.html">Invert processing</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/movingandediting/selectingoverla.html">Select overlapping processing operations</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/movingandediting/separatingproce.html">Separate processing operations</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/movingandediting/movingaprocessi.html">Move processing with reference to geometry</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/movingandediting/punchingmachin6.html">Move processing without reference to geometry</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologyprocessing/viewingprocessing/index.html">Viewing processing</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/viewingprocessing/displayinginfor.html">Displaying information</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologyprocessing/viewingprocessing/showinginformat.html">Showing information for a contour</a></li>
+       </ul>
+      </li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../technology/technologylasertechn/index.html">LTT and rules</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../technology/technologylasertechn/selectlasertech.html">Select LTT and rules</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/technologylasertechn/technologytable.html">LTT filter criteria</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/technologylasertechn/2dlasermachines.html">Filtering rules</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/technologylasertechn/changingrules.html">Changing rules</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/technologylasertechn/copyingalaserte.html">Copying a LTT</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../technology/technologypunchingto/index.html">Punching tools</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologypunchingto/tooltypesandspecialtools/index.html">Tool types and special tools</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooltypesandspecialtools/punchingtooltyp.html">Punching tool types and dimensions</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooltypesandspecialtools/rollercuttingto.html">Roller cutting tool</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooltypesandspecialtools/rollerbeadingto.html">Roller beading tool</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooltypesandspecialtools/rolleroffsettin.html">Roller offsetting tool</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooltypesandspecialtools/calibrationtool.html">Calibration tool with adaptive stroke calibration</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooltypesandspecialtools/tappingtool.html">Tapping tool</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooltypesandspecialtools/reducingthetool.html">Reduce the tools to be used</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooltypesandspecialtools/trumpfstandardp.html">TRUMPF standard punching tool set</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooltypesandspecialtools/displayingthedr.html">Display the drawing of a formed section</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooltypesandspecialtools/multibendsettin.html">MultiBend: Set the angle of a formed section</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooltypesandspecialtools/configuringasiz.html">Configure a size 5 slitting die</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologypunchingto/tooluseandmanagement/index.html">Tool use and management</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooluseandmanagement/usingapunchingtool.html">Using a punching tool</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooluseandmanagement/toollistforpunchingt.html">Tool list for punching tools</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooluseandmanagement/definingparamet.html">Define parameters for used tools</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooluseandmanagement/selectingasheet.html">Select a sheet type</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooluseandmanagement/deletingapunchi.html">Delete a punching tool</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooluseandmanagement/enablingdisabli.html">Enable/disable the punching tool</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/tooluseandmanagement/exportingpunchi.html">Export punching tool data</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologypunchingto/toolcreationandimport/index.html">Tool creation and import</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/toolcreationandimport/creatingapunchingtoo.html">Create a punching tool</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologypunchingto/toolcreationandimport/importingpunchingtoo.html">Import punching tool data</a></li>
+       </ul>
+      </li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../../technology/punchingmachinespunc.html">Technology > Compulsory sequence</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../technology/technologytoolpath/index.html">Technology > Tool Path</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/2dlasermachinesandpu.html">Tool path > Approaching</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologytoolpath/technologytoolpathco/index.html">Tool path > Contours with approach dimple</a>
+       <ul class="hide">
+        <li>
+         <button class="tree closed"></button>
+         <a href="../../../technology/technologytoolpath/technologytoolpathco/machinespecific/index.html">Machine-specific corner treatment</a>
+         <ul class="hide">
+          <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/technologytoolpathco/machinespecific/2dlasermachinecorner.html">2D laser machine</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/technologytoolpathco/machinespecific/trulasercenter7030l2.html">TruLaser Center 7030 (L26)</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/technologytoolpathco/machinespecific/punchlasermachinesco.html">Punch laser machines</a></li>
+         </ul>
+        </li>
+        <li>
+         <button class="tree closed"></button>
+         <a href="../../../technology/technologytoolpath/technologytoolpathco/cornertreatment/index.html">Corner treatment</a>
+         <ul class="hide">
+          <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/technologytoolpathco/cornertreatment/roundingoffcorn.html">Rounding off corners</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/technologytoolpathco/cornertreatment/runningloopings.html">Running loopings</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/technologytoolpathco/cornertreatment/2dlasermachines.html">Corner cooling</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/technologytoolpathco/cornertreatment/cuttingacuteang.html">Cutting acute angles</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/technologytoolpathco/cornertreatment/deletecornertre.html">Delete Corner Treatment</a></li>
+         </ul>
+        </li>
+        <li>
+         <button class="tree closed"></button>
+         <a href="../../../technology/technologytoolpath/technologytoolpathco/approachdimples/index.html">Approach dimples</a>
+         <ul class="hide">
+          <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/technologytoolpathco/approachdimples/2dlasermachinec.html">2D laser machine</a></li>
+          <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/technologytoolpathco/approachdimples/punchlasermachi.html">Punch laser machine and TruLaser Center (L26)</a></li>
+         </ul>
+        </li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/technologytoolpathmi.html">Tool path > Microweld</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologytoolpath/nanojoints/index.html">Tool path > Nanojoints</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/nanojoints/nanojointsparam.html">Nanojoints: Parameters</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/nanojoints/settingananojoi.html">Set a nanojoint manually</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/nanojoints/sortlineandsort.html">Create nanojoints automatically</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/nanojoints/deletingananojo.html">Delete a nanojoint</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologytoolpath/withdrawalflags/index.html">Tool path > Withdrawal</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/withdrawalflags/withdrawalflags.html">Withdrawal flags: Parameters</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/withdrawalflags/creatingawithdr.html">Creating a withdrawal flag</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/withdrawalflags/modifyingthefor.html">Modify the form of withdrawal flag</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/withdrawalflags/optimizingtheen.html">Optimize the end of cut of contour</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologytoolpath/toolpath/index.html">Tool path > Tool path</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/toolpath/circlecorrection.html">Circle correction</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/toolpath/cuttingexactcir.html">Cut exact circles: Parameters</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/toolpath/cuttingcirclese.html">Cut exact circles</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/toolpath/deletingacircle.html">Delete a circle correction</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/toolpath/2dlasermachines.html">Tool path not corrected</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/toolpath/cuttingatoolpat.html">Cutting a tool path without correction</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/pathcorrection.html">Tool path > Path correction</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/technologytoolpath/2dlasermachinespunch/index.html">Tool path > Contour parameters</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/2dlasermachinespunch/contourparamete.html">Punch laser machine and TruLaser Center 7030 (L26)</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/2dlasermachinespunch/2dcontour.html">2D laser machine</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../../../technology/technologytoolpath/punchlasermachinesan.html">Tool path > Measuring point</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../technology/nccycle/index.html">NC cycle</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../technology/nccycle/pastingnctext.html">Pasting NC text</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/nccycle/2dlasermachines/index.html">2D laser machines: NC cycle</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/nccycle/2dlasermachines/2dlasermachines.html">Inserting saved NC cycle</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/nccycle/2dlasermachines/deletinga2dlasermach.html">Delete a 2D laser machine NC cycle</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../technology/nccycle/punchingmachines/index.html">Punching machines and punch laser machines: NC cycle</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../technology/nccycle/punchingmachines/punchingmachine.html">Die spray lubrication</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/nccycle/punchingmachines/punchingmachin1.html">Calibrating sheet thickness</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/nccycle/punchingmachines/punchingmachin2.html">Switch flap</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/nccycle/punchingmachines/trupunch5000retracta.html">Retractable clamps</a></li>
+        <li><button class="tree blank"></button><a href="../../../technology/nccycle/punchingmachines/punchingmachin3.html">Deleting NC cycle</a></li>
+       </ul>
+      </li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../technology/technologypartidenti/index.html">Technology > Part identification</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../technology/technologypartidenti/dialogpartident.html">Dialog Part identification: Parameters</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/technologypartidenti/creatingthepart.html">Create part identification automatically</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/technologypartidenti/punchingmachine.html">Create a part identification manually</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/technologypartidenti/movingapartiden.html">Move a part identification</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/technologypartidenti/deletingapartid.html">Deleting part identification</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../../technology/punchingmachinesandp.html">Technology > Roller technology</a></li>
+    <li><button class="tree blank"></button><a href="../../../technology/technologyremainders.html">Technology > Remainder sheets</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../technology/processingsample/index.html">Processing sample</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../technology/processingsample/savingmachining.html">Save machining as processing sample</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/processingsample/definingplaceho.html">Define placeholders for a complex processing</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/processingsample/usingprocessingsampl.html">Using processing samples</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/processingsample/groupingprocessingsa.html">Group processing samples</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/processingsample/deletingprocessingsa.html">Delete processing samples from database</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/processingsample/usingtrumpfproc.html">Using TRUMPF processing samples for threads</a></li>
+      <li><button class="tree blank"></button><a href="../../../technology/processingsample/settingpresserfootpu.html">Set Presser foot punching mode</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../../technology/integratedflattening.html">Integrated flattening</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../loading/index.html">Loading</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../loading/2dlasermachinesloadi/index.html">2D laser machines</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../loading/2dlasermachinesloadi/sheetposition.html">Sheet position</a></li>
+      <li><button class="tree blank"></button><a href="../../../loading/2dlasermachinesloadi/slats.html">Slats</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../../loading/trulasercenter7030l2.html">TruLaser Center 7030 (L26)</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../loading/punchingmachinespunc/index.html">Punching / Punch laser machines</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../loading/punchingmachinespunc/loadingparameters/index.html">Loading parameters</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../loading/punchingmachinespunc/loadingparameters/machinewithshee.html">Machine with SheetMaster</a></li>
+        <li><button class="tree blank"></button><a href="../../../loading/punchingmachinespunc/loadingparameters/machineconfigur.html">Machine without SheetMaster</a></li>
+        <li><button class="tree blank"></button><a href="../../../loading/punchingmachinespunc/loadingparameters/modifyingtheins.html">Modify insertion position</a></li>
+        <li><button class="tree blank"></button><a href="../../../loading/punchingmachinespunc/loadingparameters/adjustingtheloa.html">Adjust loading position</a></li>
+        <li><button class="tree blank"></button><a href="../../../loading/punchingmachinespunc/loadingparameters/loadingwithshee.html">Loading with SheetMaster Compact (AS18)</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../loading/punchingmachinespunc/sheetmastercomponents/index.html">SheetMaster components</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../loading/punchingmachinespunc/sheetmastercomponents/sheetmasterpivo.html">Pivot suction cup</a></li>
+        <li><button class="tree blank"></button><a href="../../../loading/punchingmachinespunc/sheetmastercomponents/sheetmastercarr.html">Carrier suction cup</a></li>
+        <li><button class="tree blank"></button><a href="../../../loading/punchingmachinespunc/sheetmastercomponents/changingthegrip.html">Changing the gripping unit</a></li>
+        <li><button class="tree blank"></button><a href="../../../loading/punchingmachinespunc/sheetmastercomponents/movingclamps.html">Moving clamps</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../loading/punchingmachinespunc/machinespecific/index.html">Machine-specific loading functions</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../loading/punchingmachinespunc/machinespecific/trumatic7000onl.html">Bar 1</a></li>
+        <li><button class="tree blank"></button><a href="../../../loading/punchingmachinespunc/machinespecific/trumatic3000fib.html">Measuring material thickness with presser foot</a></li>
+        <li><button class="tree blank"></button><a href="../../../loading/punchingmachinespunc/machinespecific/trupunch5000tru.html">Release sheet tension</a></li>
+       </ul>
+      </li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../removal/index.html">Removal</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../removal/2dlasermachineremovi/index.html">2D laser machine: Removing sheet or parts</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../removal/2dlasermachineremovi/showingpartswit.html">Showing parts without removal</a></li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../removal/2dlasermachineremovi/automaticcalculation/index.html">Automatic calculation of part removal</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../removal/2dlasermachineremovi/automaticcalculation/liftmastersortl.html">Machine specific</a></li>
+        <li><button class="tree blank"></button><a href="../../../removal/2dlasermachineremovi/automaticcalculation/automaticcalcul.html">General</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../removal/2dlasermachineremovi/sheetremoval/index.html">Sheet removal</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../removal/2dlasermachineremovi/sheetremoval/liftmasterremov.html">LiftMaster removal</a></li>
+        <li><button class="tree blank"></button><a href="../../../removal/2dlasermachineremovi/sheetremoval/liftmasterwithscraps.html">LiftMaster with scrap skeleton separation for thin sheets</a></li>
+        <li><button class="tree blank"></button><a href="../../../removal/2dlasermachineremovi/sheetremoval/liftmasterstore.html">LiftMaster Store removal</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../removal/2dlasermachineremovi/partremoval/index.html">Part removal</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../removal/2dlasermachineremovi/partremoval/liftmastersortremova.html">LiftMaster Sort removal</a></li>
+        <li><button class="tree blank"></button><a href="../../../removal/2dlasermachineremovi/partremoval/sortmasterremoval.html">SortMaster removal</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../../../removal/2dlasermachineremovi/sortingguidegra.html">Sorting Guide: Graphic part separation</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../removal/punchingmachineorpun/index.html">Punching machine or punch laser machine: Removing sheets or parts</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../removal/punchingmachineorpun/sheetmaster/index.html">SheetMaster removal</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/sheetmaster/sheetmasterandgripma.html">SheetMaster and GripMaster</a></li>
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/sheetmaster/trumatic5000k11ortru.html">TruMatic 5000 (K11) or TruPunch 3000 (S20) with SheetMaster (AK09)</a></li>
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/sheetmaster/sheetmastercom1.html">SheetMaster Compact</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../removal/punchingmachineorpun/sortmaster/index.html">SortMaster removal</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/sortmaster/trumatic1000k07truma.html">SortMaster Compact removal</a></li>
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/sortmaster/optimizingconta.html">Optimize container arrangement</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../removal/punchingmachineorpun/partandscrapremoval/index.html">Part and scrap removal</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/partandscrapremoval/removalofpartsviapar.html">Removal of parts via part removal flap or part chute</a></li>
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/partandscrapremoval/removalofpartsusingt.html">Removal of parts using the ejector tool</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../removal/punchingmachineorpun/manualandspecialremoval/index.html">Manual and special removal</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/manualandspecialremoval/manualremoval.html">Manual removal</a></li>
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/manualandspecialremoval/trupunch1000trupunch.html">Clamping and rotating</a></li>
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/manualandspecialremoval/trupunch1000s05trupu.html">Remainder strips</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../removal/punchingmachineorpun/machinespecificremoval/index.html">Machine-specific removal</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/machinespecificremoval/trumatic7000finalcut.html">TruMatic 7000: FinalCut</a></li>
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/machinespecificremoval/jfytapmautomati.html">JFY T-APM automation devices: Removal</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../removal/punchingmachineorpun/managingremoval/index.html">Manage removal</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/managingremoval/changingremoval.html">Change removal</a></li>
+        <li><button class="tree blank"></button><a href="../../../removal/punchingmachineorpun/managingremoval/deletingaremova.html">Delete a removal</a></li>
+       </ul>
+      </li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../../removal/trulasercenter7030l2.html">TruLaser Center 7030 (L26): Removing sheet or parts</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../optimization/index.html">Optimization</a>
+   <ul class="hide">
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../optimization/automaticoptimizatio/index.html">Automatic optimization</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../optimization/automaticoptimizatio/2dlasermachines/index.html">2D laser machines</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../optimization/automaticoptimizatio/2dlasermachines/2dlasermachines.html">Parameters</a></li>
+        <li><button class="tree blank"></button><a href="../../../optimization/automaticoptimizatio/2dlasermachines/2dlasermachine1.html">Start the automatic optimization</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../optimization/automaticoptimizatio/punchingandpunchlasermachines/index.html">Punching and punch laser machines</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../optimization/automaticoptimizatio/punchingandpunchlasermachines/punchingmachine.html">Parameter Processing optimization</a></li>
+        <li><button class="tree blank"></button><a href="../../../optimization/automaticoptimizatio/punchingandpunchlasermachines/punchingmachin1.html">Starting automatic optimization</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../../../optimization/automaticoptimizatio/trulasercenter7.html">TruLaser Center 7030 (L26)</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../optimization/optimizeinteractivel/index.html">Optimize interactively</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../optimization/optimizeinteractivel/2dlasermachines/index.html">2D Laser Machines</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../optimization/optimizeinteractivel/2dlasermachines/2dlasermachines.html">Parameters: Change the order interactively</a></li>
+        <li><button class="tree blank"></button><a href="../../../optimization/optimizeinteractivel/2dlasermachines/2dlasermachine1.html">Chang the order interactively</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../optimization/optimizeinteractivel/punchingandpunchlasermachines/index.html">Punching / Punch laser machines</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../optimization/optimizeinteractivel/punchingandpunchlasermachines/definingthetool.html">Define the tool sequence</a></li>
+       </ul>
+      </li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../optimization/checkingmachining/index.html">Checking machining</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../optimization/checkingmachining/2dlasermachines/index.html">2D laser machines, TruLaser Center 7030 (L26)</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../optimization/checkingmachining/2dlasermachines/2dlasermachines.html">Collision check</a></li>
+        <li><button class="tree blank"></button><a href="../../../optimization/checkingmachining/2dlasermachines/2dlasermachine1.html">Performing a collision check</a></li>
+        <li><button class="tree blank"></button><a href="../../../optimization/checkingmachining/2dlasermachines/2dlasermachine2.html">Displaying a collision log</a></li>
+       </ul>
+      </li>
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../optimization/checkingmachining/punchingandpunchlasermachines/index.html">Punching machines and punch laser machines</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../optimization/checkingmachining/punchingandpunchlasermachines/punchingmachine.html">Starting a check cycle manually</a></li>
+        <li><button class="tree blank"></button><a href="../../../optimization/checkingmachining/punchingandpunchlasermachines/punchingmachin1.html">Automatic testing</a></li>
+       </ul>
+      </li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../optimization/punchingmachinepunch/index.html">Positioning path</a>
+     <ul class="hide">
+      <li>
+       <button class="tree closed"></button>
+       <a href="../../../optimization/punchingmachinepunch/2dlasermachines/index.html">2D laser machines</a>
+       <ul class="hide">
+        <li><button class="tree blank"></button><a href="../../../optimization/punchingmachinepunch/2dlasermachines/2dlasermachines.html">Positioning path</a></li>
+        <li><button class="tree blank"></button><a href="../../../optimization/punchingmachinepunch/2dlasermachines/2dlasermachine1.html">Create a positioning path automatically</a></li>
+        <li><button class="tree blank"></button><a href="../../../optimization/punchingmachinepunch/2dlasermachines/2dlasermachine2.html">Change a positioning path manually</a></li>
+       </ul>
+      </li>
+      <li><button class="tree blank"></button><a href="../../../optimization/punchingmachinepunch/trulasercenter7.html">TruLaser Center 7030 (L26)</a></li>
+      <li><button class="tree blank"></button><a href="../../../optimization/punchingmachinepunch/punchingmachine.html">Punching / Punch laser machines</a></li>
+      <li><button class="tree blank"></button><a href="../../../optimization/punchingmachinepunch/deletingapositi.html">Delete a positioning path</a></li>
+     </ul>
+    </li>
+    <li><button class="tree blank"></button><a href="../../../optimization/punchingmachinespunc.html">Repositioning</a></li>
+    <li><button class="tree blank"></button><a href="../../../optimization/programmingrepositio.html">Programming repositioning</a></li>
+    <li><button class="tree blank"></button><a href="../../../optimization/optimizationlevels.html">Optimization levels</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../../../optimization/rearranging/index.html">Rearranging</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../../../optimization/rearranging/2dlasermachiner.html">2D laser machine</a></li>
+      <li><button class="tree blank"></button><a href="../../../optimization/rearranging/punchingmachinespunc.html">Punching machines, punch laser machines, TruLaser Center 7030 (L26)</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../palletizing/index.html">Palletizing</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../../palletizing/palletizingview.html">Palletizing view</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/graphicdisplay.html">Graphic display</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/changestackingm.html">Change stacking method</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/palletizingparameter.html">Palletizing parameters</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/changingthepall.html">Change palletizing parameter</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/modifyingstacki.html">Modify stack item data</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/palletizationwithpal.html">Palletization with pallet change</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/draggingstackbe.html">Drag stack between pallets</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/palletizingacrossshe.html">Palletizing across sheets</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/addingtopallets.html">Add to pallet sheet by sheet</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/repalletizingsh.html">Repalletize sheet by sheet</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/combiningdiffer.html">Combine different stacks</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/clearingcollisi.html">Clear collisions</a></li>
+    <li><button class="tree blank"></button><a href="../../../palletizing/processingastack.html">Processing a stack</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../ncfileofthesheetprog/index.html">NC file of the sheet program</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../../ncfileofthesheetprog/creatinganncfileinte.html">Create NC file in TecZone Cut</a></li>
+    <li><button class="tree blank"></button><a href="../../../ncfileofthesheetprog/displayingandpr.html">Display/process NC program</a></li>
+    <li><button class="tree blank"></button><a href="../../../ncfileofthesheetprog/simulation.html">Simulation</a></li>
+    <li><button class="tree blank"></button><a href="../../../ncfileofthesheetprog/productionpackage.html">Production package</a></li>
+    <li><button class="tree blank"></button><a href="../../../ncfileofthesheetprog/usingthencpostp.html">NC post-processing program</a></li>
+    <li><button class="tree blank"></button><a href="../../../ncfileofthesheetprog/smartcollisionpreven.html">Smart Collision Prevention</a></li>
+    <li><button class="tree blank"></button><a href="../../../ncfileofthesheetprog/punchingmachine.html">Check cycle</a></li>
+    <li><button class="tree blank"></button><a href="../../../ncfileofthesheetprog/toolcheckformingheig.html">Tool Check Forming Height</a></li>
+    <li><button class="tree blank"></button><a href="../../../ncfileofthesheetprog/creatingchamfersandc.html">Chamfers and countersinks</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../../specialmachines/index.html">Special machines</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../../specialmachines/programmingthet.html">TruLaser 8000 Coil Edition</a></li>
+    <li><button class="tree blank"></button><a href="../../../specialmachines/configuringandp.html">TruMatic 5000 with SheetMaster</a></li>
+    <li><button class="tree blank"></button><a href="../../../specialmachines/3axisoutputform.html">NC output formats</a></li>
+    <li><button class="tree blank"></button><a href="../../../specialmachines/punchingmachin1.html">NC file parameters</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../../index.html">Configure machines</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="../index.html">Process rule > Machine</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="index.html">Machine rules: 2D laser machine</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Machine rules: 2D laser machine</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>In the set of machine rules, variables allow specific settings to be made for
+the active machine. The variables in the process rules concern all machines and
+the complete programming system.</p>
+</li>
+<li>
+<p>In the internal, password-protected rules, variables can only be changed with the help of Technical Service.</p>
+</li>
+<li>
+<p>Changes to the public rules are retained after an update.</p>
+</li>
+<li>
+<p>The variable shown in the machine rules depends on the active machine.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><span class="image"><img src="img/notice.png" alt="Notice"></span></p>
+</div>
+<div class="paragraph">
+<p><strong>Deleted or incorrect variables can lead to inoperable NC programs!</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Do not delete TRUMPF variables.<br></p>
+</li>
+<li>
+<p>Check all entries and changes.<br></p>
+</li>
+<li>
+<p>If required: contact Technical Service.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+By entering filter criteria, the number of variables displayed can be
+limited.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_machine_rules_for_2d_laser_machine_a_d">Machine rules for 2D laser machine: A-D</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Machine rules for 2D laser machine: A-D</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Variable name of the machine rules</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Abstandsregelung_EinfahrtiefeX</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Distance regulation, run-in depth in X.</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Abstandsregelung_EinfahrtiefeY</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Distance regulation, run-in depth in Y.</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ApproachingCornerActiveForOuterContours</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Should the starting corner be taken into account when approaching outer contours?<br></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No<br></p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ApproachingCornerNumberForOuterContours</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Starting corner number for outer contours.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ApproachingCornerPartGroups</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Part group for each angular position:<br></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No<br></p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AuflagestegWerkstoffIgnorieren</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The assignment of the material to the slat is ignored.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DistanceLabelPartContour</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimum distance between the mark and the next nearest part contour on which the mark has been attached. Value is preset to 10 mm.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DistanceTextDataMatrix</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Distance between the text marking and the marking if both marking types are attached to a part<br>
+<br>
+Value is preset to 10 mm.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DrawingCleanTolerance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>Tolerance value for geometry preparation during loading</em>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_machine_rules_for_2d_laser_machine_e_h">Machine rules for 2D laser machine: E-H</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Machine rules for 2D laser machine: E-H</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Variable name of the machine rules</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EdgeLineBevel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cut chamfers and countersinks with EdgeLine Bevel.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EdgeLineBevelAlwaysWithDialog</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Activated: When creating the NC file, the EdgeLine Bevel user interface is also opened if a part does not have any EdgeLine Bevel processing. EdgeLine Bevel processings can be added in this way.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EdgeLineBevelHeadlessMode</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Activated: The EdgeLine Bevel user interface is opened when the NC file is created.<br>
+<br>
+Not activated: When creating the NC file, EdgeLine Bevel processing operations are calculated. However, the EdgeLine Bevel user interface is not opened.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EinrichteplanFormular</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name for the default setup plan form.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EinrichteplanOptionen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Create bit field for setup plan options for NC.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EnableNcSignature</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Activate code signature in the NC program:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EpZeitAusgabeFormat</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Output format of machine time in setup plan</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>1 = Decimal</p>
+</li>
+<li>
+<p>2 = h:m:s</p>
+</li>
+<li>
+<p>3 = Both</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FlyCuttingEndLength</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Length of travel motion after end of contour.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FlyCuttingEndRadius</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shape of travel motion after end of contour.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FlyLineMaxSize</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum size of the FlyLine range</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FocusOffsetAllowed</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Focal position offset on approach:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FoilThicknessConsideredInPalletizing</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>Single-film sheet: the value of<br>
+<code>FoilThicknessConsideredInPalletizing</code><br>
+is added to the sheet thickness.</p>
+</li>
+<li>
+<p>Double-film sheet: double the value of<br>
+<code>FoilThicknessConsideredInPalletizing</code><br>
+is added to the sheet thickness.</p>
+</li>
+<li>
+<p>The value for FoilThicknessConsideredInPalletizing is 0.0 mm in delivery condition. The value applies to all materials and films.</p>
+</li>
+<li>
+<p>The value is taken into account for newly created removals.</p>
+<div class="paragraph">
+<p>Exception: for SheetMaster withdrawals (not AK09), the value is also taken into account for existing removals.</p>
+</div>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FunktionBSSEnabled</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine supports FlyLine.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FunktionPosiAufSchneidabstandEnabled</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine can position to cutting distance (Laser_off (4)).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FunktionTcPosModeEnabled</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine can shut down flying (TC_POS_MODE (1)).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HPKennung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HPKennung is set before the alphanumeric program number.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_machine_rules_for_2d_laser_machine_i_l">Machine rules for 2D laser machine: I-L</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Machine rules for 2D laser machine: I-L</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Variable name of the machine rules</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LasCoolLineFreeBlowingTime</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">With CoolLine: Time for cleaning the spray nozzle by air blowing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LasCoolLineGasFlushingTime</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">With CoolLine: Time for gas purging to free the cutting nozzle from water</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LaserCoolLineEnabled</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Should CoolLine be allowed?</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LaserFocalLength</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lens focal length. Separate several lenses with a comma.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LaserFocalLengthPossible</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lens focal length. Separate several lenses with a comma.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LaserGas</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Types of gas which are available for lasers at the machine:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>1 = O<sub>2</sub></p>
+</li>
+<li>
+<p>2 = N<sub>2</sub></p>
+</li>
+<li>
+<p>3 = Customer</p>
+</li>
+<li>
+<p>4 = Air</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LaserHead_ToNc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output Laser_Head table in NC program.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LaserLttSpecPreSql</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Special addition for LTT selection</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LaserLttSpecSql</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Special addition for LTT selection</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LaserMatStd</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Material standard for the LTT selection:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0: DIN EN (Europe)</p>
+</li>
+<li>
+<p>1: AISI (America)</p>
+</li>
+<li>
+<p>2: JIS (Japan)</p>
+</li>
+<li>
+<p>3: Guo Biao (China)</p>
+</li>
+<li>
+<p>-1: Other countries</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LaserXControl</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine has a Laser X control.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LastUsedNcName</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last NC program name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LiftMasterMitEinzelsauger</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program the LiftMaster with individual suction cups.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LiftVacuumShowTestDia</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Do you want the test radius around the suction cup to be depicted by a circle?</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LttViewerNameLengthMax</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum length of the name of a laser technology table.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_machine_rules_for_2d_laser_machine_m_p">Machine rules for 2D laser machine: M-P</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Machine rules for 2D laser machine: M-P</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Variable name of the machine rules</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MachineExchangeDir</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Absolute path to the machine exchange directory. If the path specification is empty, the path goes to the transfer directory. For machines with active mGuard (all machines from 2016), the path goes to the synchronization server.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MaschCtrlVersion</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Current machine serial release.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MaschDiasVersion</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Current ControlLine version of the machine. (See machine control).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MaschLasVersion</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Current laser control version of the machine. (See machine control).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MaschMmcVersion</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Current MMC version of the machine. (See machine control)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MaschNcVersion</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Current NC version of the machine. (See machine control)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MaschPlcVersion</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Current PLC version of the machine. (See machine control)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MinPressureForActivatingLoadingAid</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Only for TruLaser Center 7030 (L26):<br>
+<br>
+Sheet contact pressure in N/m<sup>2</sup>, from which the insertion aids are automatically activated in automatic mode.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MinRoundingRadius</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimum radius for rounding.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NcCallZelos</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Optimized time calculation module for calculation of runtimes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = do not use.</p>
+</li>
+<li>
+<p>1 = use.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <em>MaschCtrlVersion</em> variable must contain a valid control version of the machine.</p>
+</div>
+<div class="paragraph">
+<p>The optimized time calculation module is available for the following machines: TruLaser 1030 (L88), TruLaser 1040 (L88), TruLaser 1060 (L88), TruLaser 3030 (L49), TruLaser 3030 (L81), TruLaser 3040 (L81), TruLaser 3060 (L81), TruLaser 5030 (L68), TruLaser 5030 (L76), TruLaser 5040 (L76), TruLaser 5060 (L76), TruLaser Center 7030 (L26).</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NcLinkLiteModus</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>NcLink.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>1 = Simple mode active</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NcLinkProduktionsPlanTyp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configured NcLink-production plan type.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NCMitGrafik</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Output graphic (registration parts) in the NC program:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0: No output</p>
+</li>
+<li>
+<p>1: Output graphic in GEO format.</p>
+</li>
+<li>
+<p>2: Output graphic in SVG format.</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NCNameInitMode</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>NC program name</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>1 = By sheet file name</p>
+</li>
+<li>
+<p>2 = According to rule</p>
+</li>
+<li>
+<p>3 = Self-holding user-dependent</p>
+</li>
+<li>
+<p>4 = Self-holding machine-dependent</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NcWriteScrapGeometry</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p>When a scrap part is unloaded with an unloading automation system:</p>
+</li>
+<li>
+<p>0 = Geometric data of the scrap part is not written to the NC program file. Remainder sheets disposed of with the SheetMaster (scrap or scrap skeleton with suction cup) are assigned a removal number on the machine.</p>
+</li>
+<li>
+<p>1 = Geometric data of the scrap part is written to the NC program file. Remainder sheets disposed of with the SheetMaster (scrap or scrap skeleton with suction cup) are displayed on the machine as a graphic.</p>
+</li>
+<li>
+<p>When the NC program is created, the contour of the scrap part is written to the NC program file and displayed on the machine during disposal.</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NestDefaultStartingCorner</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Select default start corner:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0: No default start corner</p>
+</li>
+<li>
+<p>1: Bottom left</p>
+</li>
+<li>
+<p>2: Top left</p>
+</li>
+<li>
+<p>3: Bottom right</p>
+</li>
+<li>
+<p>4: Top right</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">P2MrNcL_DoOutpurSetInchForInch</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Should SET_INCH be output in the NC program if the surface is set in inch format?</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PalletizingDefaultMaxTotalInTheStack</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Default value of the maximum number of parts in the stack.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = The maximum number of parts in the stack is calculated automatically based on the part size and sheet thickness. The value is calculated by dividing the shorter side of the circumscribing rectangle by the sheet thickness.</p>
+</li>
+<li>
+<p>1 - 9999 = Fixed value for maximum number of parts in stack</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PalletizingShowLiftInFeedback</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Display lift during interactive stack movement:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PalletizingShowUnloadingAreaLimits</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Output of border lines of valid stacking area in the palletizing graphics:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PalletizingStackDefaultParts</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Preset stacking specifications for finished parts:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>1 = <em>Depositing mandatory</em></p>
+</li>
+<li>
+<p>2 = <em>Depositing optional</em></p>
+</li>
+<li>
+<p>3 = <em>Soft dropping</em></p>
+</li>
+<li>
+<p>4 = <em>Dropping</em></p>
+</li>
+<li>
+<p>5 = <em>drop-dynamic mandatory</em></p>
+</li>
+<li>
+<p>6 = <em>drop-max.stack</em></p>
+</li>
+<li>
+<p>7 = <em>drop-dynamic optional</em></p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PalletizingStackDefaultScrap</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Preset stacking specifications for scrap parts:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>1 = <em>Depositing mandatory</em></p>
+</li>
+<li>
+<p>2 = <em>Depositing optional</em></p>
+</li>
+<li>
+<p>3 = <em>Soft dropping</em></p>
+</li>
+<li>
+<p>4 = <em>Dropping</em></p>
+</li>
+<li>
+<p>5 = <em>drop-dynamic mandatory</em></p>
+</li>
+<li>
+<p>6 = <em>drop-max.stack</em></p>
+</li>
+<li>
+<p>7 = <em>drop-dynamic optional</em></p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PalletizingStackDefaultSkeleton</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Preset stacking specifications for scrap skeleton:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>1 = <em>Depositing mandatory</em></p>
+</li>
+<li>
+<p>2 = <em>Depositing optional</em></p>
+</li>
+<li>
+<p>3 = <em>Soft dropping</em></p>
+</li>
+<li>
+<p>4 = <em>Dropping</em></p>
+</li>
+<li>
+<p>5 = <em>drop-dynamic mandatory</em></p>
+</li>
+<li>
+<p>6 = <em>drop-max.stack</em></p>
+</li>
+<li>
+<p>7 = <em>drop-dynamic optional</em></p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PathCorrectionBeforeReducedApproaching</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output path correction prior to reduced approach speed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PosLevelMarkingHigh</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Positioning height for a large sheet thickness range during marking.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PosLevelMarkingLow</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Positioning height for a small sheet thickness range during marking.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PosLevelSheetThickness</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Limit value for the sheet thickness range during marking.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_machine_rules_for_2d_laser_machine_q_z">Machine rules for 2D laser machine: Q-Z</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Machine rules for 2D laser machine: Q-Z</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Variable name of the machine rules</th>
+<th class="tableblock halign-left valign-top">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RangerFor2Head</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Areas of 2-head transfer.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Meaning:</p>
+</li>
+<li>
+<p>Minimum range head 1</p>
+</li>
+<li>
+<p>Maximum range header 1 | 0 | Minimum range header 2</p>
+</li>
+<li>
+<p>Maximum range head 2</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RangerToleranceFor2Head</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reduction of working range.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RepositAdditionalPalletUnit</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Oversize-format machine with additional sheet?</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RepositAllowed</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Permit repositioning mode?</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RepositPalletSize</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Size of the oversized pallet changer.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RepositRangeTolerance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reduction of working range.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sc_BAHNK_ONOF</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Laser cutting with active path correction to control:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+<li>
+<p>2 = Path correction on the machine as defined in the rules.</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SC_ZUENDPUNKT_KANTE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SecondPierceInSheetCut</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output second piercing for separation cuts with a common piercing point.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SheetThicknessForReductionPartContour</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Material thickness from which a reduction on the finished part edge is to be created. Setting only applies for separating cut intersections.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SheetThicknessForReductionSheetCutEnd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Material thickness from which a reduction on the separating cut end is to be created.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SMSpeedPushOutWithSuction</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Only for TruLaser Center 7030 (L26).<br>
+<br>
+Activate SortMaster Speed Shuttle suction cups during push-out:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Automatic</p>
+</li>
+<li>
+<p>2 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SplitDirectionForReposit</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Line direction at which processings are split:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = Horizontal</p>
+</li>
+<li>
+<p>1 = Vertical</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SicherheitMagnetanwahl</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Safety factor during automatic magnetic suction cup and magnet gripper selection.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SicherheitSaugeranwahl</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Safety factor during automatic suction cup selection.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SortedPartInhibitForMicrojoint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Automatic disable of microjoint at end of contour for parts with unloading processes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SortmasterKollisionsbereichMinX</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Indicates where the collision range is in X.<br>
+<br>
+Example:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If the machine is 147 mm left of the sorting pallet: enter 147.</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SortmasterLeisteMindestverstellposition</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimum adjustment position of the bar on the SortMaster.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">T1MSrNcL_AnfahrMuldeStartPkt</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Contour starting point of the approach dimple:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>1 = Middle</p>
+</li>
+<li>
+<p>2 = Before rounding</p>
+</li>
+<li>
+<p>3 = After rounding</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Only for approach dimples created via the tool guide <em>Change approach parameters</em>.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">T2MSrNcL_DoOutputTcPartEnd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output of TC_PART_END.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">T2MSrNcL_HPKennung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Main program identification.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">T2SrMaL_AKOLL_LUFT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Collision check and safety distance to contour.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">T3MrGuiL_AutoTransferPrpAktiv</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Trigger transfer for NC files without query:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">T4MSrNc_ZeitangabeErp</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Time output:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = Normal</p>
+</li>
+<li>
+<p>1 = Customer responsibility</p>
+</li>
+<li>
+<p>2 = No information</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TaskPanelMaxNumOfIssuesPerTypeToDisplay</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The maximum number of entries to be displayed per job. As the last entry per job, the number of additional points which exist is displayed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TimeDelayContourChanging</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Required time for contour change (in seconds).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TimeDelayGasPressureChanging</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Required time for gas pressure change (in seconds).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VaporizingWithSprintLas</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Carry out vaporization with SprintLine?</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>0 = No</p>
+</li>
+<li>
+<p>1 = Yes</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_machine_rules_for_2d_laser_machine_a_d">Machine rules for 2D laser machine: A-D</a>
+  </li>
+  <li level="1">
+   <a href="#_machine_rules_for_2d_laser_machine_e_h">Machine rules for 2D laser machine: E-H</a>
+  </li>
+  <li level="1">
+   <a href="#_machine_rules_for_2d_laser_machine_i_l">Machine rules for 2D laser machine: I-L</a>
+  </li>
+  <li level="1">
+   <a href="#_machine_rules_for_2d_laser_machine_m_p">Machine rules for 2D laser machine: M-P</a>
+  </li>
+  <li level="1">
+   <a href="#_machine_rules_for_2d_laser_machine_q_z">Machine rules for 2D laser machine: Q-Z</a>
+  </li>
+ </ul>
+</aside>
+
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="../index.html">Process rule > Machine</a></span>
+ <span class="next"><a href="managingvariable.html">Managing variables in the machine rules</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 by TRUMPF SE + Co. KG. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../../res/index.js"></script>
+    <script src="../../../res/files.js"></script>
+    <script src="../../../res/site.js"></script>
+
+    
+</body>
+</html>
