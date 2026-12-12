@@ -1,0 +1,634 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Nori as a basis</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Code base</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Code base</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Nori.html">Nori as a basis</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Nori as a basis</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Nori is the geometry and rendering library FRobot is built on. It draws the 3D view with OpenGL, gives the maths
+types (<code>Point3</code>, <code>Matrix3</code> …), loads the robots (<code>Mechanism</code>), checks collisions (<code>OBBTree</code>) and finds files (<code>Lib</code>).
+FRobot does not need Nori&#8217;s source to work, but it calls its types everywhere. This page is the practical model of
+how to use it.</p>
+</div>
+<div class="paragraph">
+<p>Nori is vendored in the repository (<code>Nori</code>). <code>FRobot.csproj</code> builds its <code>Core</code>, <code>Lux</code> and <code>Host\WPF</code> projects with
+FRobot and copies Nori&#8217;s native DLLs (<code>freetype.dll</code>, <code>glfw3.dll</code>) into <code>Bin</code>. <code>CLAUDE.md</code> names the <code>N:</code> drive,
+Nori&#8217;s home on the developers' PCs; the main window points <code>NORIROOT</code> at the vendored copy when it is not set. Nori is
+also the base of TRUMPF Flux&#8217;s maths, so its types mean the same as Flux&#8217;s (see <a href="FluxApi.html">How to work with the Flux
+API</a>).</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/nori-layers.png" alt="FRobot on top of Nori.Host.WPF" width="Nori.Lux and Nori.Core" height="900">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_three_assemblies">The three assemblies</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Assembly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it gives you</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Nori.Core</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">maths and geometry (<code>Point3</code>, <code>Vector3</code>, <code>Matrix3</code>, <code>CoordSystem</code>, <code>Bound3</code>, <code>Poly</code>, <code>Mesh3</code>), the robot
+model <code>Mechanism</code>, collision <code>OBBTree</code> / <code>OBBCollider</code>, the paper folder (<code>PaperFolder</code>), DXF reading, the global <code>Lib</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Nori.Lux</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the 3D rendering: <code>Lux</code>, <code>Scene3</code>, the scene graph of <code>VNode`s (`GroupVN</code>, <code>XfmVN</code>, <code>Mesh3VN</code> …), the draw
+calls, offscreen pictures (<code>Scene.RenderImage</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Nori.Host.WPF</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the OpenGL view inside WPF (<code>WPFHost.Init</code>), the camera control (<code>SceneManipulator</code>), and the mouse
+and keyboard as reactive streams (<code>Hub.Mouse</code>, <code>Hub.Keyboard</code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_render_loop_you_never_write_one">The render loop: you never write one</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Nori runs the loop. Your job is only:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Make a scene and show it: <code>Lux.UIScene = mRobotScene;</code> (<code>MainWindow.xaml.cs:56-57</code>).</p>
+</li>
+<li>
+<p>Give it a tree of <code>VNode`s: `Root = new GroupVN ([…])</code>, a background colour (<code>BgrdColor</code>) and a bound (<code>Bound</code>, used
+by <strong>Zoom Extents</strong>).</p>
+</li>
+<li>
+<p>In each of your own <code>VNode`s, implement `SetAttributes ()</code> and <code>Draw ()</code>.</p>
+</li>
+</ol>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">public override void SetAttributes () {
+   Lux.Color = Color4.Red;      // state is set BEFORE drawing, it is not a parameter
+   Lux.LineWidth = 2f;
+   Lux.ZLevel = 10;             // drawing order: higher is drawn later
+}
+public override void Draw () {
+   Lux.Lines (mPts);            // each pair of points is one segment
+}</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>SetAttributes</code> runs first and sets the drawing state; <code>Draw</code> then sends the geometry.</p>
+</li>
+<li>
+<p>Do no heavy work in <code>Draw</code>: work it out when the data changes, and call <code>node.Redraw ()</code>.</p>
+</li>
+<li>
+<p>A node with <code>Streaming = true</code> is drawn <strong>every frame</strong> (for moving things). Most of FRobot&#8217;s own nodes are
+streaming, among them <code>TcpVN</code>, <code>DrawingVN</code> and <code>PartVN</code> (<code>RobotScene.cs:10764</code>, <code>10810</code>, <code>10836</code>).</p>
+</li>
+<li>
+<p>A node class with the <code>[RedrawOnZoom]</code> attribute is also drawn again when the view zooms or pans (geometry in screen
+pixels).</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="_the_draw_calls">The draw calls</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Call</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it draws</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lux.Lines (ReadOnlySpan&lt;Vec3F&gt;)</code> (also <code>Vec2F</code>, <code>Vec2S</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">line segments, two points each</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lux.Points (ReadOnlySpan&lt;Vec3F&gt;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">points</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lux.Text (text, Vec2S pixel)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text at a screen position</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lux.Text2D (text, Vec2F pos, ETextAlign, Vec2S offset)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text anchored at a point</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a <code>Mesh3VN (mesh)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a mesh, shaded (<code>Mode = EShadeMode.Phong</code>, <code>Glass</code> …) in its <code>Color</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The state you set first: <code>Lux.Color</code>, <code>Lux.LineWidth</code>, <code>Lux.PointSize</code>, <code>Lux.TypeFace</code>, <code>Lux.ZLevel</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_scenes_and_vnode_lifetime">Scenes and VNode lifetime</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A <code>VNode</code> lives as long as someone holds it. It is visible while it is in the scene&#8217;s tree:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">var group = new GroupVN ([]);
+group.Add (node);          // shown
+group.Remove (node);       // hidden
+var moved = new XfmVN (Matrix3.Translation (x, y, z), boxVN);
+moved.Xfm = Matrix3.Translation (x2, y2, z2);   // moves the box</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>GroupVN</code> holds children and draws nothing itself.</p>
+</li>
+<li>
+<p><code>XfmVN</code> puts one child under a transform. FRobot moves the gripper, the TCP handle and the carried part this way.</p>
+</li>
+<li>
+<p>FRobot adds a small <code>ToggleVN</code> (a <code>GroupVN</code> that can switch its child off) and <code>ShadeVN</code> (<code>ShadeVN.cs</code>): a
+<code>Mesh3VN</code> that can also draw a mesh as its edges only, or not at all. The scene&#8217;s meshes are made as <code>ShadeVN</code>, so the
+<strong>Display</strong> panel can set each to Off, Wireframe, Glass or Solid, as TRUMPF Flux does.</p>
+</li>
+<li>
+<p>VNode classes must be registered once: <code>VNode.RegisterAssembly (Assembly.GetExecutingAssembly ())</code>
+(<code>MainWindow.xaml.cs:49</code>). It maps each public one-argument constructor to its argument&#8217;s type, so <code>ShadeVN</code> keeps its
+constructor <code>internal</code>: <code>Mesh3</code> is `Mesh3VN&#8217;s already, and a second one throws.</p>
+</li>
+<li>
+<p>Picture-in-picture (<code>Lux.AddSubScene (scene, Bound2)</code>) exists in Nori; FRobot no longer uses it.</p>
+</li>
+<li>
+<p>An offscreen picture of a scene: <code>Scene.RenderImage (size, format)</code>. The test hooks, the gripper gallery, the FRAME.DG
+configurator&#8217;s previews and the cell report&#8217;s views use it; it never captures the screen.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_mechanism_the_robots_kinematics">Mechanism: the robot&#8217;s kinematics</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A robot is a <code>Mechanism</code>, a tree of links read from <code>mechanism.curl</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">Mechanism root = Mechanism.Load (path);           // RobotScene.LoadMechanism, RobotScene.cs:396
+Mechanism? tip = root.FindChild ("Tip");
+joint.JValue = 45;                                 // set a joint, in degrees ...
+Matrix3 flange = tip.Xfm;                          // ... and read the forward kinematics
+foreach (var m in root.EnumTree ()) { … }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>JValue</code> is in degrees (or mm for a sliding joint), measured from the pose the link is drawn in (<code>JAsDrawn</code>).
+Setting it clears the cached transforms of the tree; <code>Xfm</code> is worked out again (<code>RelativeXfm * Parent.Xfm</code>) when it is
+read. That is the whole forward kinematics. Inverse kinematics is FRobot&#8217;s own (an analytic solver and a
+numeric one): see <a href="RobotImplementation.html">Implementation of a robot</a>.</p>
+</div>
+<div class="paragraph">
+<p>The ESTUN ER50B-2700&#8217;s <code>mechanism.curl</code> uses Nori&#8217;s newer schema, which the vendored reader cannot read; FRobot
+converts it on loading. The cell items, grippers and machines from Flux use the same <code>mechanism.curl</code> format
+(<code>FluxMesh.LoadMechanism</code>); a press brake is assembled from its own (<code>MachineRig</code>).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_obb_collision">OBB collision</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An <code>OBBTree</code> is a tree of oriented bounding boxes around a mesh&#8217;s triangles; two trees can be tested very fast.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-csharp hljs" data-lang="csharp">OBBTree tree = OBBTree.From (mesh);              // once per mesh
+OBBTree placed = tree.With (worldXfm);           // placed in the world; the tree itself is not changed
+using var bc = OBBCollider.Borrow ();            // borrow, so no allocation per test
+bool hit = bc.Check (placed, otherPlaced);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>FRobot builds one tree per robot link (once per robot folder, shared by every scene), for the gripper, the carried
+part, every cell element (from its crash mesh when it has one), a press brake per bend and ram state, and the sheets
+left on the pickup. It tests them in <code>CheckCollisions</code> (<code>RobotScene.cs:1741</code>, the red colouring) and <code>HasCollision</code>
+(<code>RobotScene.cs:9467</code>, the planner&#8217;s test). The floor is no tree: a half-space under the cell&#8217;s lowest point, which
+the part, the gripper and the arm may not reach into (<code>RobotScene.Floor.cs</code>).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_maths_types">Maths types</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it is</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Point3</code>, <code>Vector3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a position, a direction (double)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Matrix3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a 4 × 4 transform: <code>Matrix3.Translation (x, y, z)</code>, <code>Matrix3.Rotation (EAxis.X, rad)</code>, <code>Matrix3.From (cs)</code>
+(from that coordinate system back to the world), <code>GetInverse ()</code>. Transforms chain left to right: <code>a * b</code> is a, then b.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CoordSystem</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">an origin with X and Y axes (Z = X × Y); <code>CoordSystem.World</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Bound3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">an axis-aligned box</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Poly</code>, <code>Mesh3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a 2D outline; a triangle mesh (<code>Mesh3.Extrude</code>, <code>Mesh3.LoadFluxMesh</code>, <code>Mesh3.Sphere</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Color4</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a colour (<code>Color4.Red</code>, <code>Color4.Gray (n)</code>, <code>new Color4 (r, g, b)</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Vec3F</code>, <code>Vec2F</code>, <code>Vec2S</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float and pixel vectors for the draw calls</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Helpers you see everywhere: <code>45.0.D2R ()</code> (degrees to radians), <code>x.R2D ()</code>, <code>x.Clamp (lo, hi)</code>, <code>x.EQ (y)</code> (equal
+within a small tolerance).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_lib_the_global_toolkit">Lib: the global toolkit</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Call</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it does</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lib.Init ()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">starts Nori; once, first (<code>MainWindow.xaml.cs:23</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lib.Register (locator)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">adds a source of resource files</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lib.ReadBytes ("nori:…")</code>, <code>Lib.ReadLines (…)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">reads a resource</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lib.Trace (msg)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">writes a trace line through <code>Lib.Tracer</code>; FRobot shows it at the bottom right of the view
+(<code>Lib.Tracer = MessageVN.Print</code>, <code>RobotScene.cs:230</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lib.Post (action)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">runs an action on the UI thread</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lib.GetLocalFile ("name")</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a file in the app&#8217;s folder</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lib.Tessellate</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the 2D tessellator; FRobot sets <code>FastTess2D.Process</code> (<code>RobotScene.cs:174</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lib.AddNamespace ("FRobot")</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lets Nori&#8217;s curl reader find FRobot&#8217;s classes by name (<code>MainWindow.xaml.cs:28</code>)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect2">
+<h3 id="_resources_pix_and_nori">Resources: pix: and nori:</h3>
+<div class="paragraph">
+<p>Resource names start with a prefix that a registered <strong>locator</strong> resolves:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>nori:</code> is Nori&#8217;s own (shaders, fonts, cursors). It comes from <code>%NORIROOT%\Wad</code>; the main window points <code>NORIROOT</code>
+at the vendored <code>Nori</code> folder when it is not set, and <code>Nori.wad</code> (a zip) is used if it is beside the exe
+(<code>MainWindow.xaml.cs:18-22</code>, <code>:53-54</code>).</p>
+</li>
+<li>
+<p><code>pix:</code> is registered for FRobot: the zip <code>FRobot.wad</code> if it exists, else the <code>Wad</code> folder next to <code>Bin</code> (a
+<code>FileStmLocator</code>, <code>MainWindow.xaml.cs:24-27</code>). FRobot&#8217;s own code reads no <code>pix:</code> resources today: its icons and
+fonts are WPF resources (<code>Assets</code>), and the robots are read from <code>robots</code> as files. <code>Wad</code> holds only the old
+<code>FanucX</code> robot folder.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_in_the_code">In the code</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nori start, resource locators</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\MainWindow.xaml.cs:13-29</code>, <code>:52-57</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The scene</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:149</code> (<code>RobotScene : Scene3</code>), constructors <code>:151</code>, <code>:166</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The VNode classes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:10762-11458</code> (<code>TcpVN</code> … <code>MessageVN</code>); <code>FRobot\ShadeVN.cs:14</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Robot loading</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:396</code> (<code>LoadMechanism</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Collision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:1741</code> (<code>CheckCollisions</code>), <code>:9467</code> (<code>HasCollision</code>); <code>FRobot\RobotScene.Floor.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nori&#8217;s sources</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Nori\Core\Sim\Mechanism.cs</code>, <code>Nori\Core\Sim\OBBTree.cs</code>, <code>Nori\Lux\Scene\VNode.cs</code>, <code>Nori\Lux\LuxDraw.cs</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_three_assemblies">The three assemblies</a>
+  </li>
+  <li level="1">
+   <a href="#_the_render_loop_you_never_write_one">The render loop: you never write one</a>
+  </li>
+  <li level="2">
+   <a href="#_the_draw_calls">The draw calls</a>
+  </li>
+  <li level="1">
+   <a href="#_scenes_and_vnode_lifetime">Scenes and VNode lifetime</a>
+  </li>
+  <li level="1">
+   <a href="#_mechanism_the_robots_kinematics">Mechanism: the robot&#8217;s kinematics</a>
+  </li>
+  <li level="1">
+   <a href="#_obb_collision">OBB collision</a>
+  </li>
+  <li level="1">
+   <a href="#_maths_types">Maths types</a>
+  </li>
+  <li level="1">
+   <a href="#_lib_the_global_toolkit">Lib: the global toolkit</a>
+  </li>
+  <li level="2">
+   <a href="#_resources_pix_and_nori">Resources: pix: and nori:</a>
+  </li>
+  <li level="1">
+   <a href="#_in_the_code">In the code</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="FluxApi.html">How to work with the Flux API</a></span>
+ <span class="next"><a href="RobotImplementation.html">Implementation of a robot</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+  <script>
+    if (!hljs.initHighlighting.called) {
+      hljs.initHighlighting.called = true
+      ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+    }
+  </script>
+</body>
+</html>

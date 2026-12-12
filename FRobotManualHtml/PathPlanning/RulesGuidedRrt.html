@@ -1,0 +1,511 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Rules-guided RRT</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Path Planning</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a class="active" href="RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Path Planning</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="RulesGuidedRrt.html">Rules-guided RRT</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Rules-guided RRT</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Rules-guided RRT (faster)</strong> combines the rules and the RRT. The rules give the known path; the RRT bridges only the
+gap where that path is still blocked, and it looks for the bridge <strong>near</strong> the rule path.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_idea_in_plain_words">The idea in plain words</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The plain RRT fallback searches the whole joint space, and it waits until every rule, even the costly ones, has
+failed. In a crowded cell, that is slow: one rule (the inward curve past an obstacle) can spend a hundred thousand
+collision checks before it gives up.</p>
+</div>
+<div class="paragraph">
+<p>The rules-guided planner changes two things:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>It gives up sooner on the costly rule.</strong> The inward-curve search stops after 15 000 collision checks for a swing.</p>
+</li>
+<li>
+<p><strong>It searches where the answer probably is.</strong> The rule path is nearly right: it is usually blocked in one place only.
+So 70% of the RRT&#8217;s samples are drawn near the rule path, and only 30% anywhere. The trees also start from the
+clear rule vias at both ends, so they only need to bridge the gap between them.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The result is the same quality of plan, found 2-2.5 times faster in hard cells. Swings the rules clear within the
+limit are unchanged.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/guided-sampling.png" alt="Left: the fallback samples everywhere. Right: guided" width="most samples lie near the rule path" height="900">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_it_works">How it works</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>The rules run first, in their order</strong> (see <a href="RulesOnly.html">Rules only</a>): the standoff via, the inward curve, the
+vias over obstacles, the lift/away search, joint sequencing. The only difference: the inward-curve search stops after
+<code>GuidedPastBudget</code> = 15 000 collision checks.</p>
+</li>
+<li>
+<p><strong>A blocked swing goes to the RRT at once.</strong> In the cycle this is <strong>before</strong> the tilted standoffs (line 41) and before
+the relaxed safe distance (line 42). Those are tried only if the RRT finds no path.</p>
+</li>
+<li>
+<p><strong>Blocked legs are repaired one by one.</strong> The vias on the clear legs stay on the path.</p>
+</li>
+<li>
+<p><strong>The samples gather round the rule path.</strong> For 70% of samples: a random point on the rule path (in joint space) plus
+Gaussian noise of 15° per joint. The other 30% are uniform over the joint range, so the search can still find any
+route.</p>
+</li>
+<li>
+<p><strong>A whole-swing search starts from the clear rule vias.</strong> If a rule via itself collides and the whole swing must be
+sampled, the tree from the start also holds the clear rule vias leading out of it, and the tree from the goal the
+clear ones leading into it. (With anchors at a station, the trees grow from the anchors instead.)</p>
+</li>
+<li>
+<p><strong>Everything else is as in the fallback:</strong> the anchored straight ends, the joint limits, a reachable arm, no
+collision (the floor and the pickup stack included), the safe distance, the work envelopes, the J1 and wrist bands,
+the fine re-check at 0.05°, the cheapest of 3 attempts, the seeded search. See <a href="RrtFallback.html">RRT fallback</a>.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Some swings use this planner by themselves, even under <strong>Rules only</strong>: the swings to and from a machine (into the
+Loading, from the wait into the Unloading, out of the Unloading), the three swings of a regrip at the Overturner
+(into it, the switch from front to back, on to the Deposit) and a press brake&#8217;s swings out of and into its mouth. The
+rules still run first there; the RRT only bridges where they leave the swing blocked. At a press brake&#8217;s mouth the RRT
+comes last, after the tilted standoffs and the relaxed safe distance.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_the_trade_off">The trade-off</h3>
+<div class="paragraph">
+<p>With the limit, a few swings that the inward curve would have cleared after about 136 000 checks are taken by the RRT
+instead. Their route is then a sampled one rather than the rule&#8217;s curve. In practice: same plan in 10 of 13 sample
+solutions, and the 3 hard ones much faster.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_settings_and_limits">Settings and limits</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 40%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Constant</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inward-curve budget per swing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15 000 collision checks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.GuidedPastBudget</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Samples near the rule path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">70%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JointRrt.GuideBias</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Noise round the rule path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15° per joint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JointRrt.GuideSigmaDeg</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trees seeded from the clear rule vias</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">whole-swing search only</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JointRrt.StartSeed</code>, <code>GoalSeed</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All other limits</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">as the RRT fallback</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">see <a href="RrtFallback.html">RRT fallback</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_when_to_use_it">When to use it</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Crowded cells with many elements, where the rules leave swings red or take long.</p>
+</li>
+<li>
+<p>Large parts that leave little room.</p>
+</li>
+<li>
+<p>When planning time matters: on the 13 sample solutions (<code>--rrtmodetest</code>, FANUC cells) the hard cells plan 2-2.5
+times faster than with the fallback:</p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solution</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RRT fallback</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rules-guided</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TATPart_withoutRRT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">47.5 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19.3 s</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TATPart_withRRT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">21.6 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10.9 s</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRob_testcollision</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10.3 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.7 s (glob issues 2 &#8594; 1)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A 1 m × 1 m sheet in <code>clutteredcell</code> plans in 17 s instead of 25 s (it cannot be carried through that cell either
+way).</p>
+</div>
+</li>
+<li>
+<p>Prefer <strong>Rules only</strong> when you want swings built only from the rules, the same lines you could draw by hand.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_planners_compared">The planners compared</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>On <code>TATPart_withRRT.fr</code> (a FANUC M-20iD/25 with 9 cell elements), <code>--plannertest</code>, run on 2026-12-04:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6669%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Planner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Re-plan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RRT solved / runs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Glob errors</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Playback collisions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rules only</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16.0 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 / 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RRT fallback</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17.5 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 / 1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Rules-guided RRT</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11.2 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 / 2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_in_the_code">In the code</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The switch, and the swings that turn it on themselves</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GuidedRrt</code> = <code>Experimental.RrtGuided</code> or <code>mGuidedHere</code>, <code>FRobot/RobotScene.cs:4707</code>; set per swing <code>:4050</code>, in the net <code>:6778</code>, for the overlapped cycle <code>FRobot/RobotScene.Overlap.cs:139</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The inward-curve budget</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GuidedPastBudget</code>, <code>FRobot/RobotScene.cs:6685</code>; applied in <code>BuildJointTransition</code> <code>:6339</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RRT before the tilts (not at a press brake&#8217;s mouth)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mRrtAllowed = GuidedRrt &amp;&amp; …</code>, <code>FRobot/RobotScene.cs:4055</code>; the press brake&#8217;s RRT pass <code>:4143</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Guided sampling and tree seeds</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JointRrt.Guide</code>, <code>GuideBias</code>, <code>GuideSigmaDeg</code>, <code>StartSeed</code>, <code>GoalSeed</code>, <code>FRobot/JointRrt.cs:51</code>-<code>55</code>; <code>Sample</code> <code>:150</code>; seeds <code>Grow</code> <code>:87</code>-<code>88</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The guided repair</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RrtRepair (keys, guided)</code>, <code>FRobot/RobotScene.cs:6369</code>, <code>:6120</code>; whole-swing seeds <code>:6298</code>-<code>6303</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Window label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot/ExperimentalFeatures.cs:85</code>; Recompute panel label <code>FRobot/RecomputeWindow.xaml.cs:112</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tests</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot/testscripts/RrtModeTest.cs</code> (<code>--rrtmodetest</code>), <code>PlannerTest.cs</code> (<code>--plannertest</code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_idea_in_plain_words">The idea in plain words</a>
+  </li>
+  <li level="1">
+   <a href="#_how_it_works">How it works</a>
+  </li>
+  <li level="2">
+   <a href="#_the_trade_off">The trade-off</a>
+  </li>
+  <li level="1">
+   <a href="#_settings_and_limits">Settings and limits</a>
+  </li>
+  <li level="1">
+   <a href="#_when_to_use_it">When to use it</a>
+  </li>
+  <li level="1">
+   <a href="#_the_planners_compared">The planners compared</a>
+  </li>
+  <li level="1">
+   <a href="#_in_the_code">In the code</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="RrtFallback.html">RRT fallback</a></span>
+ <span class="next"><a href="PressBrakePlanning.html">At a press brake</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

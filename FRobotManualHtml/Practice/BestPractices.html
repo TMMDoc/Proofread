@@ -1,0 +1,517 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Best practices</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Practical application</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a class="active" href="BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Practical application</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="BestPractices.html">Best practices</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Best practices</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>A good robot solution rests on three things: a good <strong>layout</strong> of the cell, a good <strong>gripper</strong> and a few <strong>manual
+corrections</strong> where the automatic plan is not perfect. This page collects the rules that worked in real cells, and
+shows where you set them in FRobot.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/cell-layout-flow.png" alt="The proposed layout: pickup" width="regrip and centering" height="bending">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_layout">Layout</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_follow_the_material_flow">Follow the material flow</h3>
+<div class="paragraph">
+<p>Let the parts flow <strong>clockwise</strong> round the robot, with short travel:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Pickup</strong> from a pallet or dispenser,</p>
+</li>
+<li>
+<p><strong>Regrip and centering</strong>,</p>
+</li>
+<li>
+<p><strong>Bending</strong> in the machine,</p>
+</li>
+<li>
+<p><strong>Deposit</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The tool and gripper changers sit outside this circle.</p>
+</div>
+<div class="paragraph">
+<p>FRobot simulates the pickup, the centering, the regrip at the Overturner, the bending (press brake or panel
+bender) and the deposit. Stack height control, gripper change and tool change are done by the robot&#8217;s HMI and the
+post-processor, not by the simulation.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_where_the_robot_stands">Where the robot stands</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>If the machine is also used for manual bending, put the robot opposite the machine&#8217;s HMI panel (on the right side).</p>
+</li>
+<li>
+<p>Choose the distance so that the robot reaches the <strong>left end of the machine</strong> both along X and along Y.</p>
+</li>
+<li>
+<p>An <strong>off-centre</strong> robot helps: the arm can stretch out with the elbow (J3) low.</p>
+</li>
+<li>
+<p>Put the robot <strong>as far from the machine as you can</strong>: it gains reach and bends in a low pose. But every point of
+the work must stay reachable <strong>with some buffer</strong> in the work envelope. A good test: a part at both outer ends of the
+machine can still be reached.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In FRobot the machine is a cell element like any other: add it with <strong>add</strong> ▸ <strong>Machine (Library)</strong> and place it in
+the <strong>Frames</strong> panel. Its user frame is the bend line.</p>
+</div>
+<div class="paragraph">
+<p>In TRUMPF Flux the robot&#8217;s position against the machine is set in <strong>Database</strong> ▸ <strong>Machines</strong> ▸ <strong>Cell configuration</strong>, and the
+tools' default place along the die in <strong>Application settings</strong> ▸ <strong>Bend CAM</strong> ▸ <strong>Bend Cell</strong> ▸ <strong>Robot Tool Shift</strong>. For a
+press brake, FRobot asks TRUMPF Flux for its bend plan and keeps the part away from the robot&#8217;s own line along the die:
+where a bend would lie within 500 mm of it, FRobot judges places at least 500 mm to either side, a whole robot cycle
+each, and asks TRUMPF Flux for the plan at the best one. A part&#8217;s own <code>.fx</code> is kept where it was programmed. See
+<a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a> and <a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a>.</p>
+</div>
+<div class="paragraph">
+<p>FRobot also treats the floor as an obstacle: the lowest point of the robot&#8217;s foot and of the cell elements. The
+part, the gripper and the arm keep 40 mm above it where there is room, and never come closer than 10 mm, except over
+and beside a station whose surface lies within 40 mm of the floor, where the part is put down and picked up. So place
+each station, the robot and the machine at their real heights.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_a_tilted_robot">A tilted robot</h3>
+<div class="paragraph">
+<p>A robot with a long upper arm (J2 to J3) easily hits the part or itself. Tilting the robot lowers the elbow below the
+bend line. In TRUMPF Flux the tilt angles are in <strong>Application settings</strong> ▸ <strong>Bend CAM</strong> ▸ <strong>Bend Cell</strong> ▸ <strong>Robot X rot</strong>.
+FRobot has no setting for a tilted robot: there the robot stands upright.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_gripper">The gripper</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The gripper matters most. Aim for:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>no collisions,</p>
+</li>
+<li>
+<p>as few regrips as possible,</p>
+</li>
+<li>
+<p>a safe grip.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The best grippers are <strong>symmetric</strong>: they allow a 180° regrip, so a box can be bent with a single regrip.</p>
+</div>
+<div class="paragraph">
+<p>A good sequence with a straight gripper:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Pick the part up as far as possible from the side bends, so the robot stays clear of the machine.</p>
+</li>
+<li>
+<p>Regrip in the tilted position: there is less risk of the robot hitting the machine. Grip as close to the bend line
+as you can.</p>
+</li>
+<li>
+<p>This leaves the most room between robot and machine.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>With an <strong>eccentric</strong> gripper you can only turn the gripper by 90°, so you need at least two regrips.</p>
+</div>
+<div class="paragraph">
+<p>In FRobot, a new solution chooses a gripper for the part from the database. At a press brake it first takes one
+that fits the finished part&#8217;s holding face: all its cups on that face, clear of the bends. The <strong>Gripper</strong> panel (click
+the gripper) shows the choice; <strong>Choose for the part</strong> chooses again, <strong>Filtered</strong> lists only the grippers that can hold
+the part. See <a href="../FRobot/Database/Index.html">Database</a>.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+FluxRobot came with a gripper tool for laser-cut vacuum grippers. FRobot has no such tool: import a finished
+gripper with <strong>File</strong> ▸ <strong>Import</strong> ▸ <strong>Gripper</strong>, or with <strong>Import&#8230;&#8203;</strong> in the <strong>Grippers</strong> window (<strong>File</strong> ▸ <strong>Tools</strong> ▸
+<strong>Grippers&#8230;&#8203;</strong>).
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_reach_at_the_stations">Reach at the stations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Many layouts fail not because a point is out of reach, but because the <strong>part hits the robot itself</strong>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pickup</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tilt the stack <strong>away from the robot</strong>. 10° is common.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Regrip station</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gripping from below can run J5 into its limit. Put the station as far from the robot as you can,
+and at least 600 mm high.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Centering table</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The retract after centering can exceed the robot&#8217;s top reach. Keep the table <strong>lower than 600 mm</strong>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>FRobot shows such problems in the phase glob: a red cell for a collision or an unreachable pose, yellow for a
+waypoint close to a joint limit. Move the station in the <strong>Frames</strong> panel and recompute.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_manual_corrections">Manual corrections</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRobot, like TRUMPF Flux, plans the program automatically for any part, so a part now and then needs a correction by
+hand. The common ones:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Correction</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where in FRobot</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Choose a better gripper, and move the grip so the first bend is free</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Gripper</strong> panel: <strong>Position</strong> X / Y, <strong>Angle</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Avoid a collision by changing or adding waypoints</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Waypoints</strong> panel: <strong>Insert</strong>, <strong>Remove</strong>, <strong>Reset All</strong>
+(see <a href="../FRobot/Solution/Index.html">Solution</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add a regrip, or move the regrip&#8217;s grip</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the regrip window (click the part on the Overturner) and <strong>Next heading</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Turn the part at pickup or on the table</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pickup</strong> panel: <strong>Angle</strong>, <strong>Next heading</strong>, <strong>Automatic turn</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Make a step slower, or let it stop exactly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Waypoints</strong> panel, <strong>Advanced</strong>: <strong>Speed</strong>, <strong>Rounding</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plan again with another planner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>recompute</strong> on the rail: <strong>Rules only</strong>, <strong>RRT fallback</strong>, <strong>Rules-guided RRT (faster)</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Before you correct by hand, look at what FRobot has already tried: when a waypoint is in error, it plans the cycle
+again with the part turned on the centering table, then with another pickup grip (at a press brake: its grips turned
+half round), and keeps the best plan. The message history (<span class="menuseq"><b class="menu">View</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Show Message History</b></span>) says what it kept.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_improve_accuracy">Improve accuracy</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A real cell has tolerances: a pallet is never placed exactly, a gripper is made with some error. To make a position
+more accurate, <strong>adjust the frame of the station first</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>For a <strong>one-off</strong> effect, adjust only the robot program on the pendant.</p>
+</li>
+<li>
+<p>For a <strong>systematic</strong> error over several programs, correct the station&#8217;s position in FRobot (the <strong>Frames</strong> panel),
+or read a new FRAME.DG.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The most common adjustment is the <strong>centering table</strong>: it decides how exactly the part enters the first bend. If you move
+the table&#8217;s frame, the part is picked up at another spot, and the bend gets more accurate.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+The vacuum gripper picks the part up from below (Z-) at the centering table, so your corrections go the
+other way.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+Jog in the centering table&#8217;s frame to move exactly along its edges.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>See also <a href="RobotFrames.html">Tool and user frames</a> and <a href="Operation.html#stations">Operation: the stations</a>.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_layout">Layout</a>
+  </li>
+  <li level="2">
+   <a href="#_follow_the_material_flow">Follow the material flow</a>
+  </li>
+  <li level="2">
+   <a href="#_where_the_robot_stands">Where the robot stands</a>
+  </li>
+  <li level="2">
+   <a href="#_a_tilted_robot">A tilted robot</a>
+  </li>
+  <li level="1">
+   <a href="#_the_gripper">The gripper</a>
+  </li>
+  <li level="1">
+   <a href="#_reach_at_the_stations">Reach at the stations</a>
+  </li>
+  <li level="1">
+   <a href="#_manual_corrections">Manual corrections</a>
+  </li>
+  <li level="1">
+   <a href="#_improve_accuracy">Improve accuracy</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="RobotFrames.html">Tool and user frames</a></span>
+ <span class="next"><a href="Operation.html">Operation</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

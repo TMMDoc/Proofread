@@ -1,0 +1,523 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Robot basics</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Practical application</a>
+   <ul>
+    <li><button class="tree blank"></button><a class="active" href="Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Practical application</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Basics.html">Robot basics</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Robot basics</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>A robot cell is full of coordinate systems: one for the robot, one for the press brake or panel bender, one for each
+pallet and table, and one for the gripper. This page explains them in plain words, and the two kinds of robot moves.
+It is the background for the next page, <a href="RobotFrames.html">Tool and user frames</a>.</p>
+</div>
+<div class="paragraph">
+<p>More detail is in the robot maker&#8217;s manuals and training. The shop-floor start-up of the robot is described in the
+cell&#8217;s Standard Operating Procedure.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/coordinate-systems.png" alt="The robot&#8217;s world frame" width="the machine's frame" height="a component's user frame and the tool frame">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_coordinate_systems_and_frames">Coordinate systems and frames</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Every part of the cell has its own coordinate system. A <strong>frame</strong> says where one coordinate system lies in another:
+its origin (X, Y, Z) and its turn (W, P, R). With frames, a position measured on a pallet can be turned into a
+position the robot understands, and back.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>World</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot&#8217;s own system. Z points up and X points forward along the base. All other frames are given in it.
+Where its origin lies depends on the robot maker: on a FANUC robot it is on the J1 axis at the height of the J2 axis;
+on the ESTUN ER50B-2700 it is on the J1 axis at the floor, under the robot&#8217;s base.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>User frame</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The system of one station: the machine, a pallet, the centering table. A robot program can move in
+it, so if the station moves a little, only its frame is measured again, not the whole program.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Tool frame</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The system of the tool on the robot&#8217;s flange. Its origin is the <strong>TCP</strong> (tool centre point): the point
+the robot moves to the target.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Joint coordinates</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No frame at all: the six joint angles J1-J6.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>FRobot shows its Cartesian values in the robot controller&#8217;s World frame. A pose you read in the <strong>Jog</strong> panel
+(<strong>World cartesian jog</strong>: X, Y, Z, Rx, Ry, Rz) is the pose the teach pendant shows for the same arm position.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+For the ESTUN ER50B-2700, the directions in which J4, J5 and J6 turn, and its tool frame with no tool, are taken
+as FANUC&#8217;s until they are checked on the robot&#8217;s own pendant.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_w_p_and_r">W, P and R</h3>
+<div class="paragraph">
+<p>A FANUC robot writes a turn as three angles, W, P and R. FRobot uses the same three angles for every robot, the
+ESTUN too:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>W</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the turn about X</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>P</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the turn about Y</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>R</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the turn about Z</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>FANUC applies them in a fixed order (about X, then Y, then Z, each about the fixed axes). People often think of the
+turn about Z (the robot turned towards the machine) as the last step. Keep the order in mind when you convert angles
+by hand: the same three numbers in another order give another frame.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_zero_points_of_the_components">Zero points of the components</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Machine</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The machine&#8217;s zero is on the die rail. FRobot uses X along the machine, Y towards the machine and Z
+up. The old machine names (R in the ram direction, X towards the machine, Z along it) are only used in the machine&#8217;s
+own documents.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Back gauge</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gauge 1 is the left side, gauge 2 the right side, measured towards the centre of the machine.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pinch gripper</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The TCP is the centre of the front face of the moving finger.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Vacuum gripper</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The TCP is usually the centre of all suction cups, on the cup plane.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pallet, table</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The frame lies 50 mm inside the corner of the calibration plate, so that all calibration points
+are easy to reach.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_robots_axes">The robot&#8217;s axes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <strong>joint coordinate system</strong> describes the robot by its six joint angles. The robot&#8217;s position follows from them
+alone.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+On a FANUC robot, J3 is measured against the horizon, not against the upper arm: J3 = J3 + J2. If you jog
+J2, the forearm keeps its angle to the floor. Jogging J3 does not move J2. An ESTUN robot measures J3 against the
+upper arm: jogging J2 turns the forearm with it. FRobot knows which way each robot counts, so its joint values
+match the robot&#8217;s pendant.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>In FRobot you move the robot by its joints in the <strong>Jog</strong> panel, section <strong>Joint jog</strong>: open it with <strong>jog</strong> on the tool
+rail. <strong>Home Position</strong> drives the robot to its home pose, and <strong>Set Home</strong> makes the current pose the home pose.</p>
+</div>
+<div class="paragraph">
+<p>A good home pose has no singularity in it. In the ESTUN cell, FRobot shows the ER50B-2700&#8217;s home as
+J = [-45 -20 20 0 -20 0]: the wrist is bent 20°, well away from its singularity at J5 = 0. For the FANUC M-20iD/25,
+J = [90 0 -20 0 20 0] works well.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_moves_joint_and_linear">Moves: joint and linear</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The robot can reach a target in two ways.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FANUC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it does</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Joint move</strong> (PTP)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>J P[1] 100% FINE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All joints turn at once, from start to end. The tool does not move in a straight
+line. Speed in percent of the maximum.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Linear move</strong> (LIN)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>L P[4] 2000mm/sec FINE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The tool moves in a straight line. Speed in mm/s.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The instructions in the table are FANUC&#8217;s; an ESTUN controller writes its own.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A joint move <strong>always works</strong> (it cannot pass a singularity), but the tool takes a curved path, so it may hit
+something on the way. Plan it with enough room around it.</p>
+</li>
+<li>
+<p>A linear move can stop the robot with an error when:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>an axis winds up and runs into its limit;</p>
+</li>
+<li>
+<p>the robot comes close to a singularity (for example J5 near 0, where J4 and J6 line up);</p>
+</li>
+<li>
+<p>the move would have to change the arm&#8217;s configuration (for example from NUT to FUT).</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>A Cartesian target can be reached with several arm configurations. FANUC stores them with each position as
+F/N (flip / no flip), U/D (elbow up / down) and T/B (front / back). FRobot shows the same letters for every
+robot.</p>
+</li>
+<li>
+<p>Every move ends either <strong>FINE</strong> (it stops exactly at the point) or with <strong>CNT</strong> (it rounds the corner, CNT100 the most).</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+Small changes can make a singularity appear where there was none. Use joint moves wherever you can; keep linear
+moves for the short approach, contact and lift at a station.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_the_moves_in_frobot">The moves in FRobot</h3>
+<div class="paragraph">
+<p>FRobot follows the same rule. Each waypoint of a cycle is reached by a joint move or a linear move:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the swings between stations are joint moves, and so is the move onto the waypoint a swing lands on;</p>
+</li>
+<li>
+<p>approach, contact, lift and retract at a station are short linear moves.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>FRobot checks every linear move as the robot would run it: where the wrist would flip or the arm would jump on the
+way, the phase glob reports it as an error.</p>
+</div>
+<div class="paragraph">
+<p>The post-processor turns the moves into the robot&#8217;s <code>J</code> and <code>L</code> instructions (see
+<a href="../FRobot/NcCode/Index.html">NC code</a>). It writes FANUC programs. A program it wrote for the 2Fold sample reads, for
+example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>J P[6:TransitionSafe] R[15:SPD_J]% CNT10   ;
+J P[7:CenDropApproach] R[15:SPD_J]% CNT10   ;
+L P[8:CenDropPos] R[16:SPD_L]mm/sec FINE   ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The swings round their corners (CNT10); the linear move onto the table stops exactly (FINE). FRobot then writes each
+waypoint&#8217;s own speed and rounding into these lines, where they are not the fastest: CenDropPos, where the part is let
+go on the table, moves at 20 % of the program&#8217;s linear speed (a speed register of its own, set on the line before it)
+and stops exactly (FINE). In the <strong>Waypoints</strong> panel, under <strong>Advanced</strong>, <strong>Interpolate</strong> shows for each step whether it is
+reached by <strong>Axis</strong> (a joint move) or <strong>Linear</strong>, and <strong>Speed</strong> and <strong>Rounding</strong> show its levels.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+FRobot writes its program file (<code>.rbc</code>) for every robot, but the post-processor writes FANUC programs only.
+For the ESTUN ER50B-2700 there is no post-processor yet.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>See also <a href="RobotFrames.html">Tool and user frames</a> and <a href="../PathPlanning/Index.html">Path planning</a>.</p>
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_coordinate_systems_and_frames">Coordinate systems and frames</a>
+  </li>
+  <li level="2">
+   <a href="#_w_p_and_r">W, P and R</a>
+  </li>
+  <li level="2">
+   <a href="#_zero_points_of_the_components">Zero points of the components</a>
+  </li>
+  <li level="1">
+   <a href="#_the_robots_axes">The robot&#8217;s axes</a>
+  </li>
+  <li level="1">
+   <a href="#_moves_joint_and_linear">Moves: joint and linear</a>
+  </li>
+  <li level="2">
+   <a href="#_the_moves_in_frobot">The moves in FRobot</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Index.html">Practical application</a></span>
+ <span class="next"><a href="RobotFrames.html">Tool and user frames</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

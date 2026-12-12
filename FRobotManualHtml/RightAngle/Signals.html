@@ -1,0 +1,505 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Signals</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">RightAngle</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a class="active" href="Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">RightAngle</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Signals.html">Signals</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Signals</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>In robot mode the robot leads and the press brake follows. The robot sets <strong>inputs</strong> of the press brake to ask for the
+next move; the press brake sets <strong>outputs</strong> when the move is done. Each input must stay set until its move is
+finished, or the press brake stops at once. The positions themselves (gauge stops, mute point, clamping point, bottom)
+come from the bend program in RightAngle, never from the robot.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_signals">The signals</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 60%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Signal</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+<th class="tableblock halign-left valign-top">Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>From the press brake to the robot</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NC Start</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The press brake is started (green lamp on) and ready to bend.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output 1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Backgauge In Position</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All back-gauge axes are in position and stand still.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output 2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">First Bend Active</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The program stands at its first bend. A new blank goes in now.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output 3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Last Bend Active</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The program stands at its last bend. (A one-bend program sets both.)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output 4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Movement of the Press beam</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ram is moving.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output 5</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clamping Point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ram has reached the clamping (pinch) point.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output 6</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lower Dead Point (LDP)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ram has reached the bottom: the bend is made.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output 7</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Decompression End (EoD)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ram has relieved the part after the bend.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output 8</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Upper Dead Point (UDP)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ram is open at the top.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output 9</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Below Mute Point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ram is below the mute point.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output 10</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Press OK</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Axes homed, no error, program in Auto, robot in automatic mode.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output 11</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock"><strong>From the robot to the press brake</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Robot Automatic Operation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot is in automatic mode (mutes BendGuard).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Input 1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Start of Program</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Start the selected program (like the <strong>Start</strong> button).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Input 2</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Program Abort</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stop the program (like the <strong>Stop</strong> button).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Input 3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enable Press Beam Movement Down</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Allow the rapid down movement.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Input 4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move to Clamping Point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Close the ram to the clamping point.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Input 5</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move to Lower Dead Point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bend: close the ram to the bottom.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Input 6</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move to Upper Dead Point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open the ram to the top.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Input 7</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Step Change</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Go to the next bend: move the back gauges.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Input 8</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Safety signals run separately over the XS7 plug: the two-channel EMERGENCY STOP in both directions, the two-channel
+permission for the ram&#8217;s down stroke, and the release of the rapid down movement without an optical safety device.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_one_bend_step_by_step">One bend, step by step</h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="img/bend-step-signals.png" alt="The ram&#8217;s height over one bend step" width="with the signals at each stage" height="900">
+</div>
+<div class="title">Figure 1. The ram during one bend in robot mode</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Ready.</strong> The robot sets <strong>Start of program</strong>. When all axes are homed and nothing is wrong, the press brake sets
+<strong>Press OK</strong> and <strong>NC Start</strong>. From now on the foot pedals do nothing; the press brake waits for the robot.</p>
+</li>
+<li>
+<p><strong>Gauges.</strong> The robot sets <strong>Step Change</strong>. The back gauges move to the bend&#8217;s stop and the press brake sets
+<strong>Backgauge In Position</strong>. <strong>First Bend Active</strong> / <strong>Last Bend Active</strong> tell the robot where in the program it is.</p>
+</li>
+<li>
+<p><strong>Insert.</strong> The robot puts the sheet between punch and die, against the gauge fingers.</p>
+</li>
+<li>
+<p><strong>Down.</strong> The robot sets <strong>Enable Press Beam Movement Down</strong> and <strong>Move to Clamping Point</strong> (and resets <strong>Move to Upper Dead
+Point</strong>). The ram comes down fast to the mute point (<strong>Below Mute Point</strong>), then at working speed to the clamping point.</p>
+</li>
+<li>
+<p><strong>Pinched.</strong> <strong>Clamping Point</strong> is set. The ram holds the part, so the robot may let go and regrip. The gauges retract.</p>
+</li>
+<li>
+<p><strong>Bend.</strong> The robot sets <strong>Move to Lower Dead Point</strong>. The ram goes to the bottom and bends the sheet. The robot follows
+the flange up, or lets go. <strong>Lower Dead Point</strong> is set, and the ram dwells for the program&#8217;s dwell time.</p>
+</li>
+<li>
+<p><strong>Open.</strong> The robot sets <strong>Move to Upper Dead Point</strong> (and resets <strong>Move to Clamping Point</strong>). The ram relieves the part
+(<strong>Decompression End</strong>) and goes up fast to the top (<strong>Upper Dead Point</strong>).</p>
+</li>
+<li>
+<p><strong>Out.</strong> The robot takes the part out, and sets <strong>Step Change</strong> again for the next bend: back to step 2.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Movement of the Press beam</strong> is on while the ram moves and off at the end of each step, so the robot knows when to send
+the next command.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The positions of the gauges and the ram come from RightAngle&#8217;s bend program. A robot program that inserts the
+part somewhere else than the program&#8217;s gauge stop, or bends in another order, does not fit. Always plan the robot with
+the same <code>.fx</code> the press brake runs.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_frobots_cycle_fits">How FRobot&#8217;s cycle fits</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRobot plans each bend at a press brake as a stage of its own (B1, B2 …): the swing to the front of station
+(InsertFront), straight in over the die, the part put down against the gauges, the robot following the flange as the
+press bends it, the press opening, then the part lifted off the die and pulled out (see
+<a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a> and <a href="../NoriBridge/PressBrake.html">Press brake</a>). Its
+waypoints mark what the press does with a code: <strong>5</strong> the press pinches the part, <strong>6</strong> the bend is done, <strong>7</strong> the press
+opens (<strong>1</strong> and <strong>2</strong> are the gripper gripping and letting go). In playback the ram moves at these waypoints, for the
+time the bend plan&#8217;s steps take.</p>
+</div>
+<div class="paragraph">
+<p>The RBC format (see <a href="../FRobot/NcCode/RbcFormat.html">The .rbc format</a>) marks the same handshake points with M-codes.
+The post-processor is to turn each into the robot&#8217;s signal to the press brake and its wait for the answer:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 28.5715%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">M-code</th>
+<th class="tableblock halign-left valign-top">FRobot&#8217;s waypoint (code)</th>
+<th class="tableblock halign-left valign-top">The robot sets</th>
+<th class="tableblock halign-left valign-top">The robot waits for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">before the swing to <strong>InsertFront</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Step Change</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Backgauge In Position</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>M999</code> Part Insert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>InsertPos</strong> (5): the part on the die, at the gauges</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Enable Press Beam Movement Down</strong>, <strong>Move to
+Clamping Point</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>M901</code> Mute Point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the robot holds the part at <strong>InsertPos</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Below Mute Point</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>M902</code> Pinch Point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>InsertPos</strong> (5): the part pinched; then the robot follows the flange (<strong>Bending</strong> …)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Move to
+Lower Dead Point</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Clamping Point</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>M903</code> Opening</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>BentHold</strong> (6): the bend done</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Move to Upper Dead Point</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Lower Dead Point</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>M904</code> Post Bend Safe</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>BentOpen</strong> (7): the press open, the part held; then <strong>BentLift</strong>, <strong>Extract</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Decompression End</strong> / <strong>Upper Dead Point</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>When the robot does not follow the bend, it lets go at the pinch (<strong>InsertRelease</strong>, code 2) and backs off while the
+press bends (<strong>BendClear</strong>, code 6). It then picks the part again (<strong>BentPick</strong>, code 1): from below while the press still
+holds it, the press opening after (<strong>BentOpen</strong>, code 7), or from above once the press has opened (<strong>PressOpen</strong>, code 7).
+A regrip after following the bend goes the same way, from <strong>BentRelease</strong> (code 2).</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Sync</strong> section of the RBC format gives the ram&#8217;s position and the robot&#8217;s pose for each bend, so that the robot
+can follow the flange between <code>M902</code> and <code>M903</code> while RightAngle drives the ram. In FRobot&#8217;s plan the follow is one
+waypoint for every 5° of the flange&#8217;s turn, each with the ram&#8217;s position at that step. With synchronous bending the
+robot follows the ram&#8217;s position continuously (see <a href="SynchronousBending.html">Synchronous bending</a>).</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+FRobot does not write the M-codes, the codes 5, 6 and 7 or the <strong>Sync</strong> section yet. Its <code>.rbc</code> has a section
+for each bend (<strong>Bend 1</strong>, <strong>Bend 2</strong> …) with the waypoints by name and the gripper&#8217;s on and off; of the follow it holds
+only <strong>InsertPos</strong> and <strong>BentHold</strong>. Until then the handshake is added to the robot program in the post-processor or by
+hand, at the waypoints named above.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_signals">The signals</a>
+  </li>
+  <li level="1">
+   <a href="#_one_bend_step_by_step">One bend, step by step</a>
+  </li>
+  <li level="1">
+   <a href="#_how_frobots_cycle_fits">How FRobot&#8217;s cycle fits</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="RobotMode.html">Robot mode</a></span>
+ <span class="next"><a href="SynchronousBending.html">Synchronous bending</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

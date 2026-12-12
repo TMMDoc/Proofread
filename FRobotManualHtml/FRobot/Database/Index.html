@@ -1,0 +1,208 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Database</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a class="active" href="Index.html">Database</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">Database</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Database</h1>
+<div class="paragraph">
+<p>The database holds what a cell is built from: the robots and the grippers.
+Open it with <strong>database</strong> on the tool rail; <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">Tools</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Grippers&#8230;&#8203;</b></span> opens the <strong>Grippers</strong> window too.
+Each robot is a folder on disk. Each gripper is an entry in the gripper catalog.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="Robots.html">Robots</a> - the robots FRobot knows, their saved cells, and how to switch to another one.</p>
+</li>
+<li>
+<p><a href="Grippers.html">Grippers</a> - the gripper catalog in the <strong>Grippers</strong> window, the grippers' priorities, and how
+FRobot picks a gripper that fits the part.</p>
+</li>
+</ul>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc"></aside>
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="../Settings/CellConfiguration.html">Cell Configuration</a></span>
+ <span class="next"><a href="Robots.html">Robots</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

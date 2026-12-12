@@ -1,0 +1,712 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Robots</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">Database</a>
+     <ul>
+      <li><button class="tree blank"></button><a class="active" href="Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">Database</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Robots.html">Robots</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Robots</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRobot plans for one robot at a time: the robot of the cell that is open.
+Every robot FRobot knows is a folder in the <strong>robots</strong> folder of the installation.
+The folder name is the robot&#8217;s name everywhere in FRobot: in the menu, in the robot selector and on the
+bottom bar.</p>
+</div>
+<div class="paragraph">
+<p>The ESTUN ER50B-2700 is the running example of this manual: its cell <strong>Estuncell</strong> is the cell of the tutorial and of
+the pictures.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_robots">The robots</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 12.5%;">
+<col style="width: 37.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Folder</th>
+<th class="tableblock halign-left valign-top">Robot</th>
+<th class="tableblock halign-left valign-top">Payload</th>
+<th class="tableblock halign-left valign-top">Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ER50B_2700</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ESTUN ER50B-2700</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50 kg</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Large parts, in a cell with a press brake. The only robot that is not a FANUC.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>FanucX</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FANUC (generic test arm)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">not given</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot FRobot starts with when no other one was chosen.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>LR10iA_10</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FANUC LR-10iA/10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10 kg</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Small parts, in the FlexCell.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>M20iD_25</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FANUC M-20iD/25</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25 kg</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium parts.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>M710iD_50M</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FANUC M-710iD/50M</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50 kg</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Large parts, and cells with a bending machine.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The payload is the most the robot may carry: the part and the gripper together.
+FRobot checks it when it chooses a gripper (see <a href="Grippers.html">Grippers</a>).
+<strong>FanucX</strong> gives no payload, so on that robot the weight is not checked.</p>
+</div>
+<div class="paragraph">
+<p>Each robot keeps its saved cells (cell configs) in the folder <em>CellConfigs\&lt;robot&gt;</em> of the installation. The sections
+below list them. None of them is named <em>Default</em>, so a robot starts with an empty cell until you open a cell or save one
+as <em>Default</em>. See <a href="../Settings/CellConfiguration.html">Cell Configuration</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_estun">Estun</h3>
+<div class="imageblock right">
+<div class="content">
+<img src="img/robot-estun.png" alt="ESTUN ER50B-2700" width="199">
+</div>
+</div>
+<div class="paragraph">
+<p>Folder: <strong>ER50B_2700</strong>.</p>
+</div>
+<div class="paragraph">
+<p>The ESTUN ER50B-2700 is a 50 kg robot with a reach of 2700 mm.
+It is drawn in grey and white.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Payload</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50 kg</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reach</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2700 mm to the front, 2240 mm to the rear, 3020 mm above the floor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Upper arm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1150 mm</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Forearm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1309 mm (from the elbow to the wrist centre)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shoulder height</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">550 mm above the floor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Joint ranges</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J1 ±180°, J2 −90° … +135°, J3 −185° … +80°, J4 ±200°, J5 ±130°, J6 ±360°</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Saved cells</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Estuncell</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Estuncell</strong> is the cell of this manual&#8217;s examples: a pickup pallet, a centering table and a deposit pallet around the
+robot, and a TruBend 1100 press brake that bends the part. The sample solutions in <em>Samples\SampleParts\fr</em> with
+<em>ESTUN</em> or <em>Estun</em> in their name, and <em>6bendboxsolutionwithouterror.fr</em>, are planned in it; <em>2FoldESTUN.fr</em> in an
+earlier version of it, with the centering table at another place.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+ESTUN measures J3 against the upper arm. FANUC measures it against the horizon.
+So J3 on the ESTUN reads differently from J3 on a FANUC robot in the same pose.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The robot&#8217;s world frame is on the floor, under the robot base.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+FRobot writes FANUC programs: the <em>.rbc</em>, and the <em>.LS</em> the post-processor makes of it. An ESTUN controller
+needs a program of its own, which FRobot does not write yet.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_fanuc_10">Fanuc 10</h3>
+<div class="paragraph">
+<p>Folder: <strong>LR10iA_10</strong>.</p>
+</div>
+<div class="paragraph">
+<p>The FANUC LR-10iA/10 is the small robot. It carries 10 kg.
+Its flange carries a TRUMPF coupling, so the gripper sits 34.5 mm further out.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Payload</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10 kg</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Upper arm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">560 mm</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Forearm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">515 mm</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shoulder height</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400 mm</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Saved cells</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Flexcellcalib</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The robot can work in a small cell of its own:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/robot-fanuc10.png" alt="LR-10iA/10 in a small cell of its own" width="187">
+</div>
+</div>
+<div class="paragraph">
+<p>Or in the FlexCell:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/robot-fanuc10-flexcell.png" alt="LR-10iA/10 in the FlexCell" width="319">
+</div>
+</div>
+<div class="paragraph">
+<p>Its saved cell <strong>Flexcellcalib</strong> is a FlexCell: the robot on the FlexCell Base, the FlexCell Pallet V2 as the pickup and
+as the deposit, and the FlexCell Centering Table V2.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+<strong>Flexcellcalib</strong> brings its own gripper, <strong>F25Vac_6cup</strong>. FRobot keeps it whenever it can hold the part.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_fanuc_25">Fanuc 25</h3>
+<div class="imageblock right">
+<div class="content">
+<img src="img/robot-fanuc25.png" alt="FANUC M-20iD/25" width="272">
+</div>
+</div>
+<div class="paragraph">
+<p>Folder: <strong>M20iD_25</strong>.</p>
+</div>
+<div class="paragraph">
+<p>The FANUC M-20iD/25 is the medium robot. It carries 25 kg.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Payload</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25 kg</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Upper arm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">840 mm</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Forearm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">890 mm</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shoulder height</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">425 mm</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Saved cells</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Flux25RCell</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Flux25RCell</strong> has a pickup pallet, a centering table, a deposit pallet and a TruBend 1100 press brake. It is saved with
+the part <em>2Fold</em>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_fanuc_50">Fanuc 50</h3>
+<div class="imageblock right">
+<div class="content">
+<img src="img/robot-fanuc50.png" alt="FANUC M-710iD/50M" width="273">
+</div>
+</div>
+<div class="paragraph">
+<p>Folder: <strong>M710iD_50M</strong>.</p>
+</div>
+<div class="paragraph">
+<p>The FANUC M-710iD/50M is the large FANUC robot. It carries 50 kg.
+Use it for large parts and for cells with a bending machine.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Payload</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50 kg</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Upper arm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1150 mm</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Forearm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1295.5 mm</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shoulder height</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">565 mm</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Saved cells</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>AB09Mock</strong>, <strong>FRob_testM710idMachinecellB34</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>AB09Mock</strong>: the robot on the FC50 Base H700, two pallets, a centering table and a TruBend 1100 press brake.</p>
+</li>
+<li>
+<p><strong>FRob_testM710idMachinecellB34</strong>: a pickup pallet, a centering table, a deposit pallet, the FlexCell Regripping
+Station as the Overturner, and a TruBend Center 7030 B43 panel bender. It is saved with the part <em>2Fold</em>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_choose_a_robot">Choose a robot</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>There are three ways to switch to another robot.</p>
+</div>
+<div class="sect2">
+<h3 id="_from_the_database_menu">From the database menu</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <strong>database</strong> on the tool rail.</p>
+</li>
+<li>
+<p>Point at <strong>Robots</strong>. The submenu lists every robot folder by its name as it is written, for example <strong>ER50B_2700</strong>.</p>
+</li>
+<li>
+<p>Click a robot.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_with_the_robot_selector">With the robot selector</h3>
+<div class="imageblock right">
+<div class="content">
+<img src="img/robot-selector.png" alt="Robot selector" width="248">
+</div>
+</div>
+<div class="paragraph">
+<p>The robot selector lists every robot and, under each robot, its saved cell configs.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open a part and create a solution (see <a href="../Solution/Workflow.html">Workflow</a>).
+The bottom bar now shows the part, its thickness and the robot.</p>
+</li>
+<li>
+<p>Click the robot&#8217;s name on the bottom bar (tooltip <strong>Robot — click to choose</strong>).
+The robot selector opens above it.</p>
+</li>
+<li>
+<p>Click a robot. The toast says <strong>Robot set:</strong> and the robot&#8217;s name.</p>
+<div class="paragraph">
+<p>Or click one of its cell configs (the grey rows with <strong>▸</strong>). FRobot loads that cell for the robot and computes
+the solution for the open part, for example <em>ER50B_2700: cell config 'Estuncell' loaded — solution computed</em>.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The robot in use has a blue tick. The picture shows the selector with the ESTUN in use.</p>
+</div>
+<div class="paragraph">
+<p>You can also open the robot selector from the <strong>Workflow</strong> panel: click the small stack icon on the
+<strong>Pick &amp; Place Tech</strong> step (tooltip <strong>Choose the robot</strong>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_happens_when_you_switch">What happens when you switch</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>FRobot loads the robot&#8217;s arm.</p>
+</li>
+<li>
+<p>If the robot has a cell config named <strong>Default</strong>, FRobot loads that cell. Otherwise the cell starts empty.</p>
+</li>
+<li>
+<p>If a solution was open, its part goes with it to the new robot. FRobot chooses the gripper for the part again
+and plans a new solution. Waypoints you edited by hand are lost.</p>
+</li>
+<li>
+<p>FRobot remembers the robot. The next start opens it again.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Before a solution exists, a 3D part does not go along: open the part again after the switch.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+FRobot handles 6-axis arms only. A robot folder with another number of axes is not loaded; the message history
+says why.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_add_a_robot">Add a robot</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A robot folder holds three things:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>mechanism.curl</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The links of the arm, their joints and joint limits, and the mesh of each link.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>robot.curl</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The arm&#8217;s lengths, its payload and its zero position, for the solver.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Model</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One mesh file per link (<strong>Base</strong>, <strong>S</strong>, <strong>L</strong>, <strong>U</strong>, <strong>R</strong>, <strong>B</strong>, <strong>T</strong>).</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Copy a new folder like this into the <strong>robots</strong> folder and start FRobot. The robot appears in the menu and in the
+robot selector at once. No code change is needed.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/database-robots.png" alt="The database menu with its Robots list open" width="407">
+</div>
+<div class="title">Figure 1. The database menu with Robots open: every robot folder, ER50B_2700 first</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_robots">The robots</a>
+  </li>
+  <li level="2">
+   <a href="#_estun">Estun</a>
+  </li>
+  <li level="2">
+   <a href="#_fanuc_10">Fanuc 10</a>
+  </li>
+  <li level="2">
+   <a href="#_fanuc_25">Fanuc 25</a>
+  </li>
+  <li level="2">
+   <a href="#_fanuc_50">Fanuc 50</a>
+  </li>
+  <li level="1">
+   <a href="#_choose_a_robot">Choose a robot</a>
+  </li>
+  <li level="2">
+   <a href="#_from_the_database_menu">From the database menu</a>
+  </li>
+  <li level="2">
+   <a href="#_with_the_robot_selector">With the robot selector</a>
+  </li>
+  <li level="2">
+   <a href="#_what_happens_when_you_switch">What happens when you switch</a>
+  </li>
+  <li level="1">
+   <a href="#_add_a_robot">Add a robot</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Index.html">Database</a></span>
+ <span class="next"><a href="Grippers.html">Grippers</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

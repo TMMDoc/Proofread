@@ -1,0 +1,643 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Rules only</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Path Planning</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a class="active" href="RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Path Planning</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="RulesOnly.html">Rules only</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Rules only</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Rules only</strong> is the rule-based planner on its own. It is what a fresh FRobot uses, and it is the base of the two
+other planners: they run the same rules first.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_idea_in_plain_words">The idea in plain words</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A swing carries the part from one station to the next. The rules ask, in order: <em>Is the straight joint move clear?</em>
+If not: <em>Can we go up over both stations?</em> If not: <em>Can we pass the obstacle on the inside, or go over it?</em> If not:
+<em>Can we lift away, or move some joints first?</em> The first answer that clears the swing is kept.</p>
+</div>
+<div class="paragraph">
+<p>Every rule is geometry you could draw by hand: a line straight up from a station, the midpoint between two such lines,
+an arc, a curve round an obstacle. So the result is calm, short and the same every time. Its limit: in a crowded cell
+no rule may fit, and the swing then stays blocked (and red in the phase glob).</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/rule-chain.png" alt="The rule chain of one swing" width="760">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_it_works">How it works</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The rules run inside each swing (a <code>Transition</code> from a retract to the next approach). The retract and the approach
+were placed before (see the last section) and stay where they are.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>a  The straight joint move.</strong> All joints interpolate from the retract to the approach. It is checked every 3° per
+joint, with the part in hand. Clear: done.</p>
+</li>
+<li>
+<p><strong>b  The standoff via (line 29).</strong> From each station&#8217;s frame origin, a line is drawn straight out along its Z axis,
+500 mm long. The two tips are joined, and the <strong>midpoint</strong> of that line is the via. The swing goes retract &#8594; via &#8594;
+approach.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>The via collides with a cell element: the centering table&#8217;s line grows ×1.5 (500 &#8594; 750 &#8594; 1125 …).</p>
+</li>
+<li>
+<p>It is out of reach, near a joint limit (8°) or the robot hits itself: the line shrinks ×0.75.</p>
+</li>
+<li>
+<p>At most 12 lengths are tried, between 100 and 3000 mm.</p>
+</li>
+<li>
+<p>If the line joining the tips is flat (both stations level at the same height, slope under 0.05), this rule is
+skipped.</p>
+</li>
+<li>
+<p><strong>Arc via (lines 35-40).</strong> If the line passes within 200 mm of the robot&#8217;s minimum work envelope, or the midpoint via
+fails, an <strong>arc</strong> is drawn through both tips with a rise of ¼ of the chord, bulging sideways, away from the envelope
+or the nearest element. Its middle is the via. If that arc still passes through the envelope, its rise grows ×1.5
+(at most 6 times).</p>
+</li>
+<li>
+<p><strong>J1 unwind (line 37).</strong> A via must lie on J1&#8217;s way from start to end (±5°). A via on the wrong side, where J1 would
+swing toward its limit and come back, is carried round the J1 axis the other way.</p>
+</li>
+<li>
+<p>Each via is accepted only after a fine check at 0.05° per joint.</p>
+</li>
+<li>
+<p><strong>At a press brake (lines 136, 140, 141)</strong> this rule is replaced: the end at the press is first taken straight out of
+the mouth in its pose, and the via lies straight out in front of the press, along the machine&#8217;s −Y, level with the
+swing&#8217;s ends. Its line starts at 500 mm (or deeper, as the ends need), grows ×1.5 on a collision and shrinks ×0.75
+to fit the robot&#8217;s reach, at most 12 lengths. A swing that turns the gripper more than 10° always goes through it,
+so the part turns in front of the press, never by the tools.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>c  The inward curve past an obstacle (line 42).</strong> If the swing enters an obstacle&#8217;s safe-distance zone, it is routed
+along a curve <strong>between the robot and the obstacle</strong>: three vias on an arc at constant radius, spanning the obstacle&#8217;s
+width plus the safe distance plus the hand&#8217;s reach. J1 keeps turning the same way. Larger radii are tried first, then
+over the top, then outward. Several obstacles are passed in turn.</p>
+</li>
+<li>
+<p><strong>d  The via over an obstacle (line 42).</strong> Where a leg still enters an obstacle&#8217;s zone, a line is drawn up from the
+obstacle&#8217;s top centre along its Z axis, and a via put on its tip: 200, 350, 550 or 850 mm, the first one with both
+legs clear and J1 on its way.</p>
+</li>
+<li>
+<p><strong>e  The lift / away search.</strong> Only when there is no standoff via (no station frames, for example Home &#8594;
+PickApproach; a flat line between the stations; a press brake&#8217;s swing): the swing&#8217;s midpoint is lifted (at a press
+brake: out of its mouth) by 150 up to 1100 mm, then 100 and 70 mm, and pushed away from the centering table by 250,
+400, 600, 100 or 0 mm, again on each half that still collides, up to 4 deep.</p>
+</li>
+<li>
+<p><strong>f  Joint sequencing.</strong> The arm (J2, J3), the base (J1) and the wrist (J4-J6) are moved one group after the other, in
+the first of 6 orders whose legs are all clear. This can avoid a collision a simultaneous move would cause.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/standoff-via.png" alt="The standoff via: two 500 mm perpendiculars" width="the midpoint via and the arc via" height="640">
+</div>
+</div>
+<div class="sect2">
+<h3 id="_when_the_chain_leaves_the_swing_blocked">When the chain leaves the swing blocked</h3>
+<div class="paragraph">
+<p>In the cycle, more rules follow, swing by swing:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Tilted standoffs (line 41).</strong> The retract the swing leaves, then the approach it lands on, are searched again with
+their perpendicular tilted 5°, 10° … 30° toward 8 directions (up to 4 tries each). At a press brake&#8217;s mouth the line
+is first grown straight out (×1.5 at a time), then tilted. The swing is rebuilt from each; the first clear one is
+kept. Across these tries the inward-curve search may spend 60 000 collision checks at most.</p>
+</li>
+<li>
+<p><strong>Relaxed safe distance.</strong> The swing is checked, then rebuilt, keeping only 25 mm, then 10 mm from elements and from
+the floor (never inside their 10 mm zone).</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>If none clears it, the untilted swing stays and the phase glob reports it. Even under <strong>Rules only</strong>, a swing out of or
+into a press brake&#8217;s mouth then gets one more try from the rules-guided RRT (see
+<a href="RulesGuidedRrt.html">Rules-guided RRT</a>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_placing_approaches_and_retracts_line_31">Placing approaches and retracts (line 31)</h3>
+<div class="paragraph">
+<p>Every approach and retract is placed by the same idea as the via: on the station&#8217;s perpendicular, 500 mm from the
+frame at first; ×1.5 on a collision; ×0.75 when out of reach, near a limit or self-colliding, down to 120 mm for a
+retract and to the approach&#8217;s own lowest (50 mm at the pickup, 150 mm at the centering table). A direction whose
+straight leg would turn the wrist over is left for another one. A blocked direction is tilted in 5° steps up to 30°,
+toward 8 directions. The straight leg to it is checked every 25 mm while searching, and at 2 mm steps before it is
+taken. The Overturner&#8217;s approach and retract start from what the part needs and stay within 250 mm. At a press brake
+they lie along the machine&#8217;s −Y, out of the tools by the part&#8217;s depth behind the bend line plus 60 mm.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_safety_net_line_32">The safety net (line 32)</h3>
+<div class="paragraph">
+<p>After all swings, every joint move of the cycle is checked again with the part state it really has. A move that still
+collides is routed through a safe via, and kept only if the detour itself is clear. The net judges the 10 mm zone, not
+the preferred 40 mm. Straight moves are never rerouted: a collision there is a layout problem.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_settings_and_limits">Settings and limits</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 40%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Constant</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">First standoff length</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sViaBase</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Grow on a cell collision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">×1.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sViaGrow</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shrink on reach / limit / self-collision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">×0.75</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sViaShrink</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lengths tried, range</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12, 100-3000 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sViaSearchSteps</code>, <code>sViaMinStandoff</code>, <code>sViaMaxStandoff</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">"Near a joint limit"</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8°</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sLimitMargin</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flat line, rule off</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">slope &lt; 0.05</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sViaSlopeMin</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Distance from the min work envelope</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sMinEnvNear</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arc growth</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">×1.5, at most 6 times</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sArcGrow</code>, <code>sArcGrowSteps</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J1 travel slack of a via</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5°</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sJ1TravelSlack</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A curve via&#8217;s room from a joint limit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5°</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sViaLimitRoom</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Perpendiculars over an obstacle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200, 350, 550, 850 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sObstaclePerpLengths</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lift / away</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">up 150-1100, 100, 70 mm; away 250, 400, 600, 100, 0 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sSwingLifts</code>, <code>sSwingAway</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A press brake&#8217;s swing routed out of the mouth</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the gripper turning more than 10°</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressTurnRoute</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tilt step, largest tilt, tries per side</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5°, 30°, 4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sTiltStep</code>, <code>sMaxTilt</code>, <code>sTiltRetries</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Check budget of the tilt retries</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">60 000 checks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SwingCheckBudget</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lowest retract</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">120 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sRetractFloor</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Approach / retract at the Overturner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">at most 250 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sRegripMaxStandoff</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Collision step: search / accept / straight leg</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3° / 0.05° / 2 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sCollJointStep</code>, <code>sCollFineStep</code>, <code>sLegFineStep</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Safe distance: preferred, relaxed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">40 mm; 25, 10 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sSafeDistance</code> + <code>sZoneMargin</code>, <code>sKeepOutLadder</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_when_to_use_it">When to use it</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Always first. Most cells plan clean with the rules, and their swings are the shortest and calmest.</p>
+</li>
+<li>
+<p>For a plan that must be the same on every PC and every run.</p>
+</li>
+<li>
+<p>Switch to <a href="RulesGuidedRrt.html">Rules-guided RRT</a> when the phase glob shows red swings that layout changes cannot
+fix.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_planners_compared">The planners compared</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>On <code>TATPart_withRRT.fr</code> (a FANUC M-20iD/25 with 9 cell elements), <code>--plannertest</code>, run on 2026-12-04:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6669%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Planner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Re-plan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RRT solved / runs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Glob errors</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Playback collisions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Rules only</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16.0 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 / 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RRT fallback</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17.5 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 / 1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rules-guided RRT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11.2 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 / 2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>On the obstacle sweep (generated cells, <code>--obstaclesweep</code>), the rules alone clear every feasible case on the FANUC
+M-20iD and M-710iD, and 3 of 10 on the small FANUC LR-10iA.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_in_the_code">In the code</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One swing: the rule chain, then the RRT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BuildJointTransition</code>, <code>FRobot/RobotScene.cs:5398</code>; the chain <code>:6330</code>-<code>6365</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a  Segment check (coarse / fine)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SegFree</code>, <code>SegFreeFine</code>, <code>FRobot/RobotScene.cs:5471</code>, <code>:5475</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">b  Standoff via, arcs, J1 unwind</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SpecVia</code>, <code>FRobot/RobotScene.cs:5731</code>; <code>ViaCandidates</code>, <code>:6412</code>; <code>TryArc</code>, <code>:5781</code>; <code>J1UnwindPoints</code>, <code>:5503</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">b  At a press brake&#8217;s mouth</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PressSwingVia</code>, <code>FRobot/RobotScene.cs:5548</code>; <code>PullOut</code>, <code>:5698</code>; <code>OperatingUp</code>, <code>:5516</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">c  Inward curve</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PastObstacle</code>, <code>FRobot/RobotScene.cs:5931</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">d  Via over an obstacle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ObstacleVias</code>, <code>FRobot/RobotScene.cs:5889</code>; lengths <code>:9791</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">e  Lift / away</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Safe</code>, <code>Apex</code>, <code>FRobot/RobotScene.cs:5874</code>, <code>:5850</code>; lengths <code>:6505</code>-<code>6506</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">f  Joint sequencing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequenced</code>, <code>FRobot/RobotScene.cs:6101</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tilt retries and the relaxed safe distance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GeneratePickPlaceCycleCore</code>, <code>FRobot/RobotScene.cs:4062</code>-<code>4140</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The RRT pass after them (a press brake&#8217;s mouth)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot/RobotScene.cs:4141</code>-<code>4151</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Approach / retract standoffs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PerpStandoff</code>, <code>StandoffSearch</code>, <code>FRobot/RobotScene.cs:5126</code>, <code>:5142</code>; constants <code>:5221</code>-<code>5226</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fallbacks of the standoffs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SafeRetract</code>, <code>SafeApproach</code>, <code>FRobot/RobotScene.cs:5085</code>, <code>:5237</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Safety net</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RouteJointSegmentsClear</code>, <code>FRobot/RobotScene.cs:6737</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Via constants</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot/RobotScene.cs:6486</code>-<code>6541</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tests</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot/testscripts/PlannerTest.cs</code> (<code>--plannertest</code>), <code>ObstacleSweepTest.cs</code> (<code>--obstaclesweep</code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_idea_in_plain_words">The idea in plain words</a>
+  </li>
+  <li level="1">
+   <a href="#_how_it_works">How it works</a>
+  </li>
+  <li level="2">
+   <a href="#_when_the_chain_leaves_the_swing_blocked">When the chain leaves the swing blocked</a>
+  </li>
+  <li level="2">
+   <a href="#_placing_approaches_and_retracts_line_31">Placing approaches and retracts (line 31)</a>
+  </li>
+  <li level="2">
+   <a href="#_the_safety_net_line_32">The safety net (line 32)</a>
+  </li>
+  <li level="1">
+   <a href="#_settings_and_limits">Settings and limits</a>
+  </li>
+  <li level="1">
+   <a href="#_when_to_use_it">When to use it</a>
+  </li>
+  <li level="1">
+   <a href="#_the_planners_compared">The planners compared</a>
+  </li>
+  <li level="1">
+   <a href="#_in_the_code">In the code</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Concepts.html">Concepts</a></span>
+ <span class="next"><a href="RrtFallback.html">RRT fallback</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

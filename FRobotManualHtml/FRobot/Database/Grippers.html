@@ -1,0 +1,826 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Grippers</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">Database</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a class="active" href="Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">Database</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Grippers.html">Grippers</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Grippers</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The gripper holds the part on the robot flange. FRobot keeps all grippers in one catalog, the <strong>grippers</strong> folder
+of the installation.</p>
+</div>
+<div class="paragraph">
+<p>You rarely have to pick a gripper yourself. When FRobot creates a solution, it selects a gripper that fits the
+part: one whose cups lie on the material and can hold the part&#8217;s weight.
+You can still select another one by hand.</p>
+</div>
+<div class="paragraph">
+<p>Open the catalog with <strong>database</strong> ▸ <strong>Grippers</strong> on the tool rail, or with <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">Tools</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Grippers&#8230;&#8203;</b></span>. It opens in
+the <strong>Grippers</strong> window, as TRUMPF Flux calls it.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/gripper-select.png" alt="The Grippers window" width="820">
+</div>
+<div class="title">Figure 1. The Grippers window: the catalog&#8217;s 75 grippers sorted by name, and ZVacuum, the gripper on the robot, selected</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_grippers_window">The Grippers window</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The bar at the top sorts, finds and manages the grippers. Below it, the gallery shows them as tiles, and the
+<strong>Selected</strong> pane on the right shows the gripper you clicked.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. The bar</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Sort:</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The order of the tiles: <strong>Name</strong>, <strong>Area</strong>, <strong>Priority</strong>, <strong>Width</strong>, <strong>Height</strong>, <strong>Cup-type</strong> or <strong>Payload</strong>. <strong>Area</strong>,
+  <strong>Width</strong> and <strong>Height</strong> are those of the cups' footprint. <strong>Priority</strong> puts the enabled grippers first. Grippers that tie
+  are in the order of their names.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Search box</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shows only the grippers whose name holds the text you type.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Import&#8230;&#8203;</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add a gripper to the catalog: a mesh and its paired <em>.DAT</em> file (see <a href="#_import_a_gripper">Import a gripper</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Export&#8230;&#8203;</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Write the selected suction gripper as a mesh (<em>.stl</em>) and a <em>.DAT</em> file beside it, the two files
+  <b class="button">Import&#8230;&#8203;</b> reads back. Greyed out for a mechanical gripper.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Reset&#8230;&#8203;</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A list under the button: <strong>Select All</strong>, <strong>Deselect All</strong>, <strong>Delete Unused</strong> and <strong>Cancel</strong> (see
+  <a href="#_reset">Reset&#8230;&#8203;</a>).</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. The gallery</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Grippers (N)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How many grippers the gallery shows.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Include disabled grippers</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ticked: the disabled grippers are shown too, faded.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tile</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The priority badge (see <a href="#_the_priority_badge">The priority badge</a>), a picture of the gripper, its name, and what it holds:
+  <strong>holds 3.75 kg</strong> is the heaviest part its cups hold. A mechanical gripper shows its kind instead, for example
+  <strong>jaw gripper</strong>. Click a tile to select it. The selected tile is blue.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 3. The Selected pane</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Picture</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The selected gripper, large.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Name</strong>, <strong>Kind</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Its name, and its kind: <strong>vacuum gripper</strong>, or for a mechanical one <strong>jaw gripper</strong>, <strong>finger gripper</strong> or
+  <strong>combi gripper</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Payload</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The heaviest part its cups hold.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Footprint</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The size of its cup layout in mm, the cups' rims included.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Suction</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Its cups: the most common cup type and the number of cups, for example <strong>SAF50 x 3</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Grip point</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A mechanical gripper&#8217;s grip point, x, y and z in mm. It shows in place of <strong>Payload</strong>, <strong>Footprint</strong> and
+  <strong>Suction</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Weight</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The gripper&#8217;s own weight. <strong>0 kg</strong> means that the catalog does not give it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Priority</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Its priority, <strong>1</strong> to <strong>5</strong>, or <strong>disabled</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Catalog</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Your own</strong>, <strong>Flux standard</strong> or <strong>Mechanical</strong> (see below).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Mounted on the robot</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shown when the selected gripper is the one on the robot.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Assign</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mount the selected gripper on the robot, and close the window. It is greyed for a disabled gripper: enable it first. If there is a solution, FRobot
+  plans it again with this gripper. <strong>Assign</strong> is FRobot&#8217;s own: TRUMPF Flux&#8217;s window has none.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The first time the window opens, the gripper on the robot is selected; later, the one you selected last. A click
+elsewhere closes the window, unless you pin it with the pin in its header. The header also folds the window to its
+title, and its round ✕ closes it.</p>
+</div>
+<div class="paragraph">
+<p>The catalog holds three kinds of gripper. The <strong>Catalog</strong> row names the kind:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Your own</strong>: the grippers you imported, for example <strong>Vac_Grip</strong>, <strong>ZVacuum</strong> or <strong>F25Vac_6cup</strong>;</p>
+</li>
+<li>
+<p><strong>Flux standard</strong>: TRUMPF Flux&#8217;s standard suction grippers, named by their size, cups and cup size, for example
+<strong>1140x300-14-50</strong>;</p>
+</li>
+<li>
+<p><strong>Mechanical</strong>: TRUMPF Flux&#8217;s jaw, finger and combi grippers, for example <strong>BM60-40x55 H30</strong>.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="_the_priority_badge">The priority badge</h3>
+<div class="paragraph">
+<p>Each tile starts with its badge, <strong>- n +</strong>. The number is the gripper&#8217;s priority, from 1 (high) to 5 (low): the
+automatic choice tries the gripper with the lowest number first (see <a href="#_how_the_gripper_is_chosen">How the gripper is chosen</a>).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Click the badge&#8217;s left half</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number goes down: a higher priority.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Click its right half</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number goes up: a lower priority.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><kbd>Ctrl</kbd> + click</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disables the gripper. The automatic choice no longer takes it, and the gallery shows it only
+  with <strong>Include disabled grippers</strong> ticked.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Click a disabled badge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A disabled gripper&#8217;s badge is grey and reads <strong>off</strong>. A click enables it again.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A change shows at once. FRobot saves it in <strong>priority.csv</strong> when the window closes; from then on the gripper choice
+follows it.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_reset">Reset&#8230;&#8203;</h3>
+<div class="paragraph">
+<p><b class="button">Reset&#8230;&#8203;</b> opens a list:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Select All</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enable every gripper of the catalog.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Deselect All</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disable every gripper of the catalog.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Delete Unused</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Delete the disabled suction grippers from the catalog (see below).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cancel</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Close the list.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Delete Unused</strong> asks first: the card <strong>Delete Unused Grippers</strong> says <em>N unused grippers will be deleted. Are you sure
+you want to proceed?</em> Click <b class="button">Yes</b> to delete them, or <b class="button">No</b>. When no suction gripper is disabled, the card says
+<em>No unused grippers found</em>.</p>
+</div>
+<div class="paragraph">
+<p>Each gripper deleted loses its entry in <strong>custom.curl</strong> or <strong>std.curl</strong>, its mesh in <strong>Models</strong> and its line in
+<strong>priority.csv</strong>. Mechanical grippers are never deleted, nor is the gripper mounted on the robot: the cell uses it. The
+message history names the grippers deleted.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+<strong>Delete Unused</strong> cannot be undone. It also deletes TRUMPF Flux&#8217;s standard grippers that are disabled, and after
+<strong>Deselect All</strong> it deletes every suction gripper of the catalog.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_select_a_gripper_by_hand">Select a gripper by hand</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <strong>database</strong> ▸ <strong>Grippers</strong>.</p>
+</li>
+<li>
+<p>Click a tile. The <strong>Selected</strong> pane shows the gripper.</p>
+</li>
+<li>
+<p>Click <b class="button">Assign</b>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The gripper is now mounted. Every later solution for this part keeps it: a gripper you choose by hand always wins
+over the automatic choice.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+A disabled gripper cannot be mounted: the message history says <em>Gripper '&lt;name&gt;' is not in the gripper
+catalog</em>. Click its badge to enable it first.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+You can also choose a gripper in the <strong>Gripper</strong> panel: click the gripper in the cell to open it. See
+<a href="../Settings/GripperAndTcp.html">Gripper and TCP</a>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_good_fitting_gripper_is_autoselected">Good fitting gripper is autoselected</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When FRobot creates a new solution, it chooses the gripper for the part. This happens when you</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>click <strong>Pick &amp; Place Tech</strong> in the <a href="../Solution/Workflow.html">Workflow</a> panel,</p>
+</li>
+<li>
+<p>load a cell config while a part is open, or</p>
+</li>
+<li>
+<p>switch to another robot while a solution is open.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Nothing else chooses again: not opening a saved solution, not <strong>Recompute</strong>, not an edit of a waypoint.</p>
+</div>
+<div class="sect2">
+<h3 id="_how_the_gripper_is_chosen">How the gripper is chosen</h3>
+<div class="paragraph">
+<p>FRobot uses the rule of TRUMPF Flux:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>The part.</strong> FRobot measures the flat part: its outline, holes, area and weight.
+Weight = area × thickness × density. The density is the part file&#8217;s own when it gives one, else it comes from the
+material in the part file (steel 7.85, stainless steel 7.9, aluminium 2.7, brass 8.5, copper 8.9 kg/dm³). Without a
+material FRobot takes steel.</p>
+</li>
+<li>
+<p><strong>The candidates.</strong> All grippers of the catalog that are enabled: by their badge in the <strong>Grippers</strong> window, kept in
+<strong>priority.csv</strong>. A gripper with magnet cups is used only for a magnetic material. A gripper without cups is not
+judged.</p>
+</li>
+<li>
+<p><strong>It fits the part.</strong> All cups must lie on material: inside the outline, off every hole, with their rim clear of the
+edges. FRobot tries the gripper turned by 0°, 180°, 90° and 270°.</p>
+</li>
+<li>
+<p><strong>It holds the part.</strong> The cups' suction force, divided by a safety factor (8, unless the gripper gives its own),
+must hold at least the part&#8217;s weight.</p>
+</li>
+<li>
+<p><strong>The robot carries it.</strong> The part and the gripper together must stay within the robot&#8217;s payload.</p>
+</li>
+<li>
+<p><strong>The order.</strong> Of the grippers that pass, FRobot takes</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>the cell&#8217;s own gripper, if it can be used,</p>
+</li>
+<li>
+<p>then the lowest <strong>Priority</strong>: the number on its badge, kept in <strong>priority.csv</strong>,</p>
+</li>
+<li>
+<p>then the largest gripper,</p>
+</li>
+<li>
+<p>then the name.</p>
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>TRUMPF Flux&#8217;s standard grippers are taken only when none of your own can be used, and never over the gripper a cell brought:
+the cell keeps its gripper, and the toast names the standard gripper that would hold the part.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_a_part_bent_at_a_press_brake">A part bent at a press brake</h3>
+<div class="paragraph">
+<p>In a cell where a press brake bends the part, as in the ESTUN cell, the gripper must also fit the <strong>finished</strong> part:
+FRobot finds the face the robot holds the bent part by, from the part&#8217;s 2D drawing and its bend lines. A gripper is
+right for that face when every cup lies on it and its body does not lie over a flange that folds up on its side.</p>
+</div>
+<div class="paragraph">
+<p>Of the grippers that can be used, the ones right for the holding face come first: the cell&#8217;s own, then the one whose
+flange stands farthest from its TCP (it keeps the robot&#8217;s wrist out of the press), then the largest. The cell&#8217;s own
+gripper is kept only when it is right for the face. The toast then adds which grippers are right, for example
+<em>right for the finished part&#8217;s holding face (…): ZVacuum</em>, or says that none fits it.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_where_it_grips">Where it grips</h3>
+<div class="paragraph">
+<p>At the pickup the gripper grips the part at its centre, moved and turned by the <strong>Position</strong> of the <strong>Gripper</strong> panel.
+Where the gripper would hang out of the part there, FRobot turns it to lie on the part, as TRUMPF Flux does: its long
+side along the part&#8217;s long side first, else to the angle with the most room. Where no turn fits, it slides to the
+nearest spot where all of it lies on the part. An angle or a spot you typed in the <strong>Gripper</strong> panel is kept.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_it_tells_you">What it tells you</h3>
+<div class="paragraph">
+<p>A toast says what was chosen and why, for example:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Gripper Vac_Grip chosen for 2Fold (3.53 kg): holds 3.8 kg</strong></p>
+</li>
+<li>
+<p><strong>Gripper Vac_Grip, the cell&#8217;s own, kept for 2Fold (3.53 kg): holds 3.8 kg</strong></p>
+</li>
+<li>
+<p><strong>Gripper ConVac_270x200 kept for 2Fold (3.53 kg): assigned by hand</strong></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>When no gripper can be used, the mounted gripper stays and the toast says why, for example
+<strong>No grippers found for 1000x1000Fold (6.59 kg): not enough suction force, the strongest holds 3.8 kg. Vac_Grip kept</strong>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+A mechanical gripper (jaw, finger or combi) is never chosen automatically. If one is mounted, FRobot keeps it.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_back_to_the_automatic_choice">Back to the automatic choice</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click the gripper in the cell. The <strong>Gripper</strong> panel opens.</p>
+</li>
+<li>
+<p>Click <strong>Choose for the part</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>FRobot chooses the gripper for the part again, forgets your hand choice and plans the solution again.
+With <strong>Filtered</strong> ticked, the panel&#8217;s <strong>Name</strong> list shows only the grippers that can be used for this part, best first.
+See <a href="../Settings/GripperAndTcp.html">Gripper and TCP</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_import_a_gripper">Import a gripper</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A new gripper comes as two files with the same name in one folder:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>a mesh: <strong>.stl</strong> or <strong>.obj</strong>, for example <em>Vac_Grip.stl</em>, with its origin on the face that mounts to the robot flange;</p>
+</li>
+<li>
+<p>a <strong>.DAT</strong> file that gives the cups (their type and position) or a fixed tool point, for example <em>Vac_Grip.DAT</em>.</p>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <b class="button">Import&#8230;&#8203;</b> in the <strong>Grippers</strong> window, or choose <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">Import</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Gripper</b></span>. A file dialog opens.</p>
+</li>
+<li>
+<p>Pick the mesh file.</p>
+</li>
+</ol>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>FRobot converts the gripper into the catalog under the name on its <strong>NAME=</strong> line, lists it in <strong>priority.csv</strong> at
+priority 1, mounts it (assigned by hand) and shows its tile. A gripper whose name is already in the catalog replaces
+that entry.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+The <strong>.DAT</strong> file is required. Without it FRobot does not import the gripper; the message history says
+<strong>Import a gripper mesh with a paired .DAT (it defines the cups / TCP)</strong>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The <em>.DAT</em> file gives the suction cups or the TCP, in mm from the flange face. It has two forms:</p>
+</div>
+<div class="listingblock">
+<div class="title">Form A: suction cups (the TCP is the middle of the cups)</div>
+<div class="content">
+<pre>NAME=Vac_Grip          # gripper name
+CUPNAME=SAB40          # suction-cup model
+CUPZPOS=128            # cup plane distance from the flange face (mm)
+CUPS=4                 # number of cups
+CUP1POS=150,50         # each cup's X,Y from the origin
+CUP2POS=150,-50
+CUP3POS=-150,50
+CUP4POS=-150,-50</pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Form B: the TCP given directly</div>
+<div class="content">
+<pre>NAME=My_Gripper
+TCP: X=10 ;Y=5 ;Z=200 ;W=0 ;P=0 ;R=90 ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>X, Y, Z are the TCP in mm; W, P, R its turn in degrees, as on the FANUC controller. Text after <code>#</code> is a comment.
+Sample grippers are in <em>Samples\SampleGrippers</em>, one folder each (for example <em>ConVac_270x200.stl</em> with
+<em>ConVac_270x200.DAT</em>).</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+A <em>.DAT</em> file has no weight line, so an imported gripper is recorded without its own weight. Keep that in mind
+when the robot&#8217;s payload is close.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>To take a suction gripper to another PC, select it in the <strong>Grippers</strong> window and click <b class="button">Export&#8230;&#8203;</b>. FRobot
+writes its mesh as <em>&lt;name&gt;.stl</em> and its cups as <em>&lt;name&gt;.DAT</em> in form A, each cup with its type (for example
+<code>CUP1POS=150,50,SAB40</code>), into the folder you pick. Import the two files there.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_catalog_on_disk">The catalog on disk</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>custom.curl</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Your grippers: their cups, cup heights and tool points.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>std.curl</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The standard suction grippers of TRUMPF Flux. A gripper in <strong>custom.curl</strong> with the same name wins.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Models</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One mesh per gripper.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Mechanical</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Jaw, finger and combi grippers, one folder each.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>cups</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The suction-cup database: size, height and suction force of each cup type.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>priority.csv</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One line per gripper: <strong>Name</strong>, <strong>Enabled</strong>, <strong>Priority</strong>, as the badges of the <strong>Grippers</strong> window set
+  them. A disabled gripper is left out of the gripper lists and of the automatic choice; the <strong>Grippers</strong> window shows
+  it with <strong>Include disabled grippers</strong> ticked. The automatic choice tries the lowest <strong>Priority</strong> first.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_grippers_window">The Grippers window</a>
+  </li>
+  <li level="2">
+   <a href="#_the_priority_badge">The priority badge</a>
+  </li>
+  <li level="2">
+   <a href="#_reset">Reset&#8230;&#8203;</a>
+  </li>
+  <li level="1">
+   <a href="#_select_a_gripper_by_hand">Select a gripper by hand</a>
+  </li>
+  <li level="1">
+   <a href="#_good_fitting_gripper_is_autoselected">Good fitting gripper is autoselected</a>
+  </li>
+  <li level="2">
+   <a href="#_how_the_gripper_is_chosen">How the gripper is chosen</a>
+  </li>
+  <li level="2">
+   <a href="#_a_part_bent_at_a_press_brake">A part bent at a press brake</a>
+  </li>
+  <li level="2">
+   <a href="#_where_it_grips">Where it grips</a>
+  </li>
+  <li level="2">
+   <a href="#_what_it_tells_you">What it tells you</a>
+  </li>
+  <li level="2">
+   <a href="#_back_to_the_automatic_choice">Back to the automatic choice</a>
+  </li>
+  <li level="1">
+   <a href="#_import_a_gripper">Import a gripper</a>
+  </li>
+  <li level="1">
+   <a href="#_the_catalog_on_disk">The catalog on disk</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Robots.html">Robots</a></span>
+ <span class="next"><a href="../Solution/Index.html">Solution</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

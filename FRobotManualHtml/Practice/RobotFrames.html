@@ -1,0 +1,529 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Tool and user frames</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Practical application</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a class="active" href="RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Practical application</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="RobotFrames.html">Tool and user frames</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Tool and user frames</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The program that FRobot makes on the PC is only as good as the model of the cell behind it. The real cell always
+differs a little: a pallet stands a few millimetres off, a gripper was made with some tolerance. <strong>Frames</strong> close that
+gap. They are measured on the real robot, and the program moves in them, so a small correction on the robot moves a
+whole block of positions at once.</p>
+</div>
+<div class="paragraph">
+<p>This page explains the tool frames and user frames of a robot bending cell, and how FRobot uses them. The basics
+(world, W/P/R, moves) are on <a href="Basics.html">Robot basics</a>. The frames are measured on the robot controller and saved in
+its file FRAME.DG: that is a FANUC controller&#8217;s way, and the pendant steps here are FANUC&#8217;s.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/cell-user-frames.png" alt="A cell built from FRAME.DG on the ESTUN ER50B-2700: the press brake" width="the pickup and deposit pallets and the centering table" height="each at its user frame">
+</div>
+</div>
+<div class="paragraph">
+<p>The picture shows a cell that FRobot built on the ESTUN ER50B-2700 from the sample FRAME.DG in <code>Samples\Frames</code>.
+Each station stands at its user frame, its axes drawn there: the press brake at user frame 1, the deposit at 2, the
+pickup at 3 and the centering table at 4, as the <code>Frame.ini</code> beside the FRAME.DG names them.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_tool_frames">Tool frames</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A tool frame says where the tool&#8217;s TCP sits on the robot&#8217;s flange, and how it is turned. A FANUC robot has a small
+table of them (UTOOL 1, 2, …); a program selects one by its number.</p>
+</div>
+<div class="paragraph">
+<p>With no tool frame (all zero), the flange itself is the tool. With the tool horizontal (J5 = 0) a FANUC robot then
+reads W = -180, P = -90, R = 0.</p>
+</div>
+<div class="paragraph">
+<p>The FluxRobot cells (FANUC robots) use these tool frames. The values are examples of the RA 25 kg cell; use your own
+measured ones.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Tool frame</th>
+<th class="tableblock halign-left valign-top">Example value (X Y Z W P R)</th>
+<th class="tableblock halign-left valign-top">What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TF1</strong> Straight pointer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[0 0 266 0 180 180]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Measuring stations. The tool pulls away with Z+, and at the
+pickup the robot moves along the robot&#8217;s own axes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TF2</strong> Pinch gripper</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[-19.3 0 279.3 90 0 90]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">While bending, the gripper&#8217;s axes are the machine&#8217;s axes. The pinch
+gripper of the 25 kg cell and of the FlexCell both use the turn [90 0 90].</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TF3</strong> Vacuum gripper</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[ … 180 0 180] (25 kg cell), [ … 0 0 90] (FlexCell)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Also aligned with the machine before
+bending. The TCP is the centre of the cups.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TF4</strong> Measuring gauge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[-51 0 318 90 -90 180]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The horizontal gauge. With its X kept along the world&#8217;s X, J5 = 0 and
+J6 = 0 give W = 0, P = 0, R = 0.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+The pinch gripper usually works best with its factory calibration. The pointer, the gauge and each vacuum gripper
+are calibrated in the cell: see <a href="Operation.html#setup">Operation: setting up the cell</a>.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_tool_frames_in_frobot">Tool frames in FRobot</h3>
+<div class="paragraph">
+<p>FRobot does not ask for a tool frame number. It takes the TCP from the gripper, for every robot:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Each gripper in the database knows its own TCP (for a vacuum gripper the cup plane). Mounting it sets the TCP.</p>
+</li>
+<li>
+<p>Clicking the TCP handle in the 3D view opens the <strong>TCP Offset</strong> dialog: the <strong>Position of TCP in wrist frame</strong> (<strong>X</strong>,
+<strong>Y</strong>, <strong>Z</strong>) and the <strong>Orientation of TCP in wrist frame</strong> (<strong>Rx</strong>, <strong>Ry</strong>, <strong>Rz</strong>).</p>
+</li>
+<li>
+<p>A cell built from the robot&#8217;s FRAME.DG (see below) takes the calibrated tool frame for its gripper, so the PC and the
+robot use the same TCP. FRobot warns when that tool frame lies far from the gripper&#8217;s own TCP.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>See <a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_user_frames">User frames</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The robot has only a fixed number of user frames, so only the stations that matter for accuracy get one.
+The others are placed in FRobot as exactly as possible.</p>
+</div>
+<div class="paragraph">
+<p>FRobot uses these standard user frames for the stations of a cell. Its FRAME.DG configurator proposes them, and the
+<strong>Frames</strong> panel shows the number in its heading (<strong>Station User Frame : 3</strong>).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">UF</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Station in FRobot</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UF1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the machine (press brake or panel bender)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UF2</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the pickup (pallet or dispenser)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UF3</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the centering table</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UF4</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the deposit</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UF5</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the regrip station (the Overturner)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The older FluxRobot cells numbered differently (UF2 dispenser, UF3 pallet, UF4 centering table, UF5 double
+sheet detector or regrip station, UF6 tool changer). A Starmatik FlexCell uses its own list (UF1 aligner … UF10 scrap
+pallet), and the sample in the picture its own too. FRobot does not depend on the numbers: the file <code>Frame.ini</code>
+beside the robot&#8217;s FRAME.DG says which frame belongs to which station (see below).
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>A user frame is measured on a FANUC pendant with the robot&#8217;s <strong>three point</strong> method (origin, a point along X, a point
+along Y). The frames lie 50 mm inside the corner of the 1 mm calibration plate. How to measure them is on
+<a href="Operation.html#stations">Operation: the stations</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_converting_a_frame_by_hand">Converting a frame by hand</h3>
+<div class="paragraph">
+<p>You rarely need this, but it shows why the order of W, P, R matters. A three point measurement gave a robot turned
+towards the machine by W = -43, P = 12, R = 13.2 in the "human" order (Z last). In FANUC&#8217;s order the same frame is
+W = -44.32, P = -0.44, R = 17.76. A pickup point at X = -90, Y = 83 in the machine&#8217;s axes is X = 83, Y = 90 in the
+robot&#8217;s frame of a pallet turned by 90°.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+To stand straight above a user frame, set W to 180°.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_user_frames_in_frobot">User frames in FRobot</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Frames</strong> panel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">It opens when you click a cell element, when you import one, and with <strong>RG-Stations</strong> in a station&#8217;s
+window. Choose the element in <strong>Cell Element</strong>, give it its <strong>Role</strong>, and type its frame as <strong>X</strong>, <strong>Y</strong>, <strong>Z</strong>, <strong>W</strong>, <strong>P</strong>, <strong>R</strong>
+(in the robot&#8217;s World frame); <kbd>Enter</kbd> applies the value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>File</strong> ▸ <strong>Import</strong> ▸ <strong>FRAME.DG</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reads the robot&#8217;s own frame file (saved from a FANUC controller). The message says
+how many user and tool frames it found.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>File</strong> ▸ <strong>New</strong> ▸ <strong>Create New Cell</strong>, then <strong>From FRAME.DG…</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pick the robot, then build a new cell from the frames.
+The FRAME.DG configurator (on by default) lets you choose each station and the gripper, from the library or a file,
+each with its frame of FRAME.DG. FRobot builds the cell from your choices and writes them as a <code>Frame.ini</code> beside
+the FRAME.DG when <strong>Save</strong> is ticked. With the
+configurator switched off in <span class="menuseq"><b class="menu">Help</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Experimental Features</b></span>, the <code>Frame.ini</code> beside the FRAME.DG is read as it is.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Update cell config</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A step of the <strong>Cell workflow</strong> (<strong>workflow</strong> on the rail of a new cell): the stations of the open
+cell are moved to the frames of a newer FRAME.DG.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Calibration program</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Also in the <strong>Cell workflow</strong>: a program that drives the pointer tool to each station&#8217;s
+user-frame origin, to check the frames on the robot.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>Frame.ini</code> maps the frames, one line each: the kind of station and its name in the library (or its file), then the
+frame&#8217;s number in FRAME.DG.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[User frame]
+PressBrake/TruBend 1100 (4-axes V2, Classic) B42   = 1
+PickupPallet/Pallet 1200.800                       = 3
+Deposit/Pallet 1200.800                            = 2
+[Tool frame]
+VacuumGripper/ConVac_270x200                       = 3</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The old FluxRobot way needed a separate frame tool (a MATLAB program) to turn the FRAME.DG values into TRUMPF Flux&#8217;s
+machine coordinates. FRobot reads FRAME.DG directly. FRAME.DG&#8217;s jog frames are not used.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_axis_limits">Axis limits</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each joint can only turn so far. FRobot has every robot&#8217;s joint limits in its robot model. Those of the ESTUN
+ER50B-2700, as its pendant counts them:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J6</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">±180°</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">−90° … +135°</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">−185° … +80°</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">±200°</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">±130°</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">±360°</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The limits of a FANUC robot, for example the M-20iD/25 (integrated cable type), are in its data sheet; the work
+envelope there shows what the robot can reach.</p>
+</div>
+<div class="paragraph">
+<p>The path planner reports a waypoint past a limit as an error, and one closer than 3° to a limit as a warning, in the
+phase glob (see <a href="../FRobot/Solution/Index.html">Solution</a>). It also marks a pose as a warning when the J4 and J6 axes
+come within 5° of lining up (J5 near 0°): the wrist singularity.</p>
+</div>
+<div class="paragraph">
+<p>See also <a href="BestPractices.html">Best practices</a> and <a href="../FRobot/Settings/Index.html">Settings</a>.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_tool_frames">Tool frames</a>
+  </li>
+  <li level="2">
+   <a href="#_tool_frames_in_frobot">Tool frames in FRobot</a>
+  </li>
+  <li level="1">
+   <a href="#_user_frames">User frames</a>
+  </li>
+  <li level="2">
+   <a href="#_converting_a_frame_by_hand">Converting a frame by hand</a>
+  </li>
+  <li level="1">
+   <a href="#_user_frames_in_frobot">User frames in FRobot</a>
+  </li>
+  <li level="1">
+   <a href="#_axis_limits">Axis limits</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Basics.html">Robot basics</a></span>
+ <span class="next"><a href="BestPractices.html">Best practices</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

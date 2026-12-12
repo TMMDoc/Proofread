@@ -1,0 +1,441 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>RightAngle</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a class="active" href="Index.html">RightAngle</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">RightAngle</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>RightAngle</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>RIGHT ANGLE</strong> is the control of the TruBend Series 1000 press brakes (B41 and B42). It runs on the machine&#8217;s HMI,
+reads the same TRUMPF Flux <code>.fx</code> bend programs as FRobot, and shows the part, the tools and the cell in 3D. With the
+<strong>Robot Interface</strong> option it becomes an optimized bend control for <strong>robotic bending</strong>: the press brake no longer runs
+its own cycle, it waits for the robot and reports every stage of the bend back to it.</p>
+</div>
+<div class="paragraph">
+<p>FRobot&#8217;s ESTUN cell has such a press brake: the ESTUN ER50B-2700 works at a TruBend 1100 (4-axes, Comfort) B42
+with RIGHT ANGLE control.</p>
+</div>
+<div class="paragraph">
+<p>This chapter shows how a robot program from FRobot and a bend program in RightAngle work together at a press
+brake:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="RobotMode.html">Robot mode</a> - the operating modes, switching the robot interface on, and preparing and running a
+robot bend program in RightAngle.</p>
+</li>
+<li>
+<p><a href="Signals.html">Signals</a> - the handshake between the robot and the press brake, bend by bend, and how FRobot&#8217;s
+press-brake cycle fits it.</p>
+</li>
+<li>
+<p><a href="SynchronousBending.html">Synchronous bending</a> - the robot follows the ram continuously; with the optional bend
+angle sensor this gives closed-loop bending.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/ra-edit-model.png" alt="RightAngle HMI: Edit Model of 6BendBoxV2 (crca 1.5mm) with the robot at the press brake" width="900">
+</div>
+<div class="title">Figure 1. RightAngle&#8217;s Edit Model page with a robot cell: press brake, robot with its gripper, the blank stack and the deposit</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_the_hmi_shows">What the HMI shows</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The picture shows RightAngle&#8217;s <strong>Edit Model</strong> page for the part <em>6BendBoxV2</em> (material <em>crca</em>, 1.5 mm):</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Title line</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The page, the part, the material and the thickness.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Bend tabs 1 … 6</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One tab per bend of the program. A red tab is a bend with an issue (here bend 6).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The 3D cell</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The press brake with its tools, the robot with its gripper, the stack of blanks on the pallet and
+the deposit table with the bent part.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>View buttons (left)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zoom in, zoom to fit, zoom out, and the arrows to turn the view.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Tool commands (right)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">add mount</b>, <b class="button">edit mount</b>, <b class="button">del mount</b> and <b class="button">drag station</b> for the tools;
+<b class="button">new setup</b> and <b class="button">assign setup</b> for the tool setups; <b class="button">recompute</b> plans the bend program again;
+<b class="button">run</b> goes to production; <b class="button">display</b> sets the view; <b class="button">done</b> saves and leaves.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Page tabs (bottom)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Sequence</strong> (bend order), <strong>Gauges</strong> (back-gauge stops), <strong>Tooling</strong> (punches and dies),
+<strong>Simulation</strong> (the bends played in 3D) and <strong>More</strong>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_frobot_and_rightangle">FRobot and RightAngle</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRobot and RightAngle each own one half of the robot bending cell. They never talk to each other directly: they
+share the part&#8217;s <code>.fx</code> file, and at run time the robot controller and the press brake exchange signals.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FRobot</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RightAngle</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Plans</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the robot: pick, centering, every insert, grip, follow and regrip, the way out, the deposit, a
+collision-free path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the press brake: bend order, tools and setups, back-gauge stops, ram positions (mute, pinch,
+bottom, opening), the corrections</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Gets the bend plan from</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the part&#8217;s <code>.fx</code>, kept as programmed; or TRUMPF Flux, through the
+<a href="../NoriBridge/BendPlans.html">Nori Bridge</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the <code>.fx</code> file (imported on the <strong>Run</strong> page)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Writes</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the robot program: an <code>.rbc</code>, which the post-processor turns into FANUC programs (<code>.ls</code>), see
+<a href="../FRobot/NcCode/Index.html">NC code</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the bend program in the control</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Runs on</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the robot controller</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the press brake&#8217;s HMI and PLC</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>At run time</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the robot sets its <strong>inputs</strong> to the press brake and waits for its <strong>outputs</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the press brake
+moves the ram and gauges only when the robot asks</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The two halves must describe the <strong>same bends in the same order</strong> with the same tools. Keep them in step:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Program the part in TRUMPF Flux for the press brake (bend order, tools, gauges) and save its <code>.fx</code>.</p>
+</li>
+<li>
+<p>Open that <code>.fx</code> in FRobot. It opens in a saved cell that holds this press brake, and its bend plan is made from
+the <code>.fx</code> as programmed: the same bends in the same order, the same tools, at the same place along the die. Plan the
+cycle and write the robot program. It is named after the part file, so it has the name RightAngle expects: the name
+of the <code>.fx</code>.</p>
+</li>
+<li>
+<p>Import the same <code>.fx</code> in RightAngle, check the tools and the sequence, and run it in robot mode
+(see <a href="RobotMode.html">Robot mode</a>).</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+FRobot does not write an <code>.fx</code>. For a part opened as a 2D drawing, FRobot has TRUMPF Flux make the bend
+plan through the Nori Bridge, and may move the part along the die, away from the robot&#8217;s line (see
+<a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a>). There is no <code>.fx</code> of that plan for RightAngle. For a cell
+run by RightAngle, open the part&#8217;s <code>.fx</code> in FRobot.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+When you change the bend order, the tools or a gauge in RightAngle&#8217;s <strong>Edit</strong> page, the robot program no
+longer matches. Plan the cycle in FRobot again with the changed <code>.fx</code> and write a new robot program.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The post-processor of FRobot writes FANUC programs. For the ESTUN ER50B-2700 FRobot plans the cycle and
+writes the <code>.rbc</code>, but there is no post-processor for its controller yet.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_why_it_is_optimized_for_robots">Why it is "optimized" for robots</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In robot mode RightAngle changes how it runs a bend:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>It waits at every stage.</strong> The ram goes down to the clamping (pinch) point, to the bottom, and back up only when the
+robot asks for it. The robot can never be overtaken by the press.</p>
+</li>
+<li>
+<p><strong>It always stops at the pinch point.</strong> By hand, RightAngle may skip the pinch point to save time. With a robot holding
+the part it always stops there, so that the robot can let go and regrip while the part is held in the tools. That is
+where FRobot lets go of the part when the robot does not follow the bend. Its regrip from below comes after the
+bend, while the press still holds the part and before the robot asks it to open (see
+<a href="../NoriBridge/PressBrake.html">Press brake</a>).</p>
+</li>
+<li>
+<p><strong>The gauges move only on the robot&#8217;s signal.</strong> The back gauges go to the next bend&#8217;s stop only after the robot has
+pulled the part out (<strong>Step change</strong>). They can never pull the part out of the gripper.</p>
+</li>
+<li>
+<p><strong>It reports the bend.</strong> Signals such as <strong>Clamping point</strong>, <strong>Lower dead point</strong> and <strong>Upper dead point</strong> let the robot follow
+the flange as it bends up, and leave as soon as the ram is open.</p>
+</li>
+<li>
+<p><strong>Fast gauges.</strong> In automatic mode the back gauges move fast and pass closer to the tools.</p>
+</li>
+<li>
+<p><strong>Robot park positions</strong> of the gauge axes (X, Z, R) are part of each bend program, and programs can be linked so that
+the robot runs several of them one after another.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>See <a href="Signals.html">Signals</a> for the full handshake.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_what_the_hmi_shows">What the HMI shows</a>
+  </li>
+  <li level="1">
+   <a href="#_frobot_and_rightangle">FRobot and RightAngle</a>
+  </li>
+  <li level="1">
+   <a href="#_why_it_is_optimized_for_robots">Why it is "optimized" for robots</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="../NoriBridge/PressBrake.html">Press brake</a></span>
+ <span class="next"><a href="RobotMode.html">Robot mode</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

@@ -1,0 +1,30 @@
+/* Open Sans (SIL Open Font License) - Bento's standard web font, embedded in Bento.Lib.dll
+   and written to <OUTDIR>/res/fonts/ on every build. */
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url("open-sans-v18-latin-regular.woff2") format("woff2"), url("open-sans-v18-latin-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; }
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url("open-sans-v18-latin-italic.woff2") format("woff2"), url("open-sans-v18-latin-italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap; }
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url("open-sans-v18-latin-600.woff2") format("woff2"), url("open-sans-v18-latin-600.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap; }
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url("open-sans-v18-latin-700.woff2") format("woff2"), url("open-sans-v18-latin-700.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap; }

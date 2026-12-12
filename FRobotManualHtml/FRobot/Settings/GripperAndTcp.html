@@ -1,0 +1,423 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Gripper and TCP</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">Settings</a>
+     <ul>
+      <li><button class="tree blank"></button><a class="active" href="GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">Settings</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="GripperAndTcp.html">Gripper and TCP</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Gripper and TCP</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="imageblock right">
+<div class="content">
+<img src="img/gripper.png" alt="Gripper panel" width="208">
+</div>
+</div>
+<div class="paragraph">
+<p>The gripper holds the part on the robot&#8217;s flange. Its <strong>TCP</strong> (tool centre point) is where it holds the part: for a
+suction gripper, the middle of its cups, where they touch the part. The TCP decides every pose of the cycle.</p>
+</div>
+<div class="paragraph">
+<p>FRobot chooses the gripper for each new solution by itself (see <a href="../Database/Grippers.html">Grippers</a>). This page
+shows how to see why a gripper is on the robot, how to change it and its grip on the part, and how to set the TCP by
+hand. The gripper is part of the cell: it is saved with the cell config and with the solution.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_gripper_panel">The Gripper panel</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Click the gripper in the 3D view. The small <strong>Gripper</strong> panel opens where you clicked.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Name</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The gripper on the robot. Pick another one to mount it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">(verdict)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Under the name: how the gripper came on, and what it holds against the part. Red when the gripper cannot be used for the part.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Choose for the part</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Choose the gripper for this part again, as a new solution does, and plan the solution with it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Filtered</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ticked: <strong>Name</strong> lists only the grippers that can be used for this part, best first.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Position</strong> <strong>X</strong>, <strong>Y</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The grip point on the part: its offset from the part centre, in mm.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Position</strong> <strong>Angle</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The gripper&#8217;s turn on the part about its approach axis, in degrees.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Use pickup grip</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Only at the centering table: re-pick the part with the same grip as at the pickup.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Type a value and press <kbd>Enter</kbd>. The small arrows beside a field change it by a step at once. A changed grip plans
+the cycle again, so waypoints you edited by hand are lost.</p>
+</div>
+<div class="paragraph">
+<p>The verdict starts with where the gripper came from: <strong>Chosen for the part</strong>, <strong>Assigned by hand</strong>, <strong>As saved in the
+solution</strong> or <strong>Mounted with the cell</strong>. The picture shows the panel on the sample <em>6bendboxEstunCell.fr</em>: its gripper,
+ZVacuum, holds 3.75 kg, the box weighs 2.25 kg.</p>
+</div>
+<div class="paragraph">
+<p>When the robot stands at the centering table, the panel is titled <strong>Gripper · Centering</strong>. Its fields then set the grip
+for the re-pick there, and it has <strong>Use pickup grip</strong> instead of <strong>Choose for the part</strong>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+In a cell with a press brake, the grips are the press brake&#8217;s own: the pickup and the centering grips follow from
+the first bend. The <strong>Position</strong> you set is kept for cells without a press brake.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Under <strong>Advanced</strong>, <strong>Set Grip Plane</strong> and <strong>Use Jaw Grip</strong> are not available yet.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_mount_another_gripper">Mount another gripper</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>In the panel:</strong> pick the gripper in <strong>Name</strong>.</p>
+</li>
+<li>
+<p><strong>From the Grippers window:</strong> <span class="menuseq"><b class="menu">database</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Grippers</b></span> on the rail, or <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">Tools</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Grippers&#8230;&#8203;</b></span>. Click a tile,
+then <b class="button">Assign</b>.</p>
+</li>
+<li>
+<p><strong>A new gripper:</strong> <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">Import</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Gripper</b></span> imports a mesh with its <em>.DAT</em> file into the catalog and mounts it. See
+<a href="../Database/Grippers.html">Grippers</a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Each of these counts as a choice by hand: the next solutions for the part keep this gripper until you click
+<strong>Choose for the part</strong>.</p>
+</div>
+<div class="paragraph">
+<p>With <strong>Assign</strong> in the <strong>Grippers</strong> window, an open solution is planned again with the new gripper. A pick in <strong>Name</strong>
+keeps the waypoints and solves them again for the new TCP: click <strong>recompute</strong> to plan the cycle with the new gripper.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_tcp">The TCP</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRobot sets the TCP of a gripper from the catalog by itself, from the gripper&#8217;s data:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>a suction gripper: the middle of its cups, on the cups' surface;</p>
+</li>
+<li>
+<p>a gripper whose <em>.DAT</em> file gives the TCP: that point and that turn;</p>
+</li>
+<li>
+<p>a jaw, finger or combi gripper: its grip point.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A gripper&#8217;s own frame starts on its mounting face, where it sits on the robot&#8217;s flange.</p>
+</div>
+<div class="paragraph">
+<p>In a cell built from the robot&#8217;s <em>FRAME.DG</em>, the gripper keeps the tool frame calibrated on the robot as its TCP (see
+<a href="CellConfiguration.html">Cell Configuration</a>). The verdict line warns when that tool frame lies more than 50 mm from the
+gripper&#8217;s own TCP, or turns its approach more than 5°: it is then most likely another tool&#8217;s frame.</p>
+</div>
+<div class="paragraph">
+<p>The TCP is drawn as a small sphere with red, green and blue axes (X, Y, Z). <span class="menuseq"><b class="menu">View</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">TCP Legend</b></span> shows which colour is
+which, and the <strong>TCP</strong> row of the <strong>Display</strong> panel shows or hides it.</p>
+</div>
+<div class="sect2">
+<h3 id="_set_the_tcp_by_hand">Set the TCP by hand</h3>
+<div class="imageblock right">
+<div class="content">
+<img src="img/tcp-offset.png" alt="TCP Offset dialog" width="280">
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click the small TCP sphere on the gripper in the 3D view. The <strong>TCP Offset</strong> dialog opens.</p>
+</li>
+<li>
+<p>Type the position and the turn.</p>
+</li>
+<li>
+<p>Click <b class="button">OK</b>. <b class="button">Cancel</b>, or a click outside the dialog, closes it without a change.</p>
+</li>
+</ol>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Position of TCP in wrist frame (mm)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>X</strong>, <strong>Y</strong>, <strong>Z</strong>: the TCP from the robot&#8217;s flange.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Orientation of TCP in wrist frame (° XYZ)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Rx</strong>, <strong>Ry</strong>, <strong>Rz</strong>: the turn of the TCP frame, in degrees about X, then Y, then Z.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The robot stays where it is; the TCP frame moves. A planned cycle keeps its waypoints, solved again for the new TCP, and
+the message history says how many of them the robot can no longer reach. Click <strong>recompute</strong> to plan the cycle with the
+new TCP.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+For a gripper from the catalog, a TCP set by hand is not kept: opening the cell config or the solution again, or
+starting FRobot, mounts the gripper with its catalog TCP.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>See also <a href="../Database/Grippers.html">Grippers</a> for the catalog, the automatic choice and the <em>.DAT</em> file.</p>
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_gripper_panel">The Gripper panel</a>
+  </li>
+  <li level="1">
+   <a href="#_mount_another_gripper">Mount another gripper</a>
+  </li>
+  <li level="1">
+   <a href="#_the_tcp">The TCP</a>
+  </li>
+  <li level="2">
+   <a href="#_set_the_tcp_by_hand">Set the TCP by hand</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Index.html">Settings</a></span>
+ <span class="next"><a href="Frames.html">Frames</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

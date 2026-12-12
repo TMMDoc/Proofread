@@ -1,0 +1,709 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Pickup, measure and collision</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Code base</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a class="active" href="PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Code base</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="PickupAndMeasure.html">Pickup, measure and collision</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Pickup, measure and collision</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This page explains three pieces of <code>RobotScene</code> that much of the rest builds on: the <strong>sheet part on the pickup</strong> and how
+the robot holds it, the <strong>Measure</strong> tool, and the <strong>collision</strong> checks with cell elements, the floor and the carried part.
+It follows the notes in <code>Docu\pickup-measure-implementation.md</code>, kept to what the code does today.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/pick-place-cycle.png" alt="The named waypoints from the stack to the centering table" width="900">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_sheet_part_on_the_pickup">The sheet part on the pickup</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_what_the_user_does">What the user does</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open a 2D part (<strong>open</strong>, or <strong>add</strong> ▸ <strong>2D Sheet (DXF / GEO)</strong>): a DXF or GEO is shown as a flat drawing. A part saved in
+TRUMPF Flux (<code>.fx</code>) opens as a whole solution instead, in a cell with its machine (see
+<a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a>).</p>
+</li>
+<li>
+<p><strong>3D Model</strong> in the <strong>Workflow</strong> extrudes it, with no dialog: at the file&#8217;s own thickness (a GEO&#8217;s, or a DXF&#8217;s Flux tags),
+else 1 mm, in a stack of 5. The thickness can be changed in the bottom bar.</p>
+</li>
+<li>
+<p>The stack lies on the <strong>Pickup</strong> station, its corner on the station&#8217;s corner.</p>
+</li>
+<li>
+<p>Click the stack: the <strong>Pickup</strong> panel opens. <strong>Position</strong> X / Y, <strong>Angle</strong> and <strong>Layers</strong> move, turn and stack the part,
+and the robot&#8217;s pickup pose follows at once.</p>
+</li>
+<li>
+<p>Click the gripper: the <strong>Gripper</strong> panel opens. <strong>Position</strong> X / Y and <strong>Angle</strong> move the grip on the part; the whole arm
+takes a new pose.</p>
+</li>
+<li>
+<p><strong>Pick &amp; Place Tech</strong> builds the cycle; Play picks the top sheet, carries it and puts it down.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_how_it_is_built">How it is built</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Piece</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The sheet: mesh, thickness, stack, its X / Y / turn on the pallet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SheetPart.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The flat drawing (2D, no extrusion)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.ImportDrawing</code> (<code>RobotScene.cs:2616</code>), drawn by <code>DrawingVN</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Extrude and place: closed contours → <code>Mesh3.Extrude</code> → <code>SheetPart</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ImportSheet</code> (<code>RobotScene.cs:2668</code>),
+<code>ExtrudeSheet</code> (<code>:2718</code>); called from <code>MainWindow.ExtrudeSheet</code> (<code>MainWindow.xaml.cs:425</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The stack drawn, its corner on the station&#8217;s corner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RebuildSheet</code> (<code>RobotScene.cs:2837</code>), <code>Component.TopCorner</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The pickup point: the grip on the top sheet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SheetPickupLocal</code> / <code>SheetPickupWorld</code> (<code>:8766</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drive the robot to it</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GoToSheetPickup</code> (<code>:2880</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move, turn, stack (live)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SetSheetPlacement</code>, <code>SetSheetStack</code> (<code>:2861</code>, <code>:2855</code>), from <code>PickupPanel.xaml.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The grip on the part</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SetGripperPickOffset</code> (<code>RobotScene.cs:8836</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Which click goes where</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Picked</code> (<code>:812</code>), <code>SheetOfPick</code> (<code>:2983</code>)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>The corner.</strong> The part&#8217;s corner is put on the station&#8217;s physical top corner (<code>Component.TopCorner</code>: a library item&#8217;s
+surface corner, else the mesh bound&#8217;s top corner), turned like the station&#8217;s frame. It is not put on the user-frame
+point, which lies 50 mm inside.</p>
+</div>
+<div class="paragraph">
+<p><strong>The two turns.</strong> The <strong>Pickup</strong> panel&#8217;s <strong>Angle</strong> turns the part about its corner on the pallet. The <strong>Gripper</strong> panel&#8217;s
+<strong>Angle</strong> turns the grip about the vertical at the pick point, so the whole arm takes a new configuration.</p>
+</div>
+<div class="paragraph">
+<p><strong>A press brake&#8217;s cycle</strong> grips the part where its first bend does: the parts lie rear face up in the stack, and the
+pickup grip (or the centering table&#8217;s re-pick grip) is the first bend&#8217;s. The Pickup and Gripper panels' own grips are
+kept apart from it (see <a href="../NoriBridge/PressBrake.html">Press brake</a>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_holding_the_part">Holding the part</h3>
+<div class="paragraph">
+<p>Flux couples the part to the wrist while the robot holds it (<code>BRobotPose.Holding</code>). FRobot does the same:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Moment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What happens</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pick</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PickSheet</code> (<code>RobotScene.cs:2961</code>): the top sheet&#8217;s transform relative to the flange is kept,
+<code>mHeldRel = topLocal * mTip.Xfm.GetInverse ()</code>; the sheet gets its collision tree (<code>mHeldOBB</code>), the stack one sheet less.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Carry</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">every forward kinematics run moves it: <code>mHeldVN.Xfm = mHeldRel * mTip.Xfm</code> (in <code>OnFK</code>, <code>:1550</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Release</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReleaseSheet</code> (<code>:2975</code>): the sheet stays where it is</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Grip again</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RegripHeld</code> (<code>:2957</code>): the relation is taken again at the new grip</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>During playback the grip commands of the waypoints drive this: <code>ApplyGripCmd</code> (<code>:7638</code>), called while
+<code>ApplyWaypointPos</code> (<code>:1875</code>) scrubs through the program. A waypoint&#8217;s <code>Grip</code> is 1 (close), 2 (open), 3 (the machine
+folds the part) or 4 (the part turned over in the gripper); at a press brake also 5 (it pinches the part), 6 (it bends
+it) and 7 (it opens).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_pickup_and_centering_cycle">The pickup and centering cycle</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>GeneratePickPlaceCycle</code> (<code>RobotScene.cs:2998</code>) builds the program as named waypoints, each with its phase, its move
+type and its grip command (<code>Waypoint</code>, <code>RobotScene.cs:145</code>). The pickup and the centering table:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Waypoint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where (<code>RobotScene.cs:3198-3239</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Home</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the home pose</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PickApproach</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50 mm above the grip, along the pallet&#8217;s Z</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PickHeight</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30 mm above</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PickContact</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">on the part: <strong>grip</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PickLift</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30 mm up</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PickRetract</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">at least 120 mm up (<code>sRetractFloor</code>), set later by the retract rule</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Transition</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200 mm above the drop on the centering table</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CenDropApproach</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">150 mm above the drop, clear of the table with the part in hand</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CenDropPos</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the drop, the part&#8217;s bound 50 mm out from both corner walls: <strong>release</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CenDropRetract</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50 mm up</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CenPickApproach</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">above the new grip, empty-handed</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CenPartContact</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">on the centred part: <strong>grip</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CenPartLift</code>, <code>CenRetract</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30 mm, then at least 120 mm up</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Then follow the machine (loading <code>L</code>, unloading <code>U</code>, or a press brake&#8217;s bends <code>B1</code> … <code>Bn</code>), the regrip at the
+Overturner (<code>R</code>) and the deposit (<code>D</code>). The path-planning rules adjust the approaches and retracts and add vias between
+them: see <a href="../PathPlanning/Index.html">Path planning</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_the_centering_table">The centering table</h3>
+<div class="paragraph">
+<p>A cell element with the role <strong>Centering Table</strong> gives the centering phase its frame (it may be tilted, as in the ESTUN
+cell). When the part is let go at <code>CenDropPos</code>, it is put where it comes to rest: <code>CenteredSheetXfm</code>
+(<code>RobotScene.cs:2748</code>) lays it on the table&#8217;s surface with its corner against the table&#8217;s corner walls, as Flux&#8217;s
+<code>FPartCentering.PartCenteringXfm</code> does. The rest pose can be moved and turned in the centering window (<code>mCenOffX</code>,
+<code>mCenOffY</code>, <code>mCenOffRz</code>), and the new grip there can differ from the pickup grip (<code>CenGrip</code>, <code>:2756</code>; <code>SetCenGrip</code>,
+<code>:2787</code>).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_measure_tool">The Measure tool</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_what_the_user_does_2">What the user does</h3>
+<div class="paragraph">
+<p><strong>measure</strong> on the tool rail arms the tool (the button lights up). Hover the model: the point under the cursor reads out
+its world X, Y, Z, the nearest edge lights up and a corner snaps. Click two points: the <strong>Measure</strong> window shows both
+points and the distance with ΔX, ΔY, ΔZ; the message (in <strong>View</strong> ▸ <strong>Show Message History</strong>) adds the footprint area. A
+third click starts again.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_how_it_is_built_2">How it is built</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Piece</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arm / disarm, the button lit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ToggleMeasure</code> (<code>RobotScene.cs:863</code>), <code>MainWindow.OnMeasureMode</code>
+(<code>MainWindow.xaml.cs:854</code>), <code>Toolbar.SetActive</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A click: first and second point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MeasurePick</code> (<code>RobotScene.cs:872</code>), from <code>Picked</code> (<code>:812</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The live cursor read-out</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OnMeasureHover</code> (<code>:888</code>), subscribed to <code>Hub.Mouse.Moves</code>; drawn by <code>MeasureHudVN</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Snap to an edge: STEP surfaces (their trim curves)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SnapCandidate</code> (<code>:901</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Snap to an edge: meshes (sharp edges by the angle between faces, cached per mesh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SnapToMeshEdge</code> (<code>:937</code>),
+<code>FeatureEdges</code> (<code>:955</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Snap to a corner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">within <code>sVertexSnap</code> = 8 mm (<code>:932</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The read-out window</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MeasureWindow.cs</code>; the data <code>MeasureReadout</code> (<code>RobotScene.cs:11212</code>)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Snapping works on cell elements read from STEP (parametric surfaces) and on meshes: robot links, the gripper, STL and
+Flux meshes, a press brake&#8217;s pieces. Away from an edge it uses the surface point.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_collision">Collision</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Check</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Robot and gripper against cell elements</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Each <code>Component</code> has its collision tree (<code>Component.OBB</code>), from the item&#8217;s
+crash mesh when it has one (a Flux library item or machine), else its display mesh. Built on import, so a loaded cell
+has it too. A press brake has one per bend and ram state; a panel bender running Flux&#8217;s plan, one per key of its
+motion.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The robot against itself</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The gripper is tested against the robot&#8217;s links, all but the flange group it is mounted
+on (<code>mMountLinks</code>, <code>RobotScene.cs:595</code>, <code>:615</code>), and the arm&#8217;s links against the robot&#8217;s body.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The carried part</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">While a sheet is held, its tree (<code>mHeldOBB</code>) placed at <code>mHeldRel * mTip.Xfm</code> is one more obstacle
+(<code>HeldObstacle</code>, <code>:9017</code>), against the cell elements, the floor, the parts left on the pickup and on the deposit grid,
+the robot itself.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The sheets left on the pickup</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One obstacle the height of the stack, just below the sheet being picked
+(<code>RobotScene.PickupStack.cs</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The floor</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A half-space under the lowest point anything of the cell stands down to (the robot&#8217;s foot, every
+element): the carried part, the gripper and the arm from J2 out may not reach into it (<code>RobotScene.Floor.cs</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Safe distance</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Non-station elements, and the floor, also have a keep-out zone (<code>Component.KeepOut</code>); passing inside
+is a warning.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Two functions use these:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>CheckCollisions</code> (<code>RobotScene.cs:1741</code>) colours what touches red in the live view (the carried part too);</p>
+</li>
+<li>
+<p><code>HasCollision</code> (<code>:9467</code>) answers the planner (through <code>PoseFree</code>, <code>:9406</code>), so the rules and the RRT (<code>JointRrt.cs</code>)
+keep the carried part away from fixtures. While a solution is planned, its answers are kept in a memo by the joints
+and what the check depends on (<code>CollisionContext</code>, <code>RobotScene.cs:9491</code>). <code>CollisionWhat</code> (<code>RobotScene.cs:9415</code>)
+names the first colliding pair for the phase strip.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_test_hooks">Test hooks</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hook</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Checks</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--sheettest &lt;dxf&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">extrude, corner on the pallet, move / turn / stack, grip offset, pick / carry / release
+(<code>RobotScene.cs:9062</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--cycletest &lt;dxf&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the cycle&#8217;s waypoints, phases, grips; playback picks and releases (<code>:8581</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--measuretest</code>, <code>--measureedgetest &lt;step&gt;</code>, <code>--meshedgetest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the read-out and edge snapping (<code>:1047</code>, <code>:1067</code>, <code>:1091</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--collisiondiag</code>, <code>--componenttest &lt;mesh&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">link trees; a cell element on the robot collides (<code>:9202</code>, <code>:9154</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--floortest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the floor as a collision (<code>testscripts\FloorTest.cs</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--missedcollisiontest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">every collision playback shows, found apart from FRobot&#8217;s own checks
+(<code>RobotScene.CollisionAudit.cs</code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_in_the_code">In the code</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The sheet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\SheetPart.cs</code>; <code>FRobot\RobotScene.cs:2562</code> (section start)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Extrude, place, pickup</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:2668</code>, <code>:2837</code>, <code>:2880</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hold coupling</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:2957-2983</code>, <code>:1550</code>, <code>:7638</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The cycle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:2998</code> (<code>GeneratePickPlaceCycle</code>), <code>:3198-3239</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Centering</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:2748-2791</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Measure</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:855-1111</code>; <code>FRobot\MeasureWindow.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Collision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:1741</code>, <code>:9017</code>, <code>:9467</code>; <code>FRobot\RobotScene.PickupStack.cs</code>; <code>FRobot\RobotScene.Floor.cs</code>; <code>FRobot\Component.cs:69</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_sheet_part_on_the_pickup">The sheet part on the pickup</a>
+  </li>
+  <li level="2">
+   <a href="#_what_the_user_does">What the user does</a>
+  </li>
+  <li level="2">
+   <a href="#_how_it_is_built">How it is built</a>
+  </li>
+  <li level="2">
+   <a href="#_holding_the_part">Holding the part</a>
+  </li>
+  <li level="1">
+   <a href="#_the_pickup_and_centering_cycle">The pickup and centering cycle</a>
+  </li>
+  <li level="2">
+   <a href="#_the_centering_table">The centering table</a>
+  </li>
+  <li level="1">
+   <a href="#_the_measure_tool">The Measure tool</a>
+  </li>
+  <li level="2">
+   <a href="#_what_the_user_does_2">What the user does</a>
+  </li>
+  <li level="2">
+   <a href="#_how_it_is_built_2">How it is built</a>
+  </li>
+  <li level="1">
+   <a href="#_collision">Collision</a>
+  </li>
+  <li level="1">
+   <a href="#_test_hooks">Test hooks</a>
+  </li>
+  <li level="1">
+   <a href="#_in_the_code">In the code</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="RobotImplementation.html">Implementation of a robot</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

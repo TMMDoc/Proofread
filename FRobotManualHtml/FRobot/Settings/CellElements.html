@@ -1,0 +1,474 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Cell Elements</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">Settings</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a class="active" href="CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">Settings</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="CellElements.html">Cell Elements</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Cell Elements</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>A <strong>cell element</strong> is anything that stands around the robot: a pallet, a centering table, a regrip station, a chute, a
+conveyor, a bending machine, a base or a fence. You can select and modify every cell element in the scene.</p>
+</div>
+<div class="paragraph">
+<p>Each element has a <strong>role</strong>. The role tells the robot what it does there. You set the roles to get a robot sequence, for
+example <strong>Pickup</strong> ▸ <strong>Centering Table</strong> ▸ <strong>Deposit</strong>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_select_an_element">Select an element</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>There are two ways:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>In the 3D view:</strong> click the element. It is selected, and the <strong>Frames</strong> panel opens beside it.</p>
+</li>
+<li>
+<p><strong>In the panel:</strong> choose the element in the <strong>Cell Element</strong> list of the <strong>Frames</strong> panel.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The selected element is drawn blue in the 3D view. Its role and its frame load into the panel.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/cell-element.png" alt="Cell Element list in the Frames panel" width="277">
+</div>
+<div class="title">Figure 1. The Cell Element list of the ESTUN cell: role and name of each element</div>
+</div>
+<div class="paragraph">
+<p>Each entry reads <em>Role: Name</em>, for example <em>Centering: PickupPallet</em>. The same mesh can be used for several elements
+with different roles: the ESTUN cell uses one pallet three times, as its deposit, its pickup and its centering table.
+Its fourth element is the press brake, <em>Other: TruBend 1100 (4-axes, Comfort) B42</em>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modify_an_element">Modify an element</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Change</th>
+<th class="tableblock halign-left valign-top">How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Its role</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pick a new one in <strong>Role</strong>. The change applies at once.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Its place</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Type its user frame into <strong>X</strong>, <strong>Y</strong>, <strong>Z</strong>, <strong>W</strong>, <strong>P</strong>, <strong>R</strong> and press <kbd>Enter</kbd>. See <a href="Frames.html">Frames</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Its deposit grid</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Dropoff Palletizing</strong> (for the role <strong>Deposit</strong>). See <a href="Frames.html">Frames</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remove it</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Click <b class="button">Remove</b>. The selected element is deleted from the cell.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add one</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="menuseq"><b class="menu">add</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Cell Item (Library)</b></span>, <span class="menuseq"><b class="menu">add</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Machine (Library)</b></span> or <span class="menuseq"><b class="menu">add</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Cell Component (File)</b></span> on the rail, <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">Import</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Cell Component</b></span>, or <b class="button">Import Cell Element…</b> in the panel.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Roles, frames and elements are saved with the cell config and with the solution. A solution that is open is not planned
+again when you change them: click <strong>recompute</strong> afterwards.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_set_the_role">Set the role</h2>
+<div class="sectionbody">
+<div class="imageblock right">
+<div class="content">
+<img src="img/role-list.png" alt="The Frames panel with its Role list open: Pickup" width="Deposit" height="Centering Table">
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Select the element.</p>
+</li>
+<li>
+<p>Open the <strong>Role</strong> list.</p>
+</li>
+<li>
+<p>Pick the role.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The list offers seven roles:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pickup</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The stack of blank sheets. The cycle starts here: the robot takes the top sheet. A cell needs one pickup, and it must be a pallet (see below).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Deposit</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where the finished part is put down at the end of the cycle. A grid of places and layers can be set (<strong>Dropoff Palletizing</strong>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Centering Table</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An optional stop after the pickup. The robot puts the sheet down, the table centres it, and the robot picks it again in an exact position.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Double-Sheet Detector</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A station that checks that only one sheet was picked. The cycle does not visit it yet: the robot keeps the safe distance from it, as from an element with the role <strong>Other</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Tool Changer</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A station where the robot changes its gripper. The cycle does not visit it yet: the robot keeps the safe distance from it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Other</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Any element the robot does not work at: a base, a fence, a cabinet. The planner keeps a safe distance from it. See <a href="Obstacles.html">Obstacles</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Overturner</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The regrip station. Its suction cups hold the part while the robot grips it from the other side, so the part is turned over. The planner keeps 10 mm from it, except where the robot works at it.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Only a pallet can be the pickup: a pallet from the cell-item library, or your own component with a pallet <em>.INI</em>
+file (<code>Type=Pallet</code>). FRobot takes the first pallet with the role <strong>Pickup</strong>, otherwise the first pallet of any role.
+Giving another element the role <strong>Pickup</strong> does not make it a pickup.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_robot_sequence">The robot sequence</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The cycle visits the stations in this order. Only <strong>Pickup</strong> is always needed; the others are used when the cell has
+them.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Pickup</strong> — the robot takes the sheet from the stack (phase <strong>P</strong>).</p>
+</li>
+<li>
+<p><strong>Centering Table</strong> — the robot puts it down and picks it again, centred (phase <strong>C</strong>).</p>
+</li>
+<li>
+<p>A bending machine:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>a press brake — the robot holds the part in the press brake for each bend (phases <strong>B1</strong>, <strong>B2</strong> …);</p>
+</li>
+<li>
+<p>a panel bender — the robot loads the part, and unloads it after bending (phases <strong>L</strong> and <strong>U</strong>).</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Overturner</strong> — the robot lets go, grips the part from the other side, and turns it (phase <strong>R</strong>).</p>
+</li>
+<li>
+<p><strong>Deposit</strong> — the robot puts the finished part down (phase <strong>D</strong>).</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>In the ESTUN cell the sequence is <strong>P</strong>, <strong>C</strong>, one <strong>B</strong> phase per bend of the part, then <strong>D</strong>.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A press brake bends the part only when the cell has a <strong>Deposit</strong>. At a press brake the part is turned over in the
+press brake itself: the Overturner is not used there yet.</p>
+</li>
+<li>
+<p>Without a <strong>Deposit</strong>, a part loaded into a panel bender stays on its table.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The phase letters appear in the phase strip once a solution exists. See <a href="../Solution/BendNavigator.html">Bend navigator</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_default_roles">Default roles</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>You often do not need to set a role at all:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A cell item from the library brings its role. The <strong>Add Cell Item</strong> list shows it after the arrow: pallets and
+dispensers come in as <em>Pickup</em> (a pallet&#8217;s row reads <em>→ Pickup or Deposit</em>), centering tables as <em>Centering</em>,
+conveyors, chutes, baskets and tilters as <em>Deposit</em>, the FlexCell Regripping Station as <em>Overturner</em>, double-sheet
+detectors as <em>DoubleSheet</em>, gripper stations as <em>ToolChanger</em>, and bases and other furniture as <em>Other</em>.</p>
+</li>
+<li>
+<p>A pallet file imported with its pallet <em>.INI</em> (<code>Type=Pallet</code>) starts as <strong>Pickup</strong>. The <strong>Frames</strong> panel opens for it.</p>
+</li>
+<li>
+<p>Any other imported file starts as <strong>Other</strong>.</p>
+</li>
+<li>
+<p>A bending machine is recognised as a machine, whatever its role. Machines from the library start as <strong>Other</strong>.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+With the same pallet three times in the cell, give each copy its own role, as the ESTUN cell does: one <strong>Pickup</strong>,
+one <strong>Centering Table</strong>, one <strong>Deposit</strong>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_select_an_element">Select an element</a>
+  </li>
+  <li level="1">
+   <a href="#_modify_an_element">Modify an element</a>
+  </li>
+  <li level="1">
+   <a href="#_set_the_role">Set the role</a>
+  </li>
+  <li level="1">
+   <a href="#_the_robot_sequence">The robot sequence</a>
+  </li>
+  <li level="1">
+   <a href="#_default_roles">Default roles</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Frames.html">Frames</a></span>
+ <span class="next"><a href="Obstacles.html">Obstacles</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Pickup</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">Solution</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a class="active" href="Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">Solution</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Pickup.html">Pickup</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Pickup</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The robot picks the flat parts one by one from a stack on the <strong>pickup pallet</strong>.
+The <strong>Pickup</strong> panel sets where the stack lies on the pallet, how it is turned and how many parts it holds.</p>
+</div>
+<div class="paragraph">
+<p>Open it by clicking the part on the pickup pallet in the cell. The robot moves to the pickup.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+Click the part on the centering table instead, and the same panel opens for the centering table (see
+<strong>The same panel at other stations</strong> below).
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_pickup_panel">Pickup panel</h2>
+<div class="sectionbody">
+<div class="imageblock right">
+<div class="content">
+<img src="img/pickup.png" alt="Pickup panel" width="195">
+</div>
+</div>
+<div class="paragraph">
+<p>Every change plans the cycle again. Type a value and press <kbd>Enter</kbd>; <kbd>Tab</kbd> goes to the next field. The arrows
+beside a field apply a step at once: 10 mm for <strong>X</strong> and <strong>Y</strong>, 5° for <strong>Angle</strong>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Position</strong> <strong>X</strong>, <strong>Y</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where the part lies on the pallet, in mm, measured from the pallet corner.
+  Tooltip: <strong>Part X offset on the pickup pallet (mm). Enter applies</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Angle</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Turns the part on the pallet, in degrees, about its pickup point.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Align corner</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Moves the part, at its current angle, back against the pallet corner.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Next heading</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Turns the gripper on the part to the next heading that works (90° steps): one that the robot can
+  reach at the drop-off, at the pickup and at the centering table.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Layers</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How many parts are stacked on the pallet.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Grip inward if the drop flips the wrist</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Appears only where it matters: when the straight drop onto the deposit
+  would flip the wrist. On: the part is held with the gripper turned inward, so the wrist stays clear.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Simulate</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The cycle position. Type a waypoint number, or drag the slider under it (tooltip <strong>Scrub the pick
+  sequence</strong>). The robot follows.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Waypoints</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Opens the <a href="Waypoints.html">Waypoints</a> panel to fine-tune the robot&#8217;s path.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>RG-Stations</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Opens the <strong>Frames</strong> panel, where the stations of the cell are placed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pallet</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">At the bottom (tooltip <strong>Jump to the pallet</strong>). Zooms the view so the whole cell shows.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The picture shows the panel for the 6bendbox solution in the ESTUN cell: the part in the pallet corner (<strong>X</strong>, <strong>Y</strong> and
+<strong>Angle</strong> at 0) and a stack of 5.</p>
+</div>
+<div class="paragraph">
+<p><strong>Next heading</strong> says what it did in the message history (<strong>View</strong> ▸ <strong>Show Message History</strong>), for example
+<strong>Next heading: gripper turned to 90° on the part</strong>, or that no other heading works.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+A change here sets the pickup up anew, so your edited waypoints of the pickup are let go. Where the new plan
+also turns or moves the grip on the part, as <strong>Next heading</strong> always does, every edit is let go (see
+<a href="Waypoints.html">Waypoints</a>). Make these changes before you fine-tune waypoints.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_the_part_is_gripped">How the part is gripped</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The robot picks the part on top of the stack, at the centre of the rectangle round the part (moved by the grip&#8217;s <strong>X</strong>
+and <strong>Y</strong> in the <strong>Gripper</strong> panel).</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>To spare the robot&#8217;s wrist, FRobot may turn the grip on the part by 90° or 180°. A heading you chose with
+<strong>Next heading</strong> is kept.</p>
+</li>
+<li>
+<p>Where the gripper is bigger than the part and would hang out of it (past its edge, or into a cut-out), FRobot
+turns it so it lies on the part&#8217;s material, holes and cut-outs left out. Where no turn fits, it moves the grip to
+the nearest spot where it fits, as TRUMPF Flux does. The message history then says so, for example <strong>… gripper turned
+90° on the part to lie on it</strong>. An angle typed in the <strong>Gripper</strong> panel, or a heading chosen with <strong>Next heading</strong>, is
+kept even so.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In a cell with a press brake, such as the ESTUN cell, the part goes from the pickup or the centering table into the
+press brake, held as its first bend holds it:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>With a centering table, the robot takes the part again there in the press brake&#8217;s grip. <strong>Next heading</strong> at the
+pickup turns your pickup grip; at the centering table it turns the part on the table.</p>
+</li>
+<li>
+<p>Without one, the pickup grip is the first bend&#8217;s. <strong>Next heading</strong> at the pickup then says <strong>Next heading: the press
+brake&#8217;s first bend sets the pickup grip — add a centering table to turn the part on, or open another bend plan</strong>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_stack">The stack</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The stack is the part repeated <strong>Layers</strong> times, one on top of the other. Its height is the part&#8217;s thickness times
+<strong>Layers</strong>. When you create the 3D part in the <a href="Workflow.html">Workflow</a>, FRobot starts with 5 layers.</p>
+</div>
+<div class="paragraph">
+<p>The robot takes the parts from the top of the stack.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The pickup pallet holds one stack. A grid of several stacks side by side is not offered yet.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_pallets_frame">The pallet&#8217;s frame</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A pallet is imported as a 3D model with a small <strong>.INI</strong> file that gives its size (<strong>Xmin</strong>, <strong>Xmax</strong>, <strong>Ymin</strong>, <strong>Ymax</strong>).
+The pallet&#8217;s frame origin is 50 mm × 50 mm in from the pallet corner. This point is what you calibrate on the real
+pallet. <strong>X</strong> and <strong>Y</strong> in the <strong>Pickup</strong> panel are measured from the corner.</p>
+</div>
+<div class="paragraph">
+<p>To move the pallet itself, change its frame in the <strong>Frames</strong> panel (<strong>RG-Stations</strong>, see
+<a href="../Settings/Frames.html">Frames</a>).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_by_step">Step by step</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click the part on the pickup pallet. The <strong>Pickup</strong> panel opens.</p>
+</li>
+<li>
+<p>Set <strong>Layers</strong> to the number of parts in the stack. Press <kbd>Enter</kbd>.</p>
+</li>
+<li>
+<p>To move the part off the corner, type <strong>X</strong> and <strong>Y</strong>. Press <kbd>Enter</kbd> after each.</p>
+</li>
+<li>
+<p>To turn the part, type an <strong>Angle</strong>. Click <strong>Align corner</strong> to push it back against the corner at that angle.</p>
+</li>
+<li>
+<p>If the robot reaches badly, click <strong>Next heading</strong> until the bend navigator shows the stages in grey.</p>
+</li>
+<li>
+<p>Drag the slider under <strong>Simulate</strong> to watch the cycle.</p>
+</li>
+<li>
+<p>Click <strong>Waypoints</strong> to change single waypoints.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_same_panel_at_other_stations">The same panel at other stations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The same panel opens, under another title, when you click the part at another station. Its fields then act on that
+station:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Centering</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part on the centering table. <strong>X</strong>, <strong>Y</strong> and <strong>Angle</strong> place it on the table, measured from its corner.
+  <strong>Align corner</strong> pushes it back against the table&#8217;s corner walls. <strong>Next heading</strong> turns the part to its next workable
+  heading, the grip it is taken by again turning with it. <strong>Automatic turn</strong> lets the cycle choose the part&#8217;s turn on
+  the table again, once you have set a turn yourself.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Deposit</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The folded part on the deposit station, while the cycle is in its Deposit. <strong>X</strong>, <strong>Y</strong> and <strong>Angle</strong> move it
+  from its automatic spot; <strong>Align corner</strong> puts it back there. <strong>Flip part</strong> puts the part down upside down: the cell
+  needs an Overturner for it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Regrip</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The folded part on the Overturner. <strong>X</strong>, <strong>Y</strong> and <strong>Angle</strong> place it on the station&#8217;s cups. <strong>Centre on the
+  cups</strong> puts it back in the middle. <strong>Next heading</strong> turns it to its next feasible regrip.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Unloading</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The folded part on a panel bender that runs TRUMPF Flux&#8217;s plan, while the cycle unloads it. <strong>X</strong>, <strong>Y</strong> and
+  <strong>Angle</strong> set where the gripper takes the folded part, from the centre of its base face. <strong>Best position</strong> goes back to
+  the best retake grip: the one nearest the centre that is clear of the machine. <strong>Next heading</strong> moves the gripper to
+  the next grip that is clear of the machine: turned at its spot first (90° steps), then the next spot.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>In a cell without a bending machine, the part is put down flat; clicking it opens the <strong>Pickup</strong> panel.</p>
+</div>
+<div class="imageblock right">
+<div class="content">
+<img src="img/pickup-centering.png" alt="The panel opened on the centering table: Position" width="Angle" height="Align corner">
+</div>
+</div>
+<div class="paragraph">
+<p>See also <a href="Waypoints.html">Waypoints</a>.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_pickup_panel">Pickup panel</a>
+  </li>
+  <li level="1">
+   <a href="#_how_the_part_is_gripped">How the part is gripped</a>
+  </li>
+  <li level="1">
+   <a href="#_the_stack">The stack</a>
+  </li>
+  <li level="1">
+   <a href="#_the_pallets_frame">The pallet&#8217;s frame</a>
+  </li>
+  <li level="1">
+   <a href="#_step_by_step">Step by step</a>
+  </li>
+  <li level="1">
+   <a href="#_the_same_panel_at_other_stations">The same panel at other stations</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Waypoints.html">Waypoints</a></span>
+ <span class="next"><a href="../NcCode/Index.html">NC Code</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

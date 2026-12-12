@@ -1,0 +1,871 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>How to work with the Flux API</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Code base</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a class="active" href="FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Code base</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="FluxApi.html">How to work with the Flux API</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>How to work with the Flux API</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>TRUMPF Flux is a sheet-metal CAD/CAM program, and its bending cells are robotic: Flux carries a full model of robot,
+gripper, cell and simulation. FRobot copies many of its ideas, and asks Flux itself for the things only Flux can do
+(bend plans, reading CAD). This page explains how the two fit together, and maps Flux&#8217;s main ideas onto FRobot&#8217;s
+code. The full investigation, with every detail, is <code>Docu\flux-api-comparison.md</code> (20 sections).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_one_rule_frobot_never_links_flux">The one rule: FRobot never links Flux</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>Flux.API.dll</code> (in <code>C:\FluxSDK\Bin</code>, documented in <code>Flux.API.xml</code>) targets the same .NET as FRobot, so it would
+compile. But it is a licensed, mixed native assembly: it needs Flux&#8217;s native DLLs, the CodeMeter licence at run time,
+and it brings its own geometry and render stack. So FRobot does <strong>not</strong> reference it. Instead:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the <strong>ideas and data shapes</strong> are ported: FRobot reads Flux&#8217;s files (machines, cell items, grippers, meshes) with
+its own code;</p>
+</li>
+<li>
+<p>the <strong>work only Flux can do</strong> is done by small console programs that run where Flux is installed and licensed:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Tools\FluxBridge</code>: a part&#8217;s bend plan (press brake or panel bender), a part&#8217;s flat as GEO. See
+<a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a>.</p>
+</li>
+<li>
+<p><code>Tools\RobotMesh</code>: a robot&#8217;s link meshes from its maker&#8217;s CAD (the ESTUN ER50B-2700&#8217;s were made so). See
+<a href="RobotImplementation.html">Implementation of a robot</a>.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/flux-bridge.png" alt="FRobot reads a plan file that FluxBridge makes with the installed Flux" width="900">
+</div>
+</div>
+<div class="paragraph">
+<p>The bridge writes a plan file in FRobot&#8217;s own format (<code>FRobot\BendPlan.cs</code>, which the bridge compiles in together
+with <code>CurlText.cs</code>, so both sides read and write exactly the same thing). FRobot starts it as a process
+(<code>RobotScene.BendPlan.cs</code>, <code>FluxBridgeExe</code>, line 206) and reads the result. Where Flux is installed, the bridge is
+built with FRobot into <code>Bin\FluxBridge</code>.</p>
+</div>
+<div class="paragraph">
+<p>FluxBridge&#8217;s command line (<code>Tools\FluxBridge\Program.cs:67</code>):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>FluxBridge &lt;part&gt; &lt;machine id&gt; [-out &lt;plan.curl&gt;] [-tools &lt;catalog id&gt;] [-flux &lt;Flux's Bin folder&gt;] [-savefx &lt;part.fx&gt;] [-probe]
+           [-flat &lt;part.geo&gt;] [-thickness &lt;mm&gt;] [-material &lt;name&gt;] [-x &lt;mm&gt;]
+FluxBridge &lt;part&gt; -flat &lt;part.geo&gt; [-flux &lt;Flux's Bin folder&gt;]</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Without <code>-out</code> the plan is written as <code>&lt;part&gt;.&lt;machine id&gt;.bendplan.curl</code> beside the part. The exit code says how it
+went: 0 done, 1 usage, 2 no Flux (or no licence), 3 failed, 4 bend errors.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+Flux&#8217;s maths types are the same family as Nori&#8217;s: <code>CoordSystem</code> (origin + X + Y, Z = X × Y), <code>Matrix3</code>,
+<code>Point3</code>, <code>Vector3</code>, with the same meaning. A transform in Flux code reads the same in FRobot.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_key_mappings">The key mappings</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_world_frame">World frame</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FRobot</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">World origin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the machine (die-rail centre, die-rail top)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the robot: its controller&#8217;s World frame, on the robot&#8217;s
+first axis — on the floor under the base on the ESTUN ER50B-2700, at the height of the second axis on a FANUC robot</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Robot</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">placed by <code>BendCellSettings.RobotPosY</code> / <code>RobotPosZ</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">it <strong>is</strong> the origin; <code>robot.curl</code> <code>Base</code> maps the scene to
+the controller&#8217;s frame for display and programs</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stations</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BCComponent.Xfm</code> in machine space</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Component</code> with a user frame (X Y Z W P R) in the robot&#8217;s World</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A machine in FRobot is a cell element too: its user frame is its bend line, so a pose in Flux&#8217;s machine frame is a
+pose in the machine&#8217;s own frame in the cell.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_axes_tcp_and_poses">Axes, TCP and poses</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Idea</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FRobot</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Joint values</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BRobotPose.Axes</code>, <code>BSimStep.RobotAxes</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the joints <code>mJoints[i].JValue</code>; displayed as the controller&#8217;s
+(<code>Zero</code> offset in <code>robot.curl</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">External axes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BSimStep.AuxAxes</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">none (no rail or turntable)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wrist / flange</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BRobotPose.WristXfm</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mTip.Xfm</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tool</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WristToTip</code>, derived from the gripper</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the TCP from the mounted gripper (its <code>.DAT</code> or catalog record),
+or the calibrated tool frame from a FANUC FRAME.DG</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Holding the part</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BRobotPose.Holding</code>: part and wrist linked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mHeld</code> + <code>mHeldRel</code>: the part rides the flange,
+<code>mHeldVN.Xfm = mHeldRel * mTip.Xfm</code> (<code>RobotScene.cs:1550</code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_motion_and_program_model">Motion and program model</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Idea</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FRobot</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The cycle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BendTech.Stages</code>: one <code>BSimStage</code> per bend or handling operation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.Stages</code> (<code>PhaseStage</code>):
+one per run of a phase (P, C, L, U, R, D), and one per press brake bend (B1 … Bn)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A step</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BSimStep</code> with a typed <code>EBPhase</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a named <code>Waypoint</code> (<code>PickApproach</code>, <code>CenDropPos</code> …), shown as a
+<code>PhaseStep</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EKinematic</code> Inverse (straight) / Forward (axes)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EMotion</code> Linear / Joint</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Timing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BSimStep.Duration</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">each move&#8217;s nominal time; <code>CycleTime</code>, the scrubber runs on time</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BSimStage.State</code> / <code>CState</code>, the navigator&#8217;s colours and icons</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the stage&#8217;s status (red, yellow), Flux&#8217;s own
+icons per issue kind (<code>EIssueKind</code>, <code>Assets\Icons\Flux</code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_the_phase_glob_fluxs_navigator">The phase glob (Flux&#8217;s navigator)</h3>
+<div class="paragraph">
+<p>Flux&#8217;s bend navigator shows one cell per stage, coloured by its status, with a slider over its steps and Play. FRobot
+rebuilt it natively as the <strong>phase glob</strong>: <code>RobotScene.Phases.cs</code> makes the stages, <code>MainWindow.PhaseGlob.cs</code> draws
+them. A click on a stage goes where it handles the part (<code>PartStepIndex</code>: <code>PickContact</code>, <code>CenDropPos</code>, <code>LoadPartPos</code>,
+<code>UnloadPick</code>, <code>RegripPlace</code>, a press brake&#8217;s <code>InsertPos</code>, <code>DropPartPos</code>), as Flux&#8217;s <code>Goto</code> does. See
+<a href="../FRobot/Solution/Index.html">Solution</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_cell_items_and_machines">Cell items and machines</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Idea</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FRobot</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Definition vs. instance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BCellItem</code> (library) vs. <code>BCComponent</code> (placed)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CellItem</code> (library) vs. <code>Component</code>
+(placed, <code>Component.Item</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Library on disk</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CellItems.wad</code>: <code>manifest.txt</code>, <code>&lt;id&gt;/item.curl</code>, <code>mechanism.curl</code>, <code>.mesh</code> files</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the same layout
+in <code>CellItems</code>: FRobot&#8217;s own ten items, then 72 of Flux&#8217;s; read by <code>CellItemLibrary.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Collision mesh</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CrashGeometry</code>, <code>&lt;name&gt;-crash.mesh</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">used for library items when present</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machines</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux&#8217;s machine database</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Machines</code>: <code>manifest.txt</code>, <code>redirect.map</code>, <code>&lt;id&gt;\machine.curl</code>, <code>Model\&lt;part&gt;.mesh</code> and
+<code>.mesh2</code> files; read by <code>MachineLibrary.cs</code>. It holds the eight TruBend Center panel benders and the 30 TruBend B42 press
+brakes; a press brake is assembled from its <code>mechanism.curl</code> (<code>MachineRig</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A base under the robot</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">an item <code>AttachedToRobot</code>: under the robot, its own origin at the robot&#8217;s mount</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the FRAME.DG
+configurator&#8217;s <strong>Robot base</strong> row (<code>RobotBase/&lt;name&gt; = &lt;turn&gt;</code>, <code>Component.UnderRobot</code>)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Add</strong> ▸ <strong>Cell Item (Library)</strong> and <strong>Add</strong> ▸ <strong>Machine (Library)</strong> put them into the cell.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_gripper_selection">Gripper selection</h3>
+<div class="paragraph">
+<p>Flux has no public method that chooses a gripper; its engine does it while tooling a part. FRobot copies the rule in
+<code>GripperSelector.cs</code>:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>keep the enabled grippers (<code>priority.csv</code>);</p>
+</li>
+<li>
+<p>the gripper&#8217;s footprint fits the flat part, no cup off the part or over a hole;</p>
+</li>
+<li>
+<p>its payload carries the part (Flux&#8217;s safety factor, 8) and the robot carries part + gripper (<code>robot.curl</code> <code>Payload</code>);</p>
+</li>
+<li>
+<p>try them by priority, then the largest footprint.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Flux&#8217;s check results map to <code>EGripStatus</code> (<code>CupLeaking</code>, <code>GripperWeak</code>, <code>RobotOverload</code> …). A gripper assigned by hand
+stays (<code>EGripperSource.Assigned</code>), and the one the cell brought is kept whenever it can be used for the part.</p>
+</div>
+<div class="paragraph">
+<p>The database has three groups: your own (<code>grippers\custom.curl</code>, priority 1); Flux&#8217;s 54 standard vacuum grippers
+(<code>std.curl</code>, priority 3: chosen only when none of yours fits, never over the cell&#8217;s own); and Flux&#8217;s jaw, finger and
+combi grippers (<code>grippers\Mechanical</code>), drawn from their mechanisms but not judged by the choice, which judges suction
+cups.</p>
+</div>
+<div class="paragraph">
+<p>FRobot adds a rule of its own for a press brake&#8217;s part: of the grippers that can be used, one right for the finished
+part&#8217;s holding face comes first. That face is found from the part&#8217;s 2D file (<code>HoldingArea.cs</code>); every cup must lie on it, the
+gripper&#8217;s body not over a flange turned to the held side (<code>RobotScene.Gripper.cs</code>, <code>PressRanked</code>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_frame_dg_and_frames_fanuc">FRAME.DG and frames (FANUC)</h3>
+<div class="paragraph">
+<p>Flux reads no FANUC FRAME.DG and has no user-frame numbers; it places everything by transforms. FRobot keeps FANUC&#8217;s
+words and builds a cell from a FANUC robot&#8217;s own FRAME.DG: <code>FrameDg.cs</code> reads the file, <code>FrameMap.cs</code> reads <code>Frame.ini</code>
+(which frame belongs to which station), <code>RobotScene.BuildCellFromFrames</code> (<code>RobotScene.FrameCell.cs:124</code>) places the
+stations and mounts the gripper at its tool frame. The FRAME.DG configurator writes the <code>Frame.ini</code> from the user&#8217;s
+choices; its <strong>Robot base</strong> row places the robot&#8217;s base as Flux places its <code>AttachedToRobot</code> items.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_panel_bender">Panel bender</h3>
+<div class="paragraph">
+<p>Flux&#8217;s public API gives a panel bender&#8217;s fold program and folded shape, but <strong>not</strong> where the part lies on the machine at
+loading or unloading, and not how the machine moves. FluxBridge reads both from Flux&#8217;s internal fold engine by
+reflection (<code>FoldPoses.cs</code>, <code>FoldRigReader.cs</code>) and writes them into the plan: <code>Loading.PartCS</code>, <code>Unloading.PartCS</code>,
+the folded mesh, and the machine&#8217;s links with keys in time (the <code>Rig</code>). FRobot lays and takes the part by them
+(<code>RobotScene.PanelBender.cs</code>) and moves the machine (<code>MachineRig.FromPlan</code>, <code>MachineRig.cs:46</code>). It adds keys of its
+own: the machine open for the robot (the rotor home, the upper beam raised), and the folded part let go before the
+rotor (<code>LetGoAt</code>).</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+Internal Flux members can change with each Flux version. A read that fails leaves the poses out and says
+why (<code>PoseIssue</code>). Such a plan gives no solution, the reason said; it is made again by itself once FluxBridge has been
+built anew (<code>RemakeIfDue</code>).
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_press_brake">Press brake</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Idea</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FRobot</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bend place along the die</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux centres the setups; <code>BendOp.XPosition</code>, <code>BendMount.XPosition</code> move them</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FluxBridge&#8217;s <code>-x</code> (<code>PlanMaker.PlaceAlongDie</code>, <code>Tools\FluxBridge\PlanMaker.cs:166</code>); FRobot judges places 500 mm and
+more to either side when a bend is near the robot&#8217;s line, at once in planning scenes, and asks Flux for the best
+(<code>SettlePressSide</code>, <code>RobotScene.BendPlan.cs:572</code>; <code>PlacePool</code>, <code>RobotScene.PressPlaces.cs:98</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gauges</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BendOp.AutoPlaceBG</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">placed again by the bridge after a move</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ram</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BSimStep.RamPos</code>, the open height (TDC)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the plan&#8217;s <code>OpenHeight</code>: the part comes out at the machine&#8217;s top</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Insert / extract</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux&#8217;s routing per bend, Standard or Left / Right</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EPressWay</code> Standard / Left / Right
+(<code>PressBrakeCycle.cs:14</code>), chosen by itself (<code>PressWays</code>); Flux&#8217;s per-bend Strategy panel is not mirrored</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clamp regrip</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the regrip while the part is pinched, only in Flux&#8217;s own robot cells</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the regrip at the pinch
+(<code>PressBrakeCycle.cs</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A part saved in Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Part.Load</code> keeps its bend tech</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">used as programmed (<code>BendTechFrom</code> "the .fx")</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_the_part_fx_sheet_and_material">The part: .fx, sheet and material</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Idea</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FRobot</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An <code>.fx</code> part</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux&#8217;s own object dump (a zip)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">opened through the bridge: <code>FluxBridge &lt;part.fx&gt; -flat &lt;part.geo&gt;</code>
+(<code>FlatExport.cs</code>), then read as a GEO (<code>GeoReader.cs</code>) and opened as a whole solution, in a saved cell that holds the
+machine its tech is for (<code>OpenFluxSolution</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GEO bend angle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>#~37</code> = ±(180 − turn)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GeoReader.Turn</code> (<code>GeoReader.cs:88</code>) turns it back</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Thickness, material</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PartInfo.Thickness</code>, <code>MatlName</code>; Flux&#8217;s material table</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SheetPart.Thickness</code>, <code>Material</code>;
+<code>PartMaterial.FluxName</code> and <code>PartMaterial.Of</code> (density, magnetic)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DXF tags</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BEND_ANGLE:</code>, <code>THICKNESS:</code>, <code>MATERIAL:</code>, texts <code>THK:</code>, <code>RM:</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">read the same way by <code>DxfTags.cs</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The bridge is always given FRobot&#8217;s sheet (<code>-thickness</code>, <code>-material</code>), so the plan is made for the part FRobot
+shows.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_cad_to_mesh">CAD to mesh</h3>
+<div class="paragraph">
+<p>Flux reads 3D CAD (SolidWorks, STEP, Parasolid …) through its Spatial reader and writes Flux <code>.mesh</code> files, which
+Nori&#8217;s <code>Mesh3.LoadFluxMesh</code> reads. Flux cannot read SolidWorks <strong>graphics bodies</strong> (meshes inside the part file); RobotMesh
+extracts them as <code>.x_b</code> for Flux&#8217;s Parasolid reader. That is how the ESTUN ER50B-2700&#8217;s link meshes were made. Flux&#8217;s
+meshes of grippers and cell items (<code>.mesh2</code>: a mesh and its crash mesh) are read by <code>FluxMesh.cs</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_strategies_of_a_robot_bend_cell">Strategies of a robot bend cell</h3>
+<div class="paragraph">
+<p>Flux plans pickups, regrips and deposits only for its own cell machines, and only its internals change them. FRobot
+mirrors the strategies natively and plans the motion with its own planner: Flux&#8217;s Clamp regrip is FRobot&#8217;s press
+regrip while pinched, <strong>Station</strong> is the Overturner, <strong>Centering Table</strong> the centering, <strong>Simple Grid</strong> the deposit grid. The
+catalogue of Flux&#8217;s options is <code>Docu\flux-cell-strategies.md</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_display_options">Display options</h3>
+<div class="paragraph">
+<p>Flux keeps its display options in one settings sheaf (<code>BendViewSettings</code>), each option a four-step slider: Off,
+Wireframe, Glass, Solid (<code>Flux.EShading</code>). FRobot&#8217;s <strong>Display</strong> panel copies Flux&#8217;s rows (Robot, Gripper, Workpiece,
+Regripping stations; a press brake&#8217;s Machine frame, Die rail, Bending beam, Tool clamps, Bend guard, BG mechanism, Back
+gauges and Tooling; Other components, Pallets) and adds its own (Machines, World frame, Station frames, TCP, Waypoint
+path, Sheet stack, Deposited parts). The rows Flux never hides have no Off; the Robot is Off or Solid. Nori draws Solid
+and Glass; Wireframe is FRobot&#8217;s <code>ShadeVN</code>, which draws a mesh&#8217;s edges. The settings are saved with the cell
+(<code>CellDto.Display</code>). Flux&#8217;s automatic rules (a component not in use drawn Glass …) are not mirrored.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_waypoint_editing">Waypoint editing</h3>
+<div class="paragraph">
+<p>Flux keeps a user&#8217;s waypoint edits per stage (<code>BWaypoint</code>: Kinematic, Speed, Tolerance, the points inserted as an
+anchor and a delta) and applies them after every re-plan; a grip change clears them. FRobot does the same:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Idea</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FRobot</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Speed, rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ERobotSpeed</code> Slow … Max; <code>ERobotTolerance</code> Exact, Fine … Max</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Waypoint.Speed</code>, <code>Rounding</code> (the
+same numbers), set in the <strong>Waypoints</strong> panel and saved in the <code>.fr</code>; the speed paces the simulation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Levels per step</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux&#8217;s own steps set them (PickContact Medium / Fine, DropRelease Slow / Exact …)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the same on the
+planned waypoints, by the FRobot waypoint each Flux step is (<code>RobotScene.StepLevels</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User points</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Insert, Remove: <code>&lt;anchor&gt;+n</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the same</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Edits after a re-plan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">applied again (<code>InsertCustom</code>, <code>WithWaypoint</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">kept: a planned waypoint&#8217;s by its stage, name
+and order, a user point by its anchor (<code>RobotScene.WaypointEdits.cs</code>); let go when the grip or the stage&#8217;s setup
+changes, or where the edited move now strikes something</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">In the robot program</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux writes none into a FANUC <code>.rbc</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FRobot&#8217;s own: RobotPost&#8217;s FANUC <code>.LS</code> lines of the
+waypoints not at Max / Max get the speed as a share of the line&#8217;s speed register and the rounding as FINE / CNTn
+(<code>LsLevels.cs</code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_to_find_something_in_flux">How to find something in Flux</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Search <code>C:\FluxSDK\Bin\Flux.API.xml</code> for the type or member; the SDK samples are in <code>C:\FluxSDK\Samples</code>.</p>
+</li>
+<li>
+<p>For internals (anything not in the XML), read the metadata of <code>Flux.Core.dll</code> read-only. Write down the Flux version:
+internals change.</p>
+</li>
+<li>
+<p>Decide: port the idea natively, or have FluxBridge (or RobotMesh) ask Flux. Never add a reference to <code>Flux.API.dll</code>
+in <code>FRobot.csproj</code>.</p>
+</li>
+<li>
+<p>Record the mapping in <code>Docu\flux-api-comparison.md</code>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The <code>frobot-flux-researcher</code> agent (<code>.claude\agents</code>) does steps 1 and 2.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_in_the_code">In the code</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The plan format</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\BendPlan.cs:26</code> (<code>BendPlan</code>), <code>:29</code> (<code>Load</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Starting the bridge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.BendPlan.cs:206</code> (<code>FluxBridgeExe</code>), <code>:236</code> (<code>MakeBendPlan</code>), <code>:499</code> (<code>SettleMachinePlans</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The bridge&#8217;s options</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tools\FluxBridge\Program.cs:67</code> (usage), <code>:98</code> (<code>Options</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Press brake / panel bender plans in Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tools\FluxBridge\PlanMaker.cs</code>, <code>FoldPoses.cs</code>, <code>FoldRigReader.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An <code>.fx</code> opened</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.BendPlan.cs:320</code> (<code>OpenFluxPart</code>); <code>FRobot\MainWindow.xaml.cs:387</code> (<code>OpenFluxSolution</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Holding coupling</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:1550</code> (in <code>OnFK</code>), <code>:2957</code> (<code>RegripHeld</code>), <code>:2961</code> (<code>PickSheet</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stages</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.Phases.cs:46</code> (<code>Stages</code>), <code>:70</code> (<code>PartStepIndex</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cell items, machines</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\CellItemLibrary.cs:165</code>, <code>FRobot\MachineLibrary.cs:101</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gripper choice</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\GripperSelector.cs:138</code>; <code>FRobot\RobotScene.Gripper.cs:40</code> (<code>ChooseGripperForPart</code>), <code>:210</code> (<code>PressRanked</code>); <code>FRobot\HoldingArea.cs:21</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FRAME.DG</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\FrameDg.cs:36</code>, <code>FRobot\FrameMap.cs:35</code>, <code>FRobot\RobotScene.FrameCell.cs:124</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flux meshes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\FluxMesh.cs:84</code> (<code>LoadMesh2</code>), <code>:100</code> (<code>LoadMechanism</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Display options</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:1591</code> (<code>ApplyDisplay</code>), <code>:1625</code> (<code>ApplyShades</code>); <code>FRobot\ShadeVN.cs:14</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Waypoint levels and edits</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.Phases.cs:611</code> (<code>StepLevels</code>); <code>FRobot\RobotScene.WaypointEdits.cs:44</code> (<code>CaptureEdits</code>), <code>:73</code> (<code>ReapplyEdits</code>); <code>FRobot\LsLevels.cs:27</code> (<code>Apply</code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_one_rule_frobot_never_links_flux">The one rule: FRobot never links Flux</a>
+  </li>
+  <li level="1">
+   <a href="#_the_key_mappings">The key mappings</a>
+  </li>
+  <li level="2">
+   <a href="#_world_frame">World frame</a>
+  </li>
+  <li level="2">
+   <a href="#_axes_tcp_and_poses">Axes, TCP and poses</a>
+  </li>
+  <li level="2">
+   <a href="#_motion_and_program_model">Motion and program model</a>
+  </li>
+  <li level="2">
+   <a href="#_the_phase_glob_fluxs_navigator">The phase glob (Flux&#8217;s navigator)</a>
+  </li>
+  <li level="2">
+   <a href="#_cell_items_and_machines">Cell items and machines</a>
+  </li>
+  <li level="2">
+   <a href="#_gripper_selection">Gripper selection</a>
+  </li>
+  <li level="2">
+   <a href="#_frame_dg_and_frames_fanuc">FRAME.DG and frames (FANUC)</a>
+  </li>
+  <li level="2">
+   <a href="#_panel_bender">Panel bender</a>
+  </li>
+  <li level="2">
+   <a href="#_press_brake">Press brake</a>
+  </li>
+  <li level="2">
+   <a href="#_the_part_fx_sheet_and_material">The part: .fx, sheet and material</a>
+  </li>
+  <li level="2">
+   <a href="#_cad_to_mesh">CAD to mesh</a>
+  </li>
+  <li level="2">
+   <a href="#_strategies_of_a_robot_bend_cell">Strategies of a robot bend cell</a>
+  </li>
+  <li level="2">
+   <a href="#_display_options">Display options</a>
+  </li>
+  <li level="2">
+   <a href="#_waypoint_editing">Waypoint editing</a>
+  </li>
+  <li level="1">
+   <a href="#_how_to_find_something_in_flux">How to find something in Flux</a>
+  </li>
+  <li level="1">
+   <a href="#_in_the_code">In the code</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="AppStructure.html">Application structure</a></span>
+ <span class="next"><a href="Nori.html">Nori as a basis</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

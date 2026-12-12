@@ -1,0 +1,771 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Bend navigator</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">Solution</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a class="active" href="BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">Solution</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="BendNavigator.html">Bend navigator</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Bend navigator</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="img/phase-tray.png" alt="Bend navigator with its tray and matrix" width="448">
+</div>
+</div>
+<div class="paragraph">
+<p>The <strong>bend navigator</strong> (the phase strip) gives an overview of the complete cycle. It shows the stages of the cycle,
+marks every stage that has an issue, and plays the simulation.</p>
+</div>
+<div class="paragraph">
+<p>It sits in the menu bar, at the top of the screen, as a row of dark columns. One column is one <strong>stage</strong> of the cycle:
+the pickup, the centering, each bend and so on. It appears as soon as a solution exists. It belongs to the solution
+on screen: another part or solution shows its own, or none.</p>
+</div>
+<div class="paragraph">
+<p>The picture shows it for the sample solution <em>6bendboxEstunCell.fr</em> in the ESTUN cell: <strong>P</strong>, <strong>C</strong>, the six bends <strong>B1</strong>
+to <strong>B6</strong> and <strong>D</strong>, all grey, with the matrix expanded and the robot at <strong>Home</strong>.</p>
+</div>
+<div class="paragraph">
+<p>Point at the row, and the <strong>tray</strong> drops down under it. The tray holds the issue matrix and the simulation controls.
+It closes again when the mouse leaves it. When the matrix is expanded, the tray stays open. The tray belongs to
+FRobot&#8217;s window: it hides while another program is in front, and while FRobot is minimized.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Hover over a column to read what the stage does and what is wrong with it.</p>
+</li>
+<li>
+<p>Click a column to move the robot to where that stage handles the part. The <a href="Waypoints.html">Waypoints</a> panel opens
+on that stage&#8217;s waypoints.</p>
+</li>
+<li>
+<p>Click a red or yellow cell in the matrix to list its issues.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_bend_navigator_columns">Bend navigator columns</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each column is labelled with the letter of its stage.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Letter</th>
+<th class="tableblock halign-left valign-top">Stage</th>
+<th class="tableblock halign-left valign-top">What the robot does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>P</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pickup</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Takes a flat sheet from the stack on the pickup pallet.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>C</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Centering</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drops the sheet on the centering table and picks it up again in a known spot.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>L</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Loading</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Puts the part into a panel bender, and waits while the machine folds it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>U</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unloading</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Takes the folded part out of the panel bender.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>R</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Regrip</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Leaves the folded part on the Overturner and takes it again from the other side.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>B1</strong>, <strong>B2</strong>, …</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bend 1, Bend 2, …</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One bend at a press brake: puts the part in, follows it as it bends, takes it
+  out again.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>D</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deposit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Puts the finished part down on the deposit station, and goes back to Home.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The same stage twice in a cycle is numbered. With <strong>Next part during the fold</strong> on, the next part&#8217;s pickup and centering
+show as <strong>P2</strong> and <strong>C2</strong> (the first part&#8217;s as <strong>P1</strong> and <strong>C1</strong>). On a deposit with several places, the <strong>D</strong> column carries
+the number of the place the part goes to: <strong>D1</strong>, <strong>D2</strong>, …</p>
+</div>
+<div class="paragraph">
+<p>Hover over a column, and its tooltip gives the stage&#8217;s letter and name, its number of steps and its time, then
+<strong>Click: the robot to</strong> and the waypoint where the stage handles the part. Below that, under <strong>Problems:</strong> or
+<strong>Warnings:</strong>, it lists what is wrong.</p>
+</div>
+<div class="sect2">
+<h3 id="_colours">Colours</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Grey</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The stage is fine.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yellow</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The stage has a warning.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Red, white letters</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The stage has an error.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blue line under the letter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot is in this stage now.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The colour also follows the robot as it is now. If you jog the robot, play the cycle or edit a waypoint and the
+robot collides, the stage it is in turns red at once. A pose jogged by hand out of reach, near a joint limit or near
+the wrist singularity shows the same way.</p>
+</div>
+<div class="paragraph">
+<p>The stages are checked again whenever the cycle is planned, and a moment after you edit, insert or remove a waypoint.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_bend_navigator_rows">Bend navigator rows</h2>
+<div class="sectionbody">
+<div class="imageblock right">
+<div class="content">
+<img src="img/phase-problem.png" alt="Matrix with errors at the first bend" width="284">
+</div>
+</div>
+<div class="paragraph">
+<p>Click the double arrow in the tray (tooltip <strong>Expand matrix</strong>) to show the matrix. It has one row per actor and one
+cell per stage:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Robot</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The arm: collisions of its links, poses out of reach, joint limits, the wrist.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Gripper</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The gripper: its collisions, and whether it finds a grip on the part.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Part</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The carried part: its collisions, whether it must be turned over, where it is put down.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A grey cell with a tick means all is well. Hover over it to read what the actor does in that stage:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Robot</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Its moves and their time, for example <strong>Robot · P Pickup — 4 linear (LIN) and 2 joint (PTP) moves · … s</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Gripper</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where it closes and opens, for example <strong>closes at PickContact</strong>, or <strong>holds the part</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Part</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where it is put down, or <strong>carried</strong>. At a bend, what happens to the part there, in order, for example
+  <strong>pinched at InsertPos, bent while held (the robot following it), the press opens</strong>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Click a grey cell to move the robot to where the stage handles the part.</p>
+</div>
+<div class="paragraph">
+<p>A red or yellow cell shows the icon of its worst issue. Click it, and a box lists the stage&#8217;s issues for that actor,
+each with its icon. The box shows up to eight issues, then <strong>… and n more</strong>. Click the cell again, click elsewhere or
+move away, and the box closes.</p>
+</div>
+<div class="paragraph">
+<p>The picture shows the sample solution <em>2FoldESTUN.fr</em>: its first bend, <strong>B1</strong>, is red. The <strong>Robot</strong> row shows the icon
+of a wrist flip, the <strong>Part</strong> row the icon of a collision.</p>
+</div>
+<div class="sect2">
+<h3 id="_issue_icons">Issue icons</h3>
+<div class="paragraph">
+<p>The icons are the ones TRUMPF Flux uses.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Issue</th>
+<th class="tableblock halign-left valign-top">Severity</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Out of reach</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No pose of the arm reaches the waypoint, or the straight line between two waypoints leaves
+  the arm&#8217;s reach.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wrist flip</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error or warning</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error: the wrist flips, or the arm jumps, on a straight move. Warning: the wrist
+  turns more than half round on a swing.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Collision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot, the gripper or the part touches a cell element, the machine, the floor or the sheets
+  left on the pickup; or TRUMPF Flux&#8217;s plan says the part collides in the machine.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Self-collision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot against itself: the gripper or the part in hand against the arm, or two links of
+  the arm.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Joint limit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error or warning</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error: a joint past its limit. Warning: a joint within 3° of its limit.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Grip</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Warning</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No place on the part takes the gripper clear, or a panel bender&#8217;s folded part cannot be taken
+  again from behind.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Missing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Warning</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A station the cycle needs is missing: add a Deposit station.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Turnover</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Warning</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part must be turned over, but the cell has no Overturner.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Safe distance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Warning</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A swing comes within the safe distance of a cell element or of the floor, without
+  touching it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Singularity</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Warning</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The wrist is near its singularity: the J4 and J6 axes within 5° of each other.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Other</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Warning</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Any other issue: read it in the box.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Collisions (in the cell, on the floor or in the machine), poses out of reach, joints past their limits and wrist
+flips on a straight move are errors (red). The others are warnings (yellow).
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_reading_the_issues">Reading the issues</h3>
+<div class="paragraph">
+<p>Each issue names the waypoint, or the move between two waypoints, where it happens. A point of a swing that has no
+name is called <strong>swing after</strong> and the waypoint before it.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Issue</th>
+<th class="tableblock halign-left valign-top">What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PickRetract → TransitionSafe: collides (gripper↔Other)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A move hits something. In brackets: what touches what,
+  for example <strong>robot link U↔Machine</strong>, <strong>carried part↔floor</strong> or <strong>gripper↔the pickup stack</strong>. A cell element is named by
+  its role.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>… passes gripper within 10 mm of the Other (safe distance)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A warning: a swing comes very close to an element,
+  without touching it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>X: pose out of reach — the arm stops N mm short of it</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot cannot reach waypoint X.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>X: J3 is 2.1° from its limit</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A warning: an axis is close to its limit at X.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>X: near the wrist singularity (J4 and J6 axes 3.2° apart)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A warning: the wrist is nearly straight, where the
+  robot moves badly.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>A → B: the wrist flips on the straight move (J4 …°, J6 …°, J5 … → …°): …</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot cannot make the straight
+  move as it is stored. FRobot follows every straight move the way the robot runs it, and reports where the wrist
+  passes its singularity, an axis snaps, or the move ends in another arm configuration. Where an arm axis jumps, it
+  reads <strong>the arm jumps on the straight move</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>A → B: out of reach on the way</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Both ends of a straight move are reached, but the line between them leaves the
+  arm&#8217;s reach.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>A → B: the wrist turns more than half round on the swing (J4 …°, J6 …°)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A warning: the swing turns J4 or J6
+  the long way round where a shorter turn would do.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_simulation">Simulation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The transport controls are under the matrix (picture at the top of the page).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scrubber</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drag it to move through the cycle in time. Above the thumb: the waypoint and the cycle time, for example
+  <strong>Home · 0.0 s</strong>. The name is red or orange when that waypoint has an issue. Its tooltip gives the time and the
+  cycle&#8217;s length: <strong>Cycle position — <em>t</em> of <em>T</em> s</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marks under the scrubber</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One mark per named waypoint, at its time. Red or orange marks have an issue. Hover over
+  a mark to read its stage, name and time.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Play</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Play — run the cycle: one part, or with the continuous run on every part of the stack into the deposit
+  grid</strong>. From the end, it starts again from the beginning.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stop</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Stop — pause at the current waypoint</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reset</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Reset — rewind to the first waypoint and restore the part</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Edit (pencil)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Edit — open the Waypoints panel at the current waypoint</strong>. See <a href="Waypoints.html">Waypoints</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Continuous run (two arrows)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On: <strong>Play</strong> puts every part of the pickup stack into the deposit grid, one slot after
+  another. The scrubber line then starts with <strong>Part n/m</strong>. Off: one cycle. Not possible yet in a press brake&#8217;s cell,
+  such as the ESTUN cell: there it switches itself off again, and the message history says why.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Next part during the fold</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Only in a cell with a panel bender, a centering table and a deposit station, and more
+  than one part in the stack. On (the default): while the machine folds, the robot picks the next part and drops it
+  on the centering table, then unloads. Off: the robot waits at the machine.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Double arrow</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Expand matrix</strong> / <strong>Collapse matrix</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Speed slider</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Simulation speed — drag to change</strong>. Three steps: <strong>1×</strong>, <strong>4×</strong> and <strong>8×</strong>. The speed shows next to it.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect2">
+<h3 id="_the_cycle_time">The cycle time</h3>
+<div class="paragraph">
+<p>The times in the bend navigator and on the scrubber come from fixed nominal speeds:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the axes at 120°/s (J1 to J3), 240°/s (J4 and J5) and 360°/s (J6);</p>
+</li>
+<li>
+<p>straight moves at 1000 mm/s;</p>
+</li>
+<li>
+<p>0.3 s for each grip or release;</p>
+</li>
+<li>
+<p>at a press brake, the bending as long as TRUMPF Flux&#8217;s plan takes.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A waypoint&#8217;s <strong>Speed</strong> (see <a href="Waypoints.html">Waypoints</a>) slows the move into it. The times are good for comparing one
+plan with another. They are not the cycle time the real robot will reach.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_by_step_find_and_look_at_an_issue">Step by step: find and look at an issue</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Point at the bend navigator in the menu bar. The tray drops down.</p>
+</li>
+<li>
+<p>Click the double arrow to expand the matrix.</p>
+</li>
+<li>
+<p>Look for red and yellow cells. In <em>2FoldESTUN.fr</em>: the <strong>Robot</strong> and <strong>Part</strong> cells under <strong>B1</strong>.</p>
+</li>
+<li>
+<p>Click a red cell. The box lists its issues.</p>
+</li>
+<li>
+<p>Click the column of that stage. The robot moves there (at a bend, to <strong>InsertPos</strong>, where the press brake pinches the
+part) and the <strong>Waypoints</strong> panel opens.</p>
+</li>
+<li>
+<p>Press <strong>Play</strong> to watch the stage, or drag the scrubber slowly over it.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_step_by_step_run_the_simulation">Step by step: run the simulation</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <strong>Reset</strong> to start from the first waypoint.</p>
+</li>
+<li>
+<p>Set the speed with the speed slider: <strong>1×</strong> for a close look, <strong>8×</strong> for a quick run.</p>
+</li>
+<li>
+<p>Click <strong>Play</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Stop</strong> to pause. Click <strong>Play</strong> to go on.</p>
+</li>
+<li>
+<p>Turn on <strong>Continuous run</strong> to watch the whole stack being processed (not in a press brake&#8217;s cell).</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_shortcut_keys">Shortcut keys</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><kbd>W</kbd></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open the <strong>Waypoints</strong> panel on the current waypoint. Not while you type in a text box.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><kbd>F4</kbd></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open <strong>View</strong> ▸ <strong>Orientation&#8230;&#8203;</strong> to pick a standard view.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><kbd>Esc</kbd></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">While FRobot waits for TRUMPF Flux to make a machine&#8217;s bend plan: cancel it.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>See also <a href="Workflow.html">Workflow</a> and <a href="Recompute.html">Recompute</a>.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_bend_navigator_columns">Bend navigator columns</a>
+  </li>
+  <li level="2">
+   <a href="#_colours">Colours</a>
+  </li>
+  <li level="1">
+   <a href="#_bend_navigator_rows">Bend navigator rows</a>
+  </li>
+  <li level="2">
+   <a href="#_issue_icons">Issue icons</a>
+  </li>
+  <li level="2">
+   <a href="#_reading_the_issues">Reading the issues</a>
+  </li>
+  <li level="1">
+   <a href="#_simulation">Simulation</a>
+  </li>
+  <li level="2">
+   <a href="#_the_cycle_time">The cycle time</a>
+  </li>
+  <li level="2">
+   <a href="#_step_by_step_find_and_look_at_an_issue">Step by step: find and look at an issue</a>
+  </li>
+  <li level="2">
+   <a href="#_step_by_step_run_the_simulation">Step by step: run the simulation</a>
+  </li>
+  <li level="1">
+   <a href="#_shortcut_keys">Shortcut keys</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Workflow.html">Workflow</a></span>
+ <span class="next"><a href="Recompute.html">Recompute</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

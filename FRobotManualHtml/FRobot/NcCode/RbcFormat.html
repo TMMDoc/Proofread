@@ -1,0 +1,735 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>RBC format</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">NC Code</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a class="active" href="RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">NC Code</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="RbcFormat.html">RBC format</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>RBC format</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <strong>.rbc</strong> file (robot bend code) is FRobot&#8217;s intermediate format. The post-processor reads it and writes the
+FANUC program (see <a href="GenerateNC.html">Generate NC code</a>).</p>
+</div>
+<div class="paragraph">
+<p>It is plain text, one record per line. You can open it in any text editor.
+Lengths are in mm, angles in degrees.</p>
+</div>
+<div class="paragraph">
+<p>FRobot writes one of two layouts. Choose it in <strong>settings</strong> ▸ <strong>Application Settings</strong> ▸ <strong>RBC output format</strong>:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Original format (default)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Original .rbc</strong>. The format the post-processor <strong>RobotPost</strong> reads. Each waypoint is a
+  <strong>G01</strong> line.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">New format</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>New RBC format</strong>. A header with the cell&#8217;s positions, then each waypoint as a pose record. The
+  post-processor does not read it, so FRobot does not run it.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Neither layout carries a waypoint&#8217;s speed or rounding: they go onto the lines of the FANUC programs (see
+<a href="GenerateNC.html">Generate NC code</a>).</p>
+</div>
+<div class="paragraph">
+<p>The examples below are the program for the part <em>4bendB43</em> in the ESTUN cell: the ER50B-2700 at a TruBend 1100 press
+brake, with a centering table.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_original_format">The original format</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_example">Example</h3>
+<div class="paragraph">
+<p>The start of the program, and its end (lines shortened with <code>…</code>):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>%1 (2026-12-10-21-03-35)
+(:JawGripper: 0)
+(---- START ----)
+(:SuctionCup: 0)
+(StartHome)
+G01 J1 -45 J2 -20 J3 20 J4 0 J5 -20 J6 0 (Forward  Frame: (O:(1031.18,-1031.18,1914.44), … (0, -70, 135) N U T))
+(---- Pickup ----)
+(PickApproach)
+G01 J1 8.81 … J6 8.81 (Forward O:(1775,275,625), … F U T))
+(PickHeight)
+G01 J1 8.81 J2 36.4 J3 18.97 J4 0 J5 34.63 J6 8.81 (Inverse O:(1775,275,162.5), … F U T))
+(PickContact)
+G01 J1 8.81 J2 37.54 J3 18.89 J4 0 J5 33.57 J6 8.81 (Inverse O:(1775,275,132.5), … F U T))
+(:SuctionCup: 1)
+(PickLift)
+G01 J1 8.81 J2 36.4 J3 18.97 J4 0 J5 34.63 J6 8.81 (Inverse O:(1775,275,162.5), … F U T))
+…
+(---- Bend 1 ----)
+…
+(EndHome)
+G01 J1 -45 J2 -20 J3 20 J4 0 J5 -20 J6 0 (Forward  Frame: (O:(1031.18,-1031.18,1914.44), … (0, -70, 135) N U T))</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_lines">The lines</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Line</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%1 (2026-12-10-21-03-35)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The program start. The time the file was written, as year-month-day-hour-minute-second.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:JawGripper: 0)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The cell uses a suction gripper.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(---- START ----)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The waypoints start here.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:SuctionCup: 0)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vacuum off. <code>(:SuctionCup: 1)</code> is vacuum on: the robot holds the part.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(---- Pickup ----)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A new phase starts: <strong>Pickup</strong>, <strong>Centering</strong>, <strong>Loading</strong>, <strong>Unloading</strong>, <strong>Regrip</strong>,
+  <strong>Deposit1</strong>, or <strong>Bend 1</strong>, <strong>Bend 2</strong> … on a press brake.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(PickContact)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the next waypoint. The first is always <code>(StartHome)</code>, the last <code>(EndHome)</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>G01 J1 … J6 …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The waypoint: the six joint values, as FRobot shows them under <strong>Robot Axes</strong> in the
+  <a href="../Solution/Waypoints.html">Waypoints</a> panel.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Forward</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A joint move.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Inverse</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A linear move.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>O:(x,y,z), X:…, Y:…, Z:… (W, P, R)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The tool point in the world frame: its origin, its three axes, and the angles
+  W, P, R.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Frame: ( … F U T)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The same pose in the frame of the station (its user frame), and the robot configuration
+  (see <a href="../Solution/Waypoints.html">Waypoints</a>). Home and the points of a swing have no station: their frame block
+  holds the world pose.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The vacuum lines come right after the waypoint where the gripper grips or lets go.
+Only the main waypoints are written, the <strong>TransitionSafe</strong> points of the swings among them. The controller moves the
+joints smoothly between them.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_new_format">The new format</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_example_2">Example</h3>
+<div class="paragraph">
+<p>The start of the same program in the new format, as FRobot wrote it to <em>Output\4bendB43.rbc</em> (lines left out
+with <code>…</code>):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>%1 (2026-12-10-21-03-35)
+(:Setup: 1)
+(:Tool: 1 'ER50B_2700'  [0+0]  X=0)
+(:Jaw gripper: 0)
+(:Robot position: 0,0,0 0,-0,0)
+(:Wrist to tip: 0,-0,-142.7 180,0,0)
+(:Part pick position: 1775,275,132.5 -180,-0,0)
+(:Gripper hold: -325,325,-142.7 180,-0,-0)
+(:Pickup pallet: 1500,0,125 0,-0,0)
+(:Deposit component: 500,1500,125 0,-0,0)
+(:Centering table: 1000,-1500,125 20,-50,180)
+(:Sync points: 50)
+
+(---- Start ----)
+(:Suction: 0)
+(Start Home)
+J: -45,-20,20,0,-20,0 | T: 1031.183,-1031.183,1914.437 0,-70,135 | NUT 0 0 0
+
+(---- Pickup ----)
+(PickApproach)
+J: 8.807,21.625,15.842,0,52.532,8.807 | T: 1775,275,625 -180,-0,0 | FUT 0 0 0
+(PickHeight)
+L: 8.807,36.397,18.971,0,34.632,8.807 | T: 1775,275,162.5 -180,-0,0 | FUT 0 0 0
+(PickContact)
+L: 8.807,37.54,18.89,0,33.57,8.807 | T: 1775,275,132.5 -180,-0,0 | FUT 0 0 0
+(:Suction: 1)
+…
+
+(---- RegripC ----)
+…
+
+(---- Bend 1 ----)
+(TransitionSafe)
+J: -39.845,-4.121,38.314,-104.778,69.422,86.891 | T: 933.376,-1171.164,1102 90,-50,-14.699 | FUT 0 0 0
+(InsertFront)
+J: -36.747,-33.483,-173.208,-0,116.691,126.747 | T: -1200,896,1102 0,-0,-90 | FUB 0 0 0
+…</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>All values are rounded to 3 decimals. All positions are in the world (machine) frame.
+A position is written as <code>X,Y,Z W,P,R</code>: the origin in mm, then the turns about X, Y and Z in degrees.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_kinds_of_lines">Kinds of lines</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Syntax</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Key: Value)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A setting or a state.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(Free text)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A section header or a waypoint name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>J: … | T: … | NUT 0 0 0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A robot pose (see below).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Ram: … | L: … | T: …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A sync sample of a bend (see below).</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A line may end with <code>// text</code>, a comment. Blank lines only separate the stages.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_header">The header</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Record</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%1 (&lt;time&gt;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The program start and the time it was written.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Setup: 1)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The setup number.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Tool: 1 'name' [a + b] X= …)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A tool: its name, its segment lengths and its station position.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Jaw gripper: 1)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1</code>: the cell uses a jaw gripper (or a combi gripper with its jaw). <code>0</code>: suction cups only.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Robot position: …)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where the robot stands.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Wrist to tip: …)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The gripper&#8217;s tool point, seen from the robot flange.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Part pick position: …)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where the part lies on the pallet.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Gripper hold: …)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where the gripper holds the part, from the centre of the grip plane.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Pickup pallet: …)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where the pickup pallet is.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Deposit component: …)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where the part is put down.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Centering table: …)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where the centering table is. Only when the cell has one.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Double sheet station: …)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where the double-sheet station is. Only when the cell has one.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Sync points: 50)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How many samples describe each bend in the <strong>Sync</strong> section.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_the_robot_pose">The robot pose</h3>
+<div class="listingblock">
+<div class="content">
+<pre>J: -45,-20,20,0,-20,0 | T: 1031.183,-1031.183,1914.437 0,-70,135 | NUT 0 0 0</pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>J:</code> or <code>L:</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>J:</code> a joint move, <code>L:</code> a linear move. Then the joint values J1 … J6.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>T:</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The gripper&#8217;s tool point in the world frame, <code>X,Y,Z W,P,R</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NUT 0 0 0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The FANUC configuration (<strong>N</strong>/<strong>F</strong> flip, <strong>U</strong>/<strong>D</strong> up/down, <strong>T</strong>/<strong>B</strong> front/back) and the turn numbers of J1,
+  J4 and J6.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_stages_and_waypoints">Stages and waypoints</h3>
+<div class="paragraph">
+<p>Each stage starts with a header such as <code>(---- Pickup ----)</code>, <code>(---- Bend 1 ----)</code> or <code>(---- Deposit1 ----)</code>.
+Then each waypoint has two lines: its name and its pose.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Waypoint line</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`(PickApproach) `</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A waypoint FRobot calculated. The line always ends with a space.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(Contact)*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A calculated waypoint that the user edited.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(Contact+1)+</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A waypoint the user inserted.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(Part Insert) M999</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A waypoint with an M-code (see below).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_gripper_states">Gripper states</h3>
+<div class="paragraph">
+<p>A gripper state is written only when it changes. It holds until the next one.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Suction: 1)</code> / <code>(:Suction: 0)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vacuum on (the part is held) / off.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Jaw open: 1)</code> / <code>(:Jaw open: 0)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Combi gripper: jaw open / closed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(:Gripper extend: 1)</code> / <code>(:Gripper extend: 0)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Combi gripper: suction cups out / in.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A combi gripper&#8217;s program states all three at its very first step.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_bends_and_m_codes">Bends and M-codes</h3>
+<div class="paragraph">
+<p>An M-code is the handshake between the robot and the press brake. It stands at the end of a waypoint line.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">M-code</th>
+<th class="tableblock halign-left valign-top">Waypoint</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>M999</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(Part Insert)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part is in the bend position. The press brake may close.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>M901</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(Mute Point)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ram is at the muting point. It goes on slowly.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>M902</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(Pinch Point)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part is clamped between punch and die. The robot now follows the part.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>M903</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(Opening)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The bend is done. The ram opens; the robot follows the part up.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>M904</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(Post Bend Safe)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ram is clear of the part. The robot may move away.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>(:BG1: 1)</code> in a bend stage means back gauge 1 is used.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Sync</strong> section at the end lists, for each bend, the ram position and the robot pose at <strong>Sync points</strong> steps. The
+robot uses it to follow the part between <code>M902</code> and <code>M903</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>(---- Sync ----)
+(---- Bend 1 ----)
+Ram:     0 | L: … | T: …
+…</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_frobot_writes_today">What FRobot writes today</h3>
+<div class="paragraph">
+<p>FRobot writes the header, the <strong>Start</strong> section, the stages with their waypoints and poses (a press brake&#8217;s bends
+as <code>Bend 1</code>, <code>Bend 2</code> …), and the vacuum states. These parts of the new format are not written yet:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>(:Double sheet station: …)</code>;</p>
+</li>
+<li>
+<p>the jaw and extend states of a combi gripper;</p>
+</li>
+<li>
+<p>the waypoint marks <code>*</code> and <code>+</code>, and the M-codes;</p>
+</li>
+<li>
+<p>the back-gauge tags and the <strong>Sync</strong> section;</p>
+</li>
+<li>
+<p>the tip and cup positions at the pickup.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In the files FRobot writes, the centering stage is called <code>RegripC</code>, the robot&#8217;s tool is named after the robot
+(<code>'ER50B_2700'</code> in the example), and <code>(:Jaw gripper: 0)</code> is always 0. A waypoint you inserted is written by its own
+name, for example <code>(PickApproach+1)</code>, with no mark after the bracket.</p>
+</div>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_original_format">The original format</a>
+  </li>
+  <li level="2">
+   <a href="#_example">Example</a>
+  </li>
+  <li level="2">
+   <a href="#_the_lines">The lines</a>
+  </li>
+  <li level="1">
+   <a href="#_the_new_format">The new format</a>
+  </li>
+  <li level="2">
+   <a href="#_example_2">Example</a>
+  </li>
+  <li level="2">
+   <a href="#_kinds_of_lines">Kinds of lines</a>
+  </li>
+  <li level="2">
+   <a href="#_the_header">The header</a>
+  </li>
+  <li level="2">
+   <a href="#_the_robot_pose">The robot pose</a>
+  </li>
+  <li level="2">
+   <a href="#_stages_and_waypoints">Stages and waypoints</a>
+  </li>
+  <li level="2">
+   <a href="#_gripper_states">Gripper states</a>
+  </li>
+  <li level="2">
+   <a href="#_bends_and_m_codes">Bends and M-codes</a>
+  </li>
+  <li level="2">
+   <a href="#_what_frobot_writes_today">What FRobot writes today</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="GenerateNC.html">Generate NC code</a></span>
+ <span class="next"><a href="../../PathPlanning/Index.html">Path Planning</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

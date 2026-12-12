@@ -1,0 +1,687 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Implementation of a robot</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Code base</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a class="active" href="RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Code base</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="RobotImplementation.html">Implementation of a robot</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Implementation of a robot</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>A robot in FRobot is not code: it is a <strong>folder</strong> of data files in <code>robots</code>. FRobot finds every folder with a
+<code>mechanism.curl</code>, offers it in <strong>database</strong> ▸ <strong>Robots</strong>, and loads it with the same code. To add a robot you write two
+text files from the maker&#8217;s data sheet and make the link meshes from the maker&#8217;s CAD. This page explains the files,
+the way from a SolidWorks model to a working robot, and what the code does with them.</p>
+</div>
+<div class="paragraph">
+<p>The robots today: <code>ER50B_2700</code> (ESTUN ER50B-2700, 50 kg), <code>FanucX</code>, <code>LR10iA_10</code> (FANUC LR-10iA/10, 10 kg), <code>M20iD_25</code>
+(FANUC M-20iD/25), <code>M710iD_50M</code> (FANUC M-710iD/50M). The example on this page is the ESTUN ER50B-2700, the first robot
+that is not a FANUC; its cell is <code>CellConfigs\ER50B_2700\Estuncell.curl</code>, a press-brake cell.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/robot-import-workflow.png" alt="A new robot from its SolidWorks model: robot files" width="meshes" height="checks in FRobot">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_robot_folder">The robot folder</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it holds</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>robot.curl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the solver&#8217;s link lengths and the robot&#8217;s conventions (below), written by hand</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mechanism.curl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the link tree: each link&#8217;s name, joint axis (<code>JVector</code>), limits (<code>JMin</code>, <code>JMax</code>), the pose it is
+drawn in (<code>JAsDrawn</code>), where its child sits (<code>Sockets</code>) and its mesh (<code>Geometry</code>). Written by hand.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Model\&lt;link&gt;.mesh</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">one Flux mesh per link (<code>Base</code>, <code>S</code>, <code>L</code>, <code>U</code>, <code>R</code>, <code>B</code>, <code>T</code>), made by RobotMesh</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mechanism.converted.curl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">written by FRobot when <code>mechanism.curl</code> uses the newer Nori schema (below), as the
+ESTUN&#8217;s does; not edited</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect2">
+<h3 id="_robot_curl">robot.curl</h3>
+<div class="paragraph">
+<p>The ESTUN&#8217;s file:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>(RobotRBR){
+  Name:ER50B_2700  AxisNames:XSLURBT  Payload:50
+  H:550  A12:230  A23:1150  A34:170  S4:1309  S6:190  Delta:19
+  Zero:-90,-90,0,0,0,0
+  Tool0:180,0,0
+  J23Interaction:0
+  Base:0,0,0,0,0,0
+  BaseBefore:0,0,-550,0,0,0
+}</pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Key</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Meaning</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>H</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the J2 axis above the floor (mm)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>A12</code>, <code>A23</code>, <code>A34</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J1 → J2 axis, the upper arm J2 → J3, J3 axis → J4 axis</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>S2</code>, <code>S4</code>, <code>S6</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">offsets along the joints: <code>S4</code> J3 → wrist centre along the forearm, <code>S6</code> wrist centre → the tool
+mounting face</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Delta</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the J6 link → the tool mounting face (the flange, or an adapter bolted to it)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Zero</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the six <strong>internal</strong> joint values at which the arm stands in the real robot&#8217;s zero pose. Displayed values =
+internal − <code>Zero</code>, so the joints read as on the pendant.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DispZero</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">an extra offset for the read-out only (a joint the controller reports turned)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Base</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">X Y Z W P R: from FRobot&#8217;s scene to the controller&#8217;s World frame. All Cartesian values shown and written
+are in the controller&#8217;s frame. The ESTUN&#8217;s World lies on the floor under its base (<code>0,0,0,0,0,0</code>); a FANUC&#8217;s at the
+height of J2 (a robot without <code>Base</code>: at its own <code>H</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BaseBefore</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the <code>Base</code> its cells were saved in before cells recorded their world, so they open converted: each frame
+keeps its place about the robot. The ESTUN&#8217;s World moved from its J2 height down to the floor; <code>Estuncell.curl</code>
+records no world, so it opens converted from <code>0,0,-550,0,0,0</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tool0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">W P R of the controller&#8217;s tool 0 against the mechanism&#8217;s flange (FANUC: Z out of the faceplate, X up)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>J23Interaction</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 (default): J3 is read against the horizon (FANUC); 0: against the upper arm (ESTUN)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>J3Limit</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the pendant&#8217;s J3 range, for the work envelope</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Payload</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">what the robot carries (kg); the gripper choice checks part + gripper against it</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Solver</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the IK kind</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_from_a_solidworks_model_to_a_robot">From a SolidWorks model to a robot</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_1_the_robot_files_by_hand">1. The robot files (by hand)</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Write <code>robot.curl</code> from the data sheet and the motion-envelope drawing. Check the numbers against the drawing&#8217;s reach
+and height (the ESTUN: 2700 mm reach, 3020 mm high).</p>
+</li>
+<li>
+<p>Write <code>mechanism.curl</code>: the links, sockets, axes and limits. Draw the robot <strong>as the FANUC robots are drawn</strong>: the arm
+along +X, the upper arm up, the forearm level, the wrist bent so the flange points down. Then the analytic solver&#8217;s
+convention fits. The limits in <code>mechanism.curl</code> are <strong>internal</strong> values (displayed + <code>Zero</code>).</p>
+</li>
+<li>
+<p>Write a mesh recipe in <code>Tools\RobotMesh\Recipes</code>: which CAD parts make each link, where each link&#8217;s joint is, the
+wrist turn, and <code>MinBody</code> (bodies smaller than this are left out: bolts, washers).</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_the_meshes_robotmesh_with_flux">2. The meshes (RobotMesh, with Flux)</h3>
+<div class="paragraph">
+<p>RobotMesh needs TRUMPF Flux installed, so it is not part of the normal build:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>dotnet build Tools\RobotMesh
+Bin\RobotMesh\RobotMesh.exe Tools\RobotMesh\Recipes\ER50B_2700.curl "&lt;CAD folder&gt;" robots\ER50B_2700</pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>RobotMesh checks the recipe (every key, the joints against <code>mechanism.curl</code>) before Flux starts.</p>
+</li>
+<li>
+<p>Flux reads the CAD assembly (its Spatial reader) at the recipe&#8217;s quality, each part where the assembly puts it.
+SolidWorks <strong>graphics bodies</strong> (meshes inside the part file, as some makers ship robots) read as empty in Flux:
+RobotMesh takes them out of the part files as Parasolid <code>.x_b</code> and has Flux read those
+(<code>Tools\RobotMesh\SolidWorksFile.cs</code>). Three of the ESTUN&#8217;s parts are such bodies.</p>
+</li>
+<li>
+<p>The parts are turned into the drawn pose and moved to their link&#8217;s joint with Flux&#8217;s <code>Matrix3</code>, and each link is
+written as one Flux <code>.mesh</code> (<code>Tools\RobotMesh\LinkMeshes.cs</code>).</p>
+</li>
+<li>
+<p>It prints each link&#8217;s faces, triangles, file size and bound. Check the bounds: the flange link&#8217;s outer face must lie
+at the Tip. Above 1 MB in all it warns: FRobot loads every mesh and builds its collision tree at every robot load.
+The ESTUN&#8217;s meshes are 270,500 triangles in 2.7 MB (<code>MinBody</code> 40 mm); a FANUC robot&#8217;s are under 100 KB.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Exit codes: 0 done, 1 usage or recipe, 2 no Flux, 3 failed.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_the_checks_in_frobot">3. The checks in FRobot</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hook</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it checks</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--robotswitchtest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the robot loads, has 6 joints, which IK it uses (analytic or numeric)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--flangecheck</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the analytic IK round trip, the Tip on the flange face, <code>Delta</code> and <code>S6</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--robotzerocheck</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the flange at the zero pose, in the controller&#8217;s World frame</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--interacttest --robot &lt;name&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the J2/J3 interaction (<code>J23Interaction</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--fkjogtest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the rest pose reads (0,0,0,0,0,0); jogging moves the TCP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--j3check &lt;name&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J3&#8217;s direction and range, no self-collision with the arm stretched</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--worldframetest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a cell saved before a change of <code>Base</code> is converted, keeping its places</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--planprofile</code>, <code>--rendertest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the plan&#8217;s time with the new meshes, and a picture</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>If something is wrong, correct <code>robot.curl</code>, <code>mechanism.curl</code> or the recipe, and make the meshes again.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_4_on_the_robot">4. On the robot</h3>
+<div class="paragraph">
+<p>Jog J1-J6 + on the robot&#8217;s pendant and compare: the same directions, and the same tool 0, as in FRobot? If not,
+correct the axis signs (<code>JVector</code>) or <code>Tool0</code>. Then commit the robot folder and the recipe (the CAD stays outside the
+repository). For the ER50B-2700 this check is still open: its J4–J6 directions and <code>Tool0</code> (the FANUC one) are assumed,
+as its drawing does not show them.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+FRobot writes FANUC programs only (<code>.rbc</code> → RobotPost → <code>.LS</code>). An ESTUN controller needs its own
+post-processor.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_the_code_does_with_a_robot">What the code does with a robot</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_loading">Loading</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>At start-up <code>InitialRobotDir</code> takes the robot named in <code>Bin\robot.sel</code>, else <code>FanucX</code>, else the first folder
+(<code>RobotScene.cs:313</code>). <code>RobotsRoot</code> looks for <code>robots</code> in <code>Bin</code>, then beside it, then in <code>Wad\robots</code> (line 290).</p>
+</li>
+<li>
+<p><code>LoadMechanism</code> (line 396) reads <code>mechanism.curl</code> with Nori&#8217;s <code>Mechanism.Load</code>. If the vendored Nori cannot read it
+(the newer schema: <code>(FileGeometry)</code>, <code>Sockets:&lt;Child=x,y,z&gt;</code>, <code>ConnectTo:</code>, as the ESTUN&#8217;s), <code>RobotCurl.ToOldSchema</code>
+(line 98) rewrites it into <code>mechanism.converted.curl</code> in the same folder, so <code>Model\&lt;link&gt;.mesh</code> still resolves, and
+loads that.</p>
+</li>
+<li>
+<p><code>RobotSpec.Load</code> (line 22) reads <code>robot.curl</code>: a tiny reader of its <code>Key:Value</code> pairs; a missing key keeps the FANUC
+default.</p>
+</li>
+<li>
+<p><code>ApplyRobotSpec</code> (line 414) installs the robot: the link tree, the <code>Tip</code>, the six driven joints and their limits, the
+analytic solver with the link lengths and the solver&#8217;s joint convention (<code>BuildSolverConvention</code>, line 1272), the
+<code>Zero</code> offsets, the <code>Base</code> transform, <code>Tool0</code>, the payload, <code>J23Interaction</code>.</p>
+</li>
+<li>
+<p><code>BuildLinkOBBs</code> (line 577) builds a collision tree per link (the flange group is left out of the tool&#8217;s
+self-collision test). Each tree is built once per robot folder and shared by every scene, a planning scene too: the
+ER50B-2700&#8217;s would take 3.4 s each time.</p>
+</li>
+<li>
+<p><code>DetectSolver</code> (line 567) chooses the IK (below), and <code>GoRest</code> (line 522) puts the arm in its zero pose.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Switching robots</strong> (<strong>database</strong> ▸ <strong>Robots</strong>, or the robot chip in the bottom bar) calls <code>SwitchRobot</code> (line 695): it
+refuses a robot without exactly 6 joints, drops the old robot&#8217;s cell, loads the new robot, saves the choice in
+<code>robot.sel</code>, and loads the new robot&#8217;s <code>Default.curl</code> from <code>CellConfigs\&lt;robot&gt;</code> when it has one. A solution&#8217;s part
+goes along and is planned again.</p>
+</div>
+<div class="paragraph">
+<p>A cell config belongs to one robot: <code>CellConfigs\&lt;robot&gt;\&lt;cell&gt;.curl</code> names its robot (<code>Robot:"ER50B_2700"</code>) and holds
+its elements' user frames in that robot&#8217;s World, its home and its gripper. The ESTUN&#8217;s <code>Estuncell.curl</code> holds a pickup
+pallet, a tilted centering table, a deposit and a TruBend 1100 B42 press brake, with the gripper Vac_Grip.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_inverse_kinematics_analytic_when_it_fits_numeric_otherwise">Inverse kinematics: analytic when it fits, numeric otherwise</h3>
+<div class="paragraph">
+<p><code>SolvabilityCheck</code> (line 534) drives the arm to random reachable poses by forward kinematics, solves them back with the
+analytic solver and measures the error. <code>DetectSolver</code> uses the <strong>analytic</strong> solver (<code>RBRSolver</code>, fast and exact, up to
+eight stances) when it reproduces the arm, else the <strong>numeric</strong> one (<code>mNumericIK</code>).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Function</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it does</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SolveWorld</code> (line 9262)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">one pose: <code>SolveWorldAnalytic</code> (the best of the stances) or <code>SolveNumeric</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SolveContinuous</code> (line 9281)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the solution nearest to a reference pose, each axis unwrapped by ±360° within its
+limits; <code>sameStance</code> keeps a linear move in one stance</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SolveNumeric</code> (line 1463)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">damped least squares on the real mechanism&#8217;s FK: warm seed first, then a spread of
+restart seeds</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OriErrorFull</code> (line 1343), <code>JacobianFwd</code> (line 1372)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the full orientation error (valid past 90°) and a
+forward-difference Jacobian (6 FK runs instead of 12)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ComputeIK</code> (line 1209)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the <strong>Jog</strong> panel&#8217;s Cartesian fields → the joints, and the joint sliders updated</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>BuildSolverConvention</code> maps the solver&#8217;s fixed axes and zeros onto each mechanism&#8217;s <code>JVector</code> and <code>JAsDrawn</code>. That
+made the analytic solver fit the M-20iD/25 too (the code&#8217;s own note at <code>RobotScene.cs:424</code>), and the ER50B-2700 was
+checked analytic (<code>--robotswitchtest</code>, 2026-12-07). The numeric solver stays as the fallback for an arm the closed form
+cannot model. The trace line <code>Robot IK: analytic</code> / <code>NUMERIC</code> at each load says which one is in use.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_joint_and_cartesian_read_outs">Joint and Cartesian read-outs</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Joints</strong>: the sliders show internal − (<code>Zero</code> + <code>DispZero</code>) (<code>JointOut</code>, line 465). With <code>J23Interaction:1</code>,
+jogging J2 keeps J3&#8217;s read-out and the forearm&#8217;s angle, as on a FANUC pendant; with <code>J23Interaction:0</code>, as on the
+ESTUN, each joint jogs on its own (<code>BuildJointModels</code>, line 472).</p>
+</li>
+<li>
+<p><strong>Cartesian</strong>: every pose shown or written goes through <code>Base</code> (<code>ToRealPose</code>, line 486; back with <code>ToWorldPose</code>, line
+504; <code>SetTcpWorld</code>, line 514), so it matches the controller&#8217;s World frame.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_in_the_code">In the code</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>robot.curl</code> reader</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:18</code> (<code>RobotSpec</code>), <code>:22</code> (<code>Load</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Newer-schema converter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:96</code> (<code>RobotCurl</code>), <code>:98</code> (<code>ToOldSchema</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Robot folders</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:290</code> (<code>RobotsRoot</code>), <code>:299</code> (<code>RobotFolders</code>), <code>:313</code> (<code>InitialRobotDir</code>), <code>:327</code> (<code>SelPath</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Loading</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:387</code> (<code>LoadRobotFiles</code>), <code>:396</code> (<code>LoadMechanism</code>), <code>:414</code> (<code>ApplyRobotSpec</code>), <code>:577</code> (<code>BuildLinkOBBs</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zero, base, read-out</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:465</code> (<code>JointOut</code>), <code>:486</code> (<code>ToRealPose</code>), <code>:522</code> (<code>GoRest</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A cell saved in another world</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotCell.cs:137</code> (<code>WorldChange</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solver choice</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:534</code> (<code>SolvabilityCheck</code>), <code>:567</code> (<code>DetectSolver</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Switching</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:695</code> (<code>SwitchRobot</code>); <code>FRobot\MainWindow.xaml.cs:739</code> (<code>SwitchRobotTo</code>); <code>FRobot\RobotCell.cs:420</code> (<code>AutoLoadRobotCell</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IK</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:1209</code>, <code>:1272</code>, <code>:1463</code>, <code>:9262</code>, <code>:9281</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Test hooks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\testscripts\FlangeCheck.cs</code>, <code>J3Check.cs</code>; <code>FRobot\RobotScene.cs:10326</code> (<code>RobotSwitchTest</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mesh maker</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tools\RobotMesh\Program.cs</code>, <code>LinkMeshes.cs</code>, <code>SolidWorksFile.cs</code>, <code>Recipes</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_robot_folder">The robot folder</a>
+  </li>
+  <li level="2">
+   <a href="#_robot_curl">robot.curl</a>
+  </li>
+  <li level="1">
+   <a href="#_from_a_solidworks_model_to_a_robot">From a SolidWorks model to a robot</a>
+  </li>
+  <li level="2">
+   <a href="#_1_the_robot_files_by_hand">1. The robot files (by hand)</a>
+  </li>
+  <li level="2">
+   <a href="#_2_the_meshes_robotmesh_with_flux">2. The meshes (RobotMesh, with Flux)</a>
+  </li>
+  <li level="2">
+   <a href="#_3_the_checks_in_frobot">3. The checks in FRobot</a>
+  </li>
+  <li level="2">
+   <a href="#_4_on_the_robot">4. On the robot</a>
+  </li>
+  <li level="1">
+   <a href="#_what_the_code_does_with_a_robot">What the code does with a robot</a>
+  </li>
+  <li level="2">
+   <a href="#_loading">Loading</a>
+  </li>
+  <li level="2">
+   <a href="#_inverse_kinematics_analytic_when_it_fits_numeric_otherwise">Inverse kinematics: analytic when it fits, numeric otherwise</a>
+  </li>
+  <li level="2">
+   <a href="#_joint_and_cartesian_read_outs">Joint and Cartesian read-outs</a>
+  </li>
+  <li level="1">
+   <a href="#_in_the_code">In the code</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Nori.html">Nori as a basis</a></span>
+ <span class="next"><a href="PickupAndMeasure.html">Pickup, measure and collision</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

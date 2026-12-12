@@ -1,0 +1,1159 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Application structure</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Code base</a>
+   <ul>
+    <li><button class="tree blank"></button><a class="active" href="AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Code base</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="AppStructure.html">Application structure</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Application structure</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRobot is one WPF window around one 3D scene. Everything the user sees in 3D, and everything the robot does, lives
+in a single object: the <code>RobotScene</code>. The window around it holds the menus, the tool rail, the phase strip and the
+floating panels. The panels do not talk to the scene directly: they bind to one view model, <code>RobotViewModel</code>, which
+passes the user&#8217;s input on to the scene as events.</p>
+</div>
+<div class="paragraph">
+<p>This page follows the app from its start, then explains each part: the main window, the tool rail, the panels, the
+scene, the documents, the messages, the settings files, the command line and the tests.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/app-structure.png" alt="MainWindow" width="panels" height="RobotViewModel and RobotScene">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_from_start_to_the_first_picture">From start to the first picture</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong><code>App</code></strong> (<code>App.xaml.cs</code>) sets the invariant culture, so numbers are read and written with a point everywhere, and
+shows any unhandled exception in a message box instead of closing the app.</p>
+</li>
+<li>
+<p><strong>The <code>MainWindow</code> constructor</strong> (<code>MainWindow.xaml.cs:13</code>):</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>points <code>NORIROOT</code> at the vendored <code>Nori</code> folder when it is not set, so a fresh clone runs without the <code>N:</code> drive;</p>
+</li>
+<li>
+<p>starts Nori (<code>Lib.Init</code>) and registers the <code>pix:</code> resources: <code>FRobot.wad</code> if it exists, else the <code>Wad</code> folder;</p>
+</li>
+<li>
+<p>builds the window from XAML and hosts the OpenGL view (<code>WPFHost.Init</code>) in it;</p>
+</li>
+<li>
+<p>creates the tool rail (<code>Toolbar</code>).</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p><strong><code>OnLuxReady</code></strong> (<code>MainWindow.xaml.cs:52</code>) runs once OpenGL is up:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>creates the <code>RobotScene</code> and makes it the shown scene (<code>Lux.UIScene</code>);</p>
+</li>
+<li>
+<p>subscribes to about twenty of the scene&#8217;s events (<code>CellChanged</code>, <code>CycleGenerated</code>, <code>SheetClicked</code>, <code>GripperClicked</code>,
+<code>PlanWarning</code>, <code>SolutionRefused</code> …), so the window can open the right panel or refresh the rail when the scene
+changes, and sends every message the scene says to the message history;</p>
+</li>
+<li>
+<p>creates the floating <code>SectionWindow</code> with the <code>RobotPanel</code> in it;</p>
+</li>
+<li>
+<p>builds the phase strip, the document bar and the tool rail;</p>
+</li>
+<li>
+<p>restores the last cell: unless <code>--cell</code> is given, it makes sure every robot has its cell-config folder, loads the
+robot&#8217;s saved <code>Default.curl</code> (unless <code>--noconfig</code>; else the session defaults) and keeps the cell hidden, so the app
+opens with no simulation shown (<code>MainWindow.xaml.cs:131-142</code>);</p>
+</li>
+<li>
+<p>reads the command line (<code>ApplyCommandLineArgs</code>, line 146).</p>
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_main_window">The main window</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>MainWindow</code> is one class in nine files (and the test hooks' partials):</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it does</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MainWindow.xaml</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the menus (<strong>File</strong>, <strong>Edit</strong>, <strong>View</strong>, <strong>Help</strong>), the phase strip and its tray, the tool rail host, the
+3D view, the toasts, the bottom bar</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MainWindow.xaml.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">start-up, command line, the rail, the floating panels, the transport (Play, Stop, speed,
+scrubber), the bottom bar&#8217;s chip, the toasts and the message history, <strong>File</strong> ▸ <strong>Close</strong>, <strong>View</strong> ▸ <strong>Next Window</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MainWindow.Cells.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>File</strong> ▸ <strong>New</strong> ▸ <strong>Create New Cell</strong>, <strong>Import</strong> ▸ <strong>FRAME.DG</strong>, <strong>Save</strong>, <strong>Save As&#8230;&#8203;</strong>, <strong>Save Cell
+Config</strong>; opening a file; the cell for a part saved in TRUMPF Flux (<code>AskFluxCell</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MainWindow.Docs.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">several solutions open at once, the bottom bar&#8217;s blocks</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MainWindow.PhaseGlob.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the phase strip: one cell per stage with its status, the status matrix</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MainWindow.CellItems.cs</code>, <code>MainWindow.Machines.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Add</strong> ▸ <strong>Cell Item (Library)</strong>, <strong>Add</strong> ▸ <strong>Machine (Library)</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MainWindow.FrameConfigurator.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the FRAME.DG configurator</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MainWindow.Busy.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the dimmed window and its card while a solution is planned (and while it waits for TRUMPF Flux)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The <strong>View</strong> menu holds <strong>Zoom Extents</strong>, <strong>Orientation&#8230;&#8203;</strong>, <strong>Next Window</strong> (<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>), <strong>Close All Windows</strong>, <strong>Show
+Message History</strong>, <strong>World Frame</strong> and <strong>TCP Legend</strong>. <strong>File</strong> ▸ <strong>Close</strong> (<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>W</kbd></span>) closes the solution on screen.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_tool_rail">The tool rail</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The rail on the left is a <code>Toolbar</code> (<code>Widgets\Toolbar.cs</code>), a <code>StackPanel</code> with two kinds of entries:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>AddButton</code> (line 31): an icon with a label that runs an action;</p>
+</li>
+<li>
+<p><code>AddMenu</code> (line 39): an icon that opens a Touchpoint menu of <code>RailItem</code> rows, which may have sub-menus.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>BuildRail</code> (<code>MainWindow.xaml.cs:1384</code>) fills the rail. It is <strong>state-driven</strong>: it clears the rail and adds only the
+tools that make sense now.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">State</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rail</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">no solution</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>open</strong>, (<strong>measure</strong> + <strong>workflow</strong> once a 2D part is open; <strong>workflow</strong>, <strong>add</strong>, <strong>jog</strong> for a new cell),
+<strong>settings</strong>, <strong>database</strong>, <strong>info</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a solution exists (<code>HasRbcCycle</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>open</strong>, <strong>measure</strong>, <strong>settings</strong>, <strong>database</strong>, <strong>add</strong>, <strong>recompute</strong>, <strong>workflow</strong>,
+<strong>nc code</strong>, <strong>display</strong>, <strong>jog</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>SyncRail</code> (line 1417) rebuilds the rail only when the state flips: a 2D part arrives or goes, a cycle is made or
+undone. It listens to <code>CellChanged</code> and <code>CycleGenerated</code>.</p>
+</div>
+<div class="paragraph">
+<p>The menus are built by <code>AddAddMenu</code> (<strong>Setup from File</strong>, <strong>Cell Item (Library)</strong>, <strong>Machine (Library)</strong>, <strong>Cell Component
+(File)</strong>, <strong>2D Sheet (DXF / GEO)</strong>), <code>AddCellMenu</code> (<strong>settings</strong>: <strong>Application Settings</strong>) and <code>AddDatabase</code> (<strong>Robots</strong>, one
+row per robot folder; <strong>Grippers</strong>), lines 1424-1526. <code>Toolbar.MakeItem</code> shows a row&#8217;s text as written
+(<code>Widgets\Toolbar.cs:77</code>): the <code>_</code> of a robot&#8217;s folder name, as in <code>ER50B_2700</code>, is not read as an access key. The
+cell&#8217;s own sections (<strong>Tooling</strong>, <strong>Part</strong>, <strong>Frames</strong>, <strong>Output</strong>, <strong>Obstacle Box</strong>, <strong>Collision Triangles</strong>) were taken off
+<strong>settings</strong> on 2026-12-10: the <strong>Frames</strong> panel opens from a cell element, or from a panel&#8217;s <strong>RG-Stations</strong> link.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+<div class="title">The command system that is not used</div>
+<code>Docu\Architecture.md</code> still describes a command system with an <code>ECmd</code> enum, <code>Widget</code> subclasses with
+<code>[DwgCmd]</code>, <code>DwgHub</code> and a toolbar driven by <code>Wad\Modes\manifest.txt</code> and <code>cmd-prompt.txt</code>. That is Nori&#8217;s
+drawing-editor system. FRobot does not use it: there is no <code>ECmd</code>, <code>DwgCmd</code> or <code>DwgHub</code> in its code, <code>CLAUDE.md</code> no
+longer describes it, and <code>Wad\Modes</code> is gone (<code>Wad</code> holds only the old <code>FanucX</code> robot folder). The rail is built in
+code by <code>BuildRail</code>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_panels">The panels</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_the_settings_panels_one_window_one_panel_three_sections">The settings panels: one window, one panel, three sections</h3>
+<div class="paragraph">
+<p>There is one floating <code>SectionWindow</code> (<code>SectionWindow.xaml.cs</code>). It hosts one <code>RobotPanel</code> (<code>RobotPanel.xaml</code>), and
+that holds three sections as `Expander`s: <strong>Jog</strong> (line 166), <strong>Display</strong> (237) and <strong>Frames</strong> (337).</p>
+</div>
+<div class="paragraph">
+<p>Only one section is shown at a time. Each <code>Expander</code> is visible when <code>RobotViewModel.ActiveSection</code> holds its key
+(the <code>SectionVisibilityConverter</code>). <code>ShowSection (key)</code> (<code>MainWindow.xaml.cs:1068</code>) toggles the window and lights the
+rail button; <code>OpenSection (key)</code> (line 1082) sets <code>ActiveSection</code>, the window&#8217;s title and icon, and shows it.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Display</strong> section is TRUMPF Flux&#8217;s display options: for the cell (a press brake&#8217;s parts each on a row of their own)
+and for the robot, most rows a slider Off · Wireframe · Glass · Solid; the rows TRUMPF Flux always shows have no Off, and the
+frames, the TCP and the path are Off · On. The <strong>Frames</strong> section places a cell element, sets its role and user frame,
+and holds a Deposit&#8217;s palletizing grid and a machine&#8217;s <strong>Bend plan</strong> block.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_floating_windows_opened_from_the_scene">The floating windows opened from the scene</h3>
+<div class="paragraph">
+<p>Clicking something in the 3D view raises a scene event; the window opens the matching panel beside it:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Click on</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scene event</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Window</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the stack on the pickup</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SheetClicked</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the <strong>Pickup</strong> panel (<code>PickupPanel.xaml</code>), or the centering window</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the gripper</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GripperClicked</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the <strong>Gripper</strong> panel (<code>GripperPanel.xaml</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the part on the deposit / Overturner / panel bender</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DepositPartClicked</code>, <code>RegripPartClicked</code>, <code>UnloadPartClicked</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the <strong>Deposit</strong>, <strong>Regrip</strong> and <strong>Unloading</strong> windows (also <code>PickupPanel</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a cell element</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FramesPanelClicked</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the <strong>Frames</strong> section</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the TCP handle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EditTcpRequested</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the <strong>TCP Offset</strong> dialog</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The rail opens the other windows: <strong>Recompute</strong> (<code>RecomputeWindow.xaml</code>), <strong>Workflow</strong> (<code>WorkflowWindow.xaml</code>), the
+<strong>Grippers</strong> window (<code>GripperDbWindow.cs</code>), <strong>Application Settings</strong> (<code>AppSettingsWindow.cs</code>), the <strong>Measure</strong> read-out
+(<code>MeasureWindow.cs</code>). The <strong>Waypoints</strong> panel
+(<code>WaypointsPanel.xaml</code>) opens from the transport&#8217;s Edit button, a panel&#8217;s <strong>Waypoints</strong> link, the phase strip and the
+<kbd>W</kbd> key. Their chrome comes from <code>MiniPanel.xaml</code>, <code>PanelUi.cs</code> and the Touchpoint theme (<code>Theme</code>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_robotviewmodel">RobotViewModel</h3>
+<div class="paragraph">
+<p><code>RobotViewModel</code> (<code>RobotViewModel.cs:18</code>) implements <code>INotifyPropertyChanged</code>. It holds the values the panels show:
+the joints (<code>JointSliderModel</code> per joint), the TCP pose, the frame fields, the display rows, the active section, the
+play speed, the continuous-run and next-part switches, and the scene&#8217;s message (<code>Status</code>). The panel&#8217;s <code>DataContext</code>
+is the view model (<code>RobotPanel.SetScene</code>, <code>RobotPanel.xaml.cs:19</code>).</p>
+</div>
+<div class="paragraph">
+<p>When the user changes a value, the view model raises an event; the <code>RobotScene</code> constructor subscribes to all of them
+(<code>RobotScene.cs:197-216</code>): <code>IKChanged → ComputeIK</code>, <code>DisplayChanged → ApplyDisplay</code>, <code>RoleChanged → OnRoleChanged</code>,
+<code>GripperSelected → LoadCatalogGripper</code>, <code>BendFollowChanged → SetBendFollow</code> and so on. The scene writes results back
+into the view model, and WPF updates the fields.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_robotscene">The RobotScene</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>RobotScene</code> derives from Nori&#8217;s <code>Scene3</code> and is split over 22 files (see <a href="#files">The most important files</a>). It
+owns:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Area</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The robot</strong>: loading a robot folder, its kinematics (analytic IK, numeric IK), the joints, the home pose</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.cs:284-760</code>, <code>:1209-1585</code>; see <a href="RobotImplementation.html">Implementation of a robot</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The cell</strong>: cell elements with role and user frame, machines, cell items</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.cs:2068</code>, <code>CellStore.cs</code>,
+<code>RobotCell.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The part</strong>: 2D drawing, extrusion, the stack on the pickup, its grip</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.cs:2562</code>; see
+<a href="PickupAndMeasure.html">Pickup, measure and collision</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Planning</strong>: the pick &amp; place cycle (phases P, C, L, U, R, B, D), the rules, the RRT, the retake vote</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.cs:2998</code> (<code>GeneratePickPlaceCycle</code>), <code>JointRrt.cs</code>, <code>RobotScene.GripTurn.cs</code>; see
+<a href="../PathPlanning/Index.html">Path planning</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Bending machines</strong>: TRUMPF Flux&#8217;s bend plans, the press brake, the panel bender, the places along the die, the plan stamp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.BendPlan.cs</code>, <code>.PressBrake.cs</code>, <code>.PressPlaces.cs</code>, <code>.PanelBender.cs</code>, <code>.PlanStamp.cs</code>; see
+<a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The gripper chosen for the part</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.Gripper.cs</code>, <code>.GripFit.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The phase glob</strong>: stages, status, cycle time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.Phases.cs</code> (<code>Stages</code> line 46, <code>CycleTime</code> line 623)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The user&#8217;s waypoint edits</strong>, kept across a re-plan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.WaypointEdits.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Collision</strong>: robot links, gripper, carried part against cell elements, the floor and the sheets on the pickup</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.cs:1741</code> (<code>CheckCollisions</code>), <code>9467</code> (<code>HasCollision</code>); <code>RobotScene.Floor.cs</code>, <code>.PickupStack.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Output</strong>: the <code>.rbc</code> program, the calibration program, the cell report</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.cs:4282</code>,
+<code>RobotScene.Calibration.cs</code>, <code>RobotScene.CellReport.cs</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect2">
+<h3 id="_planning_without_blocking_the_window">Planning without blocking the window</h3>
+<div class="paragraph">
+<p><code>GeneratePickPlaceCycle</code> (<code>RobotScene.cs:2998</code>) first takes the user&#8217;s waypoint edits aside, settles the machine&#8217;s bend
+plan (it may wait for TRUMPF Flux) and refuses the solution without a usable one, then plans. While it plans, a collision
+memo keeps each check&#8217;s answer by the joints and what is in hand.</p>
+</div>
+<div class="paragraph">
+<p>With the environment variable <code>FROBOT_PLANONWORKER=1</code>, a solution is planned in a second, never-shown <code>RobotScene</code> (a
+planning scene) on a worker thread and taken back into the live scene (<code>RobotScene.Planning.cs</code>). Without it (the
+default today), it is planned on the UI thread while <code>MainWindow.Busy.cs</code> dims the window. Two parts of a plan use
+planning scenes already: a press brake&#8217;s places along the die are judged at once (on by default;
+<code>FROBOT_PLACESONEBYONE=1</code> turns it off), and the retake vote&#8217;s retakes can be (<code>FROBOT_RETAKESATONCE=1</code>; off by
+default).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_documents_several_solutions_at_once">Documents: several solutions at once</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The app has one 3D scene, but several solutions can be open (CellCreation.md). <code>MainWindow.Docs.cs</code> keeps a list of
+<code>SolutionDoc</code>: the inactive ones are stored as their complete record (<code>SolutionDto</code>, the same data a <code>.fr</code> file holds)
+and restored exactly when you click their block in the bottom bar, with no re-plan. <code>BeginNewDocument</code> decides whether
+an open part gets a new screen or reuses an empty one. <strong>View</strong> ▸ <strong>Next Window</strong> (<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>, <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></span> the
+one before) shows the next one; <strong>File</strong> ▸ <strong>Close</strong> (<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>W</kbd></span>) closes the one on screen. Closing a changed document
+asks first.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_messages">Messages</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRobot has no status line. Each message the scene says (<code>RobotViewModel.Status</code>) and each toast goes into the
+message history (<code>NoteMessage</code>, at most 2000, the oldest dropped). <strong>View</strong> ▸ <strong>Show Message History</strong> writes it to
+<code>frobot_messages.txt</code> in the temp folder and opens it, as TRUMPF Flux shows its own. The window shows some messages as toasts
+(<code>Toast</code>): the gripper chosen, a solution refused or planned again, a part saved in TRUMPF Flux opened. A plan warning, and
+a solution refused, are a message box too.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="files">The most important files</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The repository (<code>D:\GIT_METAMATION\FRobot</code>) holds one WPF project, <code>FRobot</code> (.NET 10, about 36,000 lines of C# in 90
+files, plus 11,000 lines of test hooks in 76 files). A few files are very large; they are split by <strong>partial classes</strong>:
+one class, many files, each file one subject.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. The folders you need first</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Folder</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What is in it</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The application; builds into <code>Bin</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\testscripts</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The test hooks (partial classes of <code>MainWindow</code> and <code>RobotScene</code>) and <code>RunTests.ps1</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tools\FluxBridge</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The bridge to TRUMPF Flux that makes bend plans and reads <code>.fx</code> parts (see
+<a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a>). Built with FRobot into <code>Bin\FluxBridge</code> where TRUMPF Flux is
+installed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Tools\RobotMesh</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A robot&#8217;s link meshes from its maker&#8217;s CAD, made by TRUMPF Flux (see
+<a href="RobotImplementation.html">Implementation of a robot</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>robots</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One folder per robot: <code>robot.curl</code>, <code>mechanism.curl</code>, <code>Model\&lt;link&gt;.mesh</code>. <code>ER50B_2700</code> is the ESTUN.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grippers</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The gripper database (<code>custom.curl</code>, <code>std.curl</code>, <code>priority.csv</code>, <code>cups</code>, <code>Mechanical</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CellConfigs</code>, <code>CellItems</code>, <code>Machines</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Saved cells per robot (<code>CellConfigs\ER50B_2700\Estuncell.curl</code>: the ESTUN&#8217;s
+press-brake cell), the cell item library, the TRUMPF machines.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Samples</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shipped parts, solutions, grippers, cell components and a FRAME.DG.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TData</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Test data: the hooks' frozen inputs (<code>TData\IO\TestInputs</code>) and the bend plans TRUMPF Flux made for them
+(<code>TData\BendPlans</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PostProcessor\RobotPost.v5.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The FANUC post-processor (<code>.rbc</code> → <code>.LS</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Nori</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The vendored Nori library (see <a href="Nori.html">Nori as a basis</a>).</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. The largest files</caption>
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lines</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What is in it</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11,458</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The heart of the app: robot loading and IK, cell elements, the part on the pickup, the
+centering table, the whole pick &amp; place plan, collision, the RRT, NC output, and the small drawing classes at the end.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.PressBrake.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1,853</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot&#8217;s cycle on a press brake: each bend&#8217;s steps, the ways in and out, the
+places along the die judged, the machine&#8217;s state.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MainWindow.xaml.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1,585</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Start-up, command-line hooks, the tool rail, the floating panels, the messages.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.PanelBender.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1,185</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A panel bender with Flux&#8217;s plan: the machine open, loading and unloading where
+Flux puts the part, the retake grip.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.BendPlan.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1,171</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A machine&#8217;s bend plan: opened, kept, or made by the bridge; an <code>.fx</code> read.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.Phases.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">991</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The phase glob&#8217;s data: stages, steps, status, cycle time.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.GripTurn.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">973</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The grip&#8217;s turn worked back from the deposit; the retake vote.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PressBrakeCycle.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">785</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot&#8217;s cycle on a press brake from its bend plan.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CellLayout.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">565</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The cell report&#8217;s layout drawing (an A3 sheet, ISO style).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotCell.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">535</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Saving and loading a cell.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BendPlan.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">494</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The bend plan file format (shared with the bridge).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.Overlap.cs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">476</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The next part during the fold.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 3. The other files, by subject</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Subject</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Files</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Windows and panels</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MainWindow</code>, <code>RobotPanel</code>, <code>SectionWindow</code>, <code>GripperPanel</code>, <code>PickupPanel</code>, <code>WaypointsPanel</code>,
+<code>SimulatorWindow</code>, <code>RecomputeWindow</code>, <code>WorkflowWindow</code>, <code>GripperDbWindow</code>, <code>AppSettingsWindow</code>, <code>MeasureWindow</code>,
+<code>TpDialogs</code>, <code>InAppPopups</code>, <code>NumberFields</code>, <code>Widgets\Toolbar.cs</code> (the rail), <code>Theme\Tp.cs</code>; <code>EditWaypointWindow</code> (only
+a test hook builds it now)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SheetPart</code>, <code>PartFold</code>, <code>PartMaterial</code>, <code>GeoReader</code>, <code>DxfTags</code>, <code>HoldingArea</code> (a press brake&#8217;s holding face)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cell and stations</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Component</code>, <code>CellStore</code>, <code>CellItemLibrary</code>, <code>MachineLibrary</code>, <code>MachineRig</code>, <code>FrameDg</code>,
+<code>FrameMap</code>, <code>FrameConfig</code>, <code>PalletIni</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Grippers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GripperCatalog</code>, <code>GripperDat</code>, <code>GripperSelector</code>, <code>CupCatalog</code>, <code>RobotScene.Gripper.cs</code>, <code>.GripFit.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Planning</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JointRrt</code> (the RRT-Connect sampling planner), <code>RobotScene.WristChain.cs</code>, <code>.Heading.cs</code>, <code>.Overlap.cs</code>,
+<code>.Planning.cs</code>, <code>.PressPlaces.cs</code>, <code>.Floor.cs</code>, <code>.PickupStack.cs</code>, <code>.WaypointEdits.cs</code>, <code>BendPlanKey</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RbcExport</code>, <code>PostProc</code> (RobotPost.exe), <code>LsLevels</code> (each waypoint&#8217;s speed and rounding in FANUC&#8217;s <code>.LS</code>),
+<code>CalibrationPost</code>, <code>RobotScene.CellReport.cs</code>, <code>CellLayout</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Diagnostics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RobotScene.Clearance.cs</code>, <code>.CollisionAudit.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Helpers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CurlText</code> (<code>.curl</code> ⇄ JSON), <code>FluxMesh</code>, <code>ShadeVN</code>, <code>FileAssociation</code>, <code>Util</code>, <code>Globals</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_files_the_app_reads_and_writes">Files the app reads and writes</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it holds</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.fr</code> files</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a whole solution: cell, part, every waypoint with its edits, the plans it was planned with
+(<code>SolutionDto</code>, <code>CellStore.cs:335</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CellConfigs\&lt;robot&gt;\&lt;cell&gt;.curl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a cell configuration: robot, elements, gripper, home, the display settings, the
+bend plans embedded (<code>CellDto</code>, <code>RobotCell.cs:433</code>). A robot opens with its <code>Default.curl</code> when it has one;
+<code>EnsureDefaultCellConfigs</code> makes each robot&#8217;s folder</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Bin\robot.sel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the robot chosen last (<code>RobotScene.cs:327</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Bin\robot_defaults.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the session defaults when no cell config exists (<code>RobotCell.cs:365</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Bin\panels.cfg</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the floating panels' places (<code>PanelUi.cs:28</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Bin\postproc.cfg</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">where <code>RobotPost.exe</code> is (<code>PostProc.cs:28</code>), set in <strong>Application Settings</strong>; without it, the
+installation&#8217;s own RobotPost in its <code>PostProcessor</code> folder (<code>PostProc.DefaultPath</code>, <code>PostProc.cs:31</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Bin\machine.cfg</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the <code>.rbc</code> format, old or new (<code>MachineSettings.cs:13</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%LOCALAPPDATA%\FRobot\BendPlans</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the bend plans TRUMPF Flux made, and the places along the die voted
+(<code>press_places.txt</code>) (<code>RobotScene.BendPlan.cs:848</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%LOCALAPPDATA%\FRobot\FluxParts</code>, <code>GripperBodies.txt</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the flats of the parts saved in TRUMPF Flux; each gripper&#8217;s body,
+read once (<code>RobotScene.BendPlan.cs:933</code>, <code>RobotScene.Gripper.cs:305</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Output\&lt;part&gt;.rbc</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the NC programs written by <strong>nc code</strong>; RobotPost writes FANUC&#8217;s <code>.LS</code> programs into a folder
+named after the program, beside its own exe</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Output\&lt;cell&gt;_cell_report.html</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the cell report (<code>RobotScene.CellReport.cs</code>)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The record files use Nori&#8217;s <code>.curl</code> syntax, read and written through <code>CurlText</code> (<code>CurlText.cs:16</code>). The old <code>.fcell</code>
+cells are no longer read.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Experimental</strong> options (<code>ExperimentalFeatures.cs</code>: <code>ShowViaGeometry</code>, <code>ShowWorkEnvelope</code>, <code>RrtFallback</code>,
+<code>RrtGuided</code>, <code>FrameConfigurator</code>, the last on by default) are static switches for the session; they are not saved.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_command_line">The command line</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>FRobot.exe</code> reads its command line once the 3D view is ready.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Argument</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Effect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;file&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">opens a <code>.fr</code>, <code>.curl</code>, <code>.dxf</code>, <code>.geo</code> or <code>.fx</code> (what Explorer passes on a double-click). A normal start
+also registers <code>.fr</code> files with Windows (<code>FileAssociation.cs</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--cell &lt;file&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">loads that cell instead of the saved config</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--noconfig</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">starts with the session defaults, not the saved cell config</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--robot &lt;name&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">switches to that robot folder before any hook runs, for example <code>--robot ER50B_2700</code>
+(<code>MainWindow.xaml.cs:159-165</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--rrt</code>, <code>--rrtguided</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">switch on the <strong>RRT fallback</strong> / <strong>Rules-guided RRT</strong> planners (<code>Experimental.RrtFallback</code>,
+<code>RrtGuided</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--savecell &lt;file&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">saves the cell</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--manualshots &lt;dir&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">renders this manual&#8217;s screenshots offscreen (<code>testscripts\ManualShots.cs</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--makekeptplans &lt;store&gt; &lt;cell or solution&gt; [&lt;part&gt;]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">makes a test cell&#8217;s bend plan once with real TRUMPF Flux into the
+hooks' store (<code>RunTests keptplans</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--&lt;name&gt;test …</code>, <code>--&lt;name&gt;diag …</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">about 130 test and diagnostic hooks (<code>MainWindow.xaml.cs:173-317</code>)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The welding code&#8217;s switches (<code>--step</code>, <code>--tool</code>, <code>--collision</code>, <code>--script</code>) went with it on 2026-12-10.</p>
+</div>
+<div class="paragraph">
+<p>Any <code>--</code> argument also means "no one is watching" (<code>RobotScene.HookRun</code>): plan warnings and refused solutions go to the
+trace instead of a message box (<code>MainWindow.xaml.cs:83-101</code>), <code>.fr</code> files are not registered, TRUMPF Flux is never run (the
+plans come from <code>TData\BendPlans</code>), and an opened solution is measured as saved, not planned again.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_testing">Testing</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRobot is tested <strong>inside the real app</strong>. A test hook is a method, mostly in <code>FRobot\testscripts</code> (a partial of
+<code>MainWindow</code> or <code>RobotScene</code>), started by its <code>--</code> switch.</p>
+</div>
+<div class="paragraph">
+<p>How a hook works:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>ApplyCommandLineArgs</code> finds the switch and queues the hook on the UI thread at <code>ApplicationIdle</code>.</p>
+</li>
+<li>
+<p>The hook opens samples, plans, changes values, and records each check with <code>Check (ok, what)</code>: a <code>[PASS]</code> or
+<code>[FAIL]</code> line. An exception is written as <code>EXCEPTION:</code> and ends the hook.</p>
+</li>
+<li>
+<p>It writes its report (<code>&lt;name&gt;_test.txt</code>, first line <code>N pass, M fail</code>) next to the exe, often with offscreen
+renders, and closes the app.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><code>RunTests.bat</code> (repository root) runs <code>FRobot\testscripts\RunTests.ps1</code>. It builds, copies <code>Bin</code> to <code>BinProbe</code> (so it
+works while your own FRobot is open), runs each hook of a suite minimized, and collects the reports into
+<code>TestResults\&lt;date_time&gt;</code> with <code>summary.txt</code> and <code>report.html</code>. The hooks read frozen copies of the samples and cell
+configs (<code>TData\IO\TestInputs</code>); the cells regression reads the user&#8217;s own.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Command</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Runs</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RunTests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the quick suite, then the cells regression</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RunTests quick</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the main hooks (fold cycle, deposit pose, phase glob, headings, gripper choice, FRAME.DG cells, a
+press brake with its bend plan …)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RunTests regrip</code>, <code>press</code>, <code>panel</code>, <code>planning</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the Overturner; the press brake; the panel bender (with an <code>.fx</code>
+opened as a whole solution and the next part during the fold); the planners</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RunTests perf</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">where the planning time goes on the slowest cells (<code>--planprofile</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RunTests full</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">quick, regrip and planning, then the cells regression</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RunTests cells</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">every sample solution and cell config planned again and compared with <code>cells_baseline.txt</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RunTests keptplans</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the hooks' bend plans made with real TRUMPF Flux into <code>TData\BendPlans</code> (in no suite)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RunTests unit</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the <code>FRobot.Test</code> unit tests</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RunTests list</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">every hook and what it checks</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RunTests &lt;hook&gt; [args…]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">one hook</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-NoBuild</code>, <code>-Keep</code>, <code>-Timeout &lt;s&gt;</code>, <code>-Rebaseline</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">options</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The exit code is the number of hooks that failed, timed out or wrote no report. The full guide is
+<code>Docu\testing-guide.md</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_in_the_code">In the code</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">App entry, error handling</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\App.xaml.cs:19</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Window start-up</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\MainWindow.xaml.cs:13</code> (constructor), <code>:52</code> (<code>OnLuxReady</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Startup cell restore</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\MainWindow.xaml.cs:131-142</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Command line</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\MainWindow.xaml.cs:146</code> (<code>ApplyCommandLineArgs</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tool rail</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\MainWindow.xaml.cs:1384</code> (<code>BuildRail</code>), <code>:1417</code> (<code>SyncRail</code>); <code>FRobot\Widgets\Toolbar.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Settings sections</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\MainWindow.xaml.cs:1068</code> (<code>ShowSection</code>), <code>:1082</code> (<code>OpenSection</code>); <code>FRobot\RobotPanel.xaml</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Workflow steps</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\MainWindow.xaml.cs:757</code> (<code>OnWorkflowStep</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Messages</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\MainWindow.xaml.cs:1008</code> (<code>Toast</code>), <code>:1035</code> (<code>NoteMessage</code>), <code>:1043</code> (<code>ShowMessageHistory</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scene constructor, view-model wiring</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.cs:166</code>, <code>:197-216</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open solutions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\MainWindow.Docs.cs:18</code> (<code>SolutionDoc</code>), <code>:40</code> (<code>BeginNewDocument</code>); <code>FRobot\MainWindow.xaml.cs:922</code> (<code>CloseActiveDoc</code>), <code>:929</code> (<code>ShowNextDoc</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Planning thread, planning scenes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\RobotScene.Planning.cs:21</code> (<code>PlanOnWorker</code>); <code>FRobot\RobotScene.PressPlaces.cs:22</code> (<code>PlacesAtOnce</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Test runner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot\testscripts\RunTests.ps1</code>, <code>RunTests.bat</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_from_start_to_the_first_picture">From start to the first picture</a>
+  </li>
+  <li level="1">
+   <a href="#_the_main_window">The main window</a>
+  </li>
+  <li level="1">
+   <a href="#_the_tool_rail">The tool rail</a>
+  </li>
+  <li level="1">
+   <a href="#_the_panels">The panels</a>
+  </li>
+  <li level="2">
+   <a href="#_the_settings_panels_one_window_one_panel_three_sections">The settings panels: one window, one panel, three sections</a>
+  </li>
+  <li level="2">
+   <a href="#_the_floating_windows_opened_from_the_scene">The floating windows opened from the scene</a>
+  </li>
+  <li level="2">
+   <a href="#_robotviewmodel">RobotViewModel</a>
+  </li>
+  <li level="1">
+   <a href="#_the_robotscene">The RobotScene</a>
+  </li>
+  <li level="2">
+   <a href="#_planning_without_blocking_the_window">Planning without blocking the window</a>
+  </li>
+  <li level="1">
+   <a href="#_documents_several_solutions_at_once">Documents: several solutions at once</a>
+  </li>
+  <li level="1">
+   <a href="#_messages">Messages</a>
+  </li>
+  <li level="1">
+   <a href="#files">The most important files</a>
+  </li>
+  <li level="1">
+   <a href="#_files_the_app_reads_and_writes">Files the app reads and writes</a>
+  </li>
+  <li level="1">
+   <a href="#_the_command_line">The command line</a>
+  </li>
+  <li level="1">
+   <a href="#_testing">Testing</a>
+  </li>
+  <li level="1">
+   <a href="#_in_the_code">In the code</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Index.html">Code base</a></span>
+ <span class="next"><a href="FluxApi.html">How to work with the Flux API</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

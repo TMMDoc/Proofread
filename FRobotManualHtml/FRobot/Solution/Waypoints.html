@@ -1,0 +1,1006 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Waypoints</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">Solution</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a class="active" href="Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">Solution</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Waypoints.html">Waypoints</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Waypoints</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="imageblock right">
+<div class="content">
+<img src="img/waypoints.png" alt="Waypoints panel" width="184">
+</div>
+</div>
+<div class="paragraph">
+<p>Each movement of the robot consists of <strong>waypoints</strong>, which the robot passes one after the other.
+FRobot calculates all waypoints when it creates the solution. You can look at each of them and change it.</p>
+</div>
+<div class="paragraph">
+<p>With the <strong>Waypoints</strong> panel you can:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>step through the waypoints of one phase, the robot moving to each;</p>
+</li>
+<li>
+<p>see a waypoint as robot axes, as the grip point or as the wrist point;</p>
+</li>
+<li>
+<p>change a waypoint by typing new values;</p>
+</li>
+<li>
+<p>simulate the move into and out of a waypoint;</p>
+</li>
+<li>
+<p>set a waypoint&#8217;s configuration, interpolation, speed and rounding;</p>
+</li>
+<li>
+<p>copy the axes of one waypoint onto another;</p>
+</li>
+<li>
+<p>insert waypoints of your own, and remove them again;</p>
+</li>
+<li>
+<p>put every waypoint back to the calculated values.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>To open the <strong>Waypoints</strong> panel:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>press <kbd>W</kbd> (not while you type in a field): the panel opens on the waypoint the robot is at;</p>
+</li>
+<li>
+<p>click a stage column in the <a href="BendNavigator.html">bend navigator</a>: the robot moves to where that stage handles the
+part, and the panel opens on that stage&#8217;s waypoints;</p>
+</li>
+<li>
+<p>click the pencil (<strong>Edit</strong>) in the bend navigator&#8217;s tray;</p>
+</li>
+<li>
+<p>click <strong>Waypoints</strong> in the <a href="Pickup.html">Pickup</a> panel, or in the <strong>Centering</strong>, <strong>Deposit</strong>, <strong>Regrip</strong> or <strong>Unloading</strong>
+panel, which open it on their own phase.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The panel opens beside the station of its phase: the pickup pallet for the pickup, the press brake for a bend, and so
+on. Its title names the phase and the waypoint, for example <strong>Waypoints • Pickup · Home</strong> or
+<strong>Waypoints • Bend 1 · InsertPos</strong>. It stays open until you close it with its <strong>✕</strong>.</p>
+</div>
+<div class="paragraph">
+<p>The picture shows the panel on <strong>Home</strong>, the first waypoint of the pickup, in the ESTUN cell: the axes J1 to J6 at
+−45°, −20°, 20°, 0°, −20° and 0°.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_waypoints_panel">Waypoints panel</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Phase</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A slider with one stop per waypoint of the phase. Drag it, and the robot moves to the waypoint it stops
+  at. Under the slider: the waypoint&#8217;s name, for example <strong>Home</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Display</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What the rows below show and edit: <strong>Robot Axes</strong>, <strong>Grip Point</strong> or <strong>Wrist Point</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>J1</strong> … <strong>J6</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">With <strong>Robot Axes</strong>: the robot&#8217;s joint values in degrees.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>X</strong>, <strong>Y</strong>, <strong>Z</strong>, <strong>W</strong>, <strong>P</strong>, <strong>R</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">With <strong>Grip Point</strong>: the pose of the gripper&#8217;s tool point (TCP). With <strong>Wrist Point</strong>: the
+  pose of the robot flange. Positions in mm, angles in degrees, in the robot&#8217;s world frame.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Simulate</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A slider that rests in the middle, at the waypoint. Drag it left to see the move from the previous
+  waypoint; drag it right to see the move to the next one.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Advanced</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Opens the advanced settings (see below). It is closed each time the panel opens.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Prev</strong> / <strong>Next</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Go to the previous or next waypoint. On the phase&#8217;s last waypoint, <strong>Next</strong> goes on to the first
+  waypoint of the next phase; on its first, <strong>Prev</strong> goes back to the last waypoint of the phase before. The panel then
+  shows that phase.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Deposit</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Jump to the waypoint where the part is put down (<strong>DropPartPos</strong>), else to the last waypoint of the phase.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The panel shows one phase at a time, and at a press brake one bend at a time. Both sliders stay within it. To see
+another phase or bend, go on past the phase&#8217;s end with <strong>Next</strong> or <strong>Prev</strong>, or click its column in the bend navigator.
+<strong>Prev</strong> and <strong>Next</strong> stop only at the first and the last waypoint of the cycle. While the robot follows a bend, the
+<strong>Phase</strong> slider stops only at the bend&#8217;s end (<strong>BentHold</strong>), not at each step of the follow.</p>
+</div>
+<div class="paragraph">
+<p>While a waypoint is selected, FRobot draws its path in the cell: the previous waypoint, this one and the next one,
+and the traced motion between them, yellow for a straight move and white for a joint move. The path goes away when
+you close the panel.</p>
+</div>
+<div class="sect2">
+<h3 id="_advanced">Advanced</h3>
+<div class="imageblock right">
+<div class="content">
+<img src="img/waypoints-advanced.png" alt="The Waypoints panel on PickApproach with Advanced open" width="184">
+</div>
+</div>
+<div class="paragraph">
+<p>Click <strong>Advanced</strong> to open more settings, as in TRUMPF Flux&#8217;s <strong>Waypoints</strong> panel. They act on the waypoint the <strong>Phase</strong> slider
+stands on.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Configuration</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The arm configuration the robot reaches the waypoint in, for example <strong>N U T</strong> (see <strong>Properties of
+  waypoints</strong> below). The configurations the pose can be reached in are offered; the others are greyed out. Pick one,
+  and the waypoint is solved again in it, at the same pose. Not available while <strong>Interpolate</strong> is <strong>Linear</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Copy Axes</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Copy the six joint values of this waypoint. The toast says, for example, <strong>Axes of 'Home' copied</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Paste Axes</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Put the copied joint values onto this waypoint. Without a copy, the toast says <strong>No axes copied yet</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Interpolate</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How the robot moves into the waypoint: <strong>Linear</strong> or <strong>Axis</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Speed</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How fast the robot moves into the waypoint: <strong>Max.</strong>, <strong>Fast</strong>, <strong>Medium</strong>, <strong>Reduced</strong> or <strong>Slow</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Rounding</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How closely the robot passes the waypoint: <strong>Max.</strong>, <strong>Large</strong>, <strong>Medium</strong>, <strong>Reduced</strong>, <strong>Fine</strong> or <strong>Exact</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Insert</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add a waypoint of your own after this one (see <strong>Insert and remove waypoints</strong> below).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Remove</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remove this waypoint, if you inserted it. Greyed out on a calculated waypoint.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Reset All</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Put every waypoint back to the calculated values, and take out the ones you inserted. The toast says
+  <strong>All waypoints reset to the calculated values</strong>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_properties_of_waypoints">Properties of waypoints</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each waypoint has a motion type, a speed, a rounding and a robot configuration. They are saved with the solution.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Motion type</caption>
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><strong>Interpolate</strong></th>
+<th class="tableblock halign-left valign-top">In the program</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Axis</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>J</strong> (joint)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot moves all joints at once, as fast as possible, whatever path the tool takes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Linear</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>L</strong> (linear)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The tool point moves along a straight line.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>FRobot plans the short moves at a station (down to the part, lift, retract) as linear moves, and the swings
+between stations as joint moves.
+The bend navigator&#8217;s <strong>Robot</strong> row counts them: <strong>LIN</strong> for linear and <strong>PTP</strong> for joint moves. A change of <strong>Interpolate</strong>
+changes the path drawn around the waypoint.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. Speed</caption>
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><strong>Speed</strong></th>
+<th class="tableblock halign-left valign-top">Share</th>
+<th class="tableblock halign-left valign-top">In the FANUC program</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Max.</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100 %</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The line&#8217;s own speed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Fast</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75 %</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A speed register of its own, <strong>R[21]</strong> (joint move) or <strong>R[25]</strong> (linear move).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Medium</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50 %</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>R[22]</strong> or <strong>R[26]</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Reduced</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30 %</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>R[23]</strong> or <strong>R[27]</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Slow</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20 %</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>R[24]</strong> or <strong>R[28]</strong>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The speed slows the move into the waypoint, in the simulation and in the cycle time. In the FANUC program it is a
+share of the speed the program runs at (<strong>SPD_J</strong> or <strong>SPD_L</strong>), so the speed set on the controller still governs it (see
+<a href="../NcCode/GenerateNC.html">Generate NC code</a>).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 3. Rounding</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><strong>Rounding</strong></th>
+<th class="tableblock halign-left valign-top">In the FANUC program</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Max.</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The line&#8217;s own termination.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Large</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CNT70</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Medium</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CNT40</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Reduced</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CNT20</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Fine</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CNT10</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Exact</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>FINE</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>With <strong>Max.</strong> the robot rounds the corner at the waypoint as much as it can. From <strong>Large</strong> to <strong>Fine</strong> it passes ever
+closer to the waypoint. With <strong>Exact</strong> it stops exactly there.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Rounding is not simulated. The simulation always passes exactly through every waypoint. Be careful during the
+first run of the part at the robot.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<div class="title">The levels of the calculated waypoints</div>
+<p>FRobot gives its waypoints the speed and rounding TRUMPF Flux gives the same steps: slow and exact where the gripper
+touches, grips, lets go of or puts down the part, <strong>Max.</strong> everywhere else.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Waypoint</th>
+<th class="tableblock halign-left valign-top">Speed</th>
+<th class="tableblock halign-left valign-top">Rounding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PickContact</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fine</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PickLift</strong> (off the stack)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Slow</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CenDropApproach</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Max.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fine</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CenDropPos</strong>, <strong>CenPartContact</strong> (the centering table)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Slow</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exact</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>RegripApproach</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Max.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exact</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>RegripPlace</strong>, <strong>RegripPick</strong> (the Overturner)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Slow</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exact</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>DropApproach</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reduced</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>DropPartPos</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Slow</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exact</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>InsertPos</strong> (where the press brake pinches the part)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Slow</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exact</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Bending</strong>, <strong>BentHold</strong> (following the bend)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>BentOpen</strong>, <strong>PressOpen</strong> (the press opening)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Max.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Medium</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Every other waypoint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Max.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Max.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A solution saved before these levels keeps <strong>Max.</strong> everywhere until it is planned again.</p>
+</div>
+<div class="paragraph">
+<div class="title">Configuration</div>
+<p>The configuration is the robot&#8217;s posture. Most poses of the tool can be reached in several postures, so the
+configuration says which one. It has three letters, as on a FANUC controller; FRobot uses them for the ESTUN
+robot too:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Letter</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>N</strong> / <strong>F</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No flip / Flip</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The wrist is not flipped, or flipped.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>U</strong> / <strong>D</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Up / Down</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The elbow is above or below the line from the shoulder to the wrist.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>T</strong> / <strong>B</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front (top) / Back</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The arm works in front of the robot, or reaches back over it.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The list offers the eight combinations: <strong>N U T</strong>, <strong>F U T</strong>, <strong>N U B</strong>, <strong>F U B</strong>, <strong>N D T</strong>, <strong>F D T</strong>, <strong>N D B</strong>, <strong>F D B</strong>.
+The written program carries the configuration of each waypoint (see <a href="../NcCode/RbcFormat.html">RBC format</a>).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modify_waypoints">Modify waypoints</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open the <strong>Waypoints</strong> panel on the phase you want to change.</p>
+</li>
+<li>
+<p>Drag <strong>Phase</strong>, or use <strong>Prev</strong> and <strong>Next</strong>, until you are on the waypoint.</p>
+</li>
+<li>
+<p>Choose the <strong>Display</strong>: <strong>Robot Axes</strong> to set the joints, <strong>Grip Point</strong> to move the tool, <strong>Wrist Point</strong> to move the
+flange.</p>
+</li>
+<li>
+<p>Type a new value in a field. The field is tinted until you apply it: press <kbd>Enter</kbd> to apply it, <kbd>Esc</kbd> to
+throw it away. <kbd>Tab</kbd> goes to the next field.</p>
+<div class="paragraph">
+<p>The arrows beside a field, and the mouse wheel over it, apply a step at once: 10 mm for <strong>X</strong>, <strong>Y</strong> and <strong>Z</strong>, 1° for the
+angles and the joints. Hold <kbd>Shift</kbd> for a fifth of the step.</p>
+</div>
+<div class="paragraph">
+<p>FRobot changes the waypoint, solves the robot pose, moves the robot there and draws the new path.</p>
+</div>
+</li>
+<li>
+<p>Check the bend navigator. A moment after the edit, it checks the stages again and colours them.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>What an edit changes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Only this waypoint.</strong> The rest of the cycle is not planned again.</p>
+</li>
+<li>
+<p><strong>Home</strong> is the first and the last waypoint: changing one changes both.</p>
+</li>
+<li>
+<p><strong>A pose the robot cannot reach</strong> leaves the joints as they were. The bend navigator reports it as out of reach.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+To give two waypoints the same pose, select the first one, open <strong>Advanced</strong>, click <strong>Copy Axes</strong>, go to the second
+one and click <strong>Paste Axes</strong>.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>To undo all your changes, open <strong>Advanced</strong> and click <strong>Reset All</strong>. <strong>Reset All</strong> still works after you save the solution
+and open it again.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+In a panel bender&#8217;s cell with <strong>Next part during the fold</strong> on, an edit switches it off first: the program you
+edit holds one part per cycle. The next part&#8217;s own moves cannot be edited. The message history says so.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_insert_and_remove_waypoints">Insert and remove waypoints</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Insert</strong> adds a waypoint after the one the panel stands on. It is a copy of that waypoint: the same pose,
+<strong>Interpolate</strong>, <strong>Speed</strong> and <strong>Rounding</strong>, without a gripper command. Move it where you want it by changing its values,
+as above.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Its name</strong> is that of the calculated waypoint before it, with a number: <strong>PickApproach+1</strong>, <strong>PickApproach+2</strong> … The
+toast says, for example, <strong>PickApproach+1 inserted</strong>.</p>
+</li>
+<li>
+<p><strong>Where it cannot go:</strong> next to a step where the gripper closes or opens, or where the machine works the part. The
+toast then says <strong>No waypoint can be inserted after …: the gripper or the machine works the part there</strong>.</p>
+</li>
+<li>
+<p><strong>How many:</strong> at most 20 in a stage. After that the toast says <strong>Cannot add any more waypoints</strong>.</p>
+</li>
+<li>
+<p><strong>The first Insert</strong> after FRobot starts shows the warning <strong>Check Waypoints</strong> over the main window: <em>Adding or
+editing waypoints can cause collisions that may not be detected and displayed in the phase glob. Please visually
+check the simulation carefully before processing the part on the machine.</em> Click <strong>OK</strong>.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/check-waypoints.png" alt="The Check Waypoints card" width="488">
+</div>
+<div class="title">Figure 1. The warning before the first Insert</div>
+</div>
+<div class="paragraph">
+<p><strong>Remove</strong> takes out the inserted waypoint the panel stands on. The panel goes to the waypoint before it, and the other
+waypoints inserted there are numbered again. On a calculated waypoint, <strong>Remove</strong> is greyed out.</p>
+</div>
+<div class="paragraph">
+<p>Waypoints are inserted and removed in one cycle: with the continuous run on, the toast says <strong>Waypoints are inserted
+and removed in one cycle: switch the continuous run off first</strong>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_examples_edit_insert_and_reset">Examples: edit, insert and reset</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These examples use the ESTUN cell&#8217;s planned solution <em>6bendboxEstunCell.fr</em> (in <em>Samples\SampleParts\fr</em>). Open it,
+then open the <strong>Waypoints</strong> panel on the pickup: press <kbd>W</kbd>, or click <strong>Edit</strong> in the phase tray, with the play position
+in the <strong>P</strong> phase.</p>
+</div>
+<div class="sect2">
+<h3 id="_raise_a_waypoint_pickapproach_100_mm_higher">Raise a waypoint: PickApproach 100 mm higher</h3>
+<div class="imageblock right">
+<div class="content">
+<img src="img/waypoints-edited.png" alt="The Waypoints panel on PickApproach after the edit" width="184">
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Drag <strong>Phase</strong> to <strong>PickApproach</strong>, the point above the stack where the gripper comes down from.</p>
+</li>
+<li>
+<p>Choose the <strong>Display</strong> <strong>Grip Point</strong>.</p>
+</li>
+<li>
+<p>In <strong>Z</strong>, add 100 to the value and press <kbd>Enter</kbd>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The robot moves to the new pose, and the path around it is drawn again. The panel shows the joints solved for the new
+pose (here with the <strong>Display</strong> back on <strong>Robot Axes</strong>). The calculated waypoints before and after it stay where they
+were: only this waypoint changed.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/waypoint-edited.png" alt="The ESTUN cell with PickApproach raised 100 mm" width="900">
+</div>
+<div class="title">Figure 2. PickApproach raised 100 mm: the robot above the stack, the path to it and on to PickHeight drawn</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_insert_a_waypoint_a_point_after_pickretract">Insert a waypoint: a point after PickRetract</h3>
+<div class="imageblock right">
+<div class="content">
+<img src="img/waypoints-inserted.png" alt="The Waypoints panel on the inserted point PickRetract+1" width="184">
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Drag <strong>Phase</strong> to <strong>PickRetract</strong>, the point the robot draws the part back to from the stack.</p>
+</li>
+<li>
+<p>Open <strong>Advanced</strong> and click <strong>Insert</strong>. The first time, the <strong>Check Waypoints</strong> warning comes up: click <strong>OK</strong>.</p>
+</li>
+<li>
+<p>The panel now stands on the new point, <strong>PickRetract+1</strong>: a copy of PickRetract, its <strong>Remove</strong> button no longer greyed.</p>
+</li>
+<li>
+<p>Move it: choose the <strong>Display</strong> <strong>Grip Point</strong>, add 150 to <strong>Z</strong> and press <kbd>Enter</kbd>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The robot now goes from PickRetract up to the new point, then on to the swing to the centering table. The cycle has
+one waypoint more (305 instead of 304), and the new point is saved with the solution.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/waypoint-inserted.png" alt="The ESTUN cell with the inserted point PickRetract+1" width="900">
+</div>
+<div class="title">Figure 3. PickRetract+1 inserted after PickRetract and raised 150 mm, the path through it drawn</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_reset_all_waypoints">Reset all waypoints</h3>
+<div class="imageblock right">
+<div class="content">
+<img src="img/waypoints-reset.png" alt="The Waypoints panel after Reset All" width="184">
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open <strong>Advanced</strong> and click <strong>Reset All</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Every waypoint is back at its calculated values, and the points you inserted are gone: <strong>PickApproach</strong> is back at its
+height and <strong>PickRetract+1</strong> is taken out. The toast says <strong>All waypoints reset to the calculated values</strong>, and the panel
+keeps its place in the cycle.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/waypoint-reset.png" alt="The ESTUN cell after Reset All" width="900">
+</div>
+<div class="title">Figure 4. After Reset All: the cycle as planned</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_edits_and_a_new_plan">Edits and a new plan</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The cycle is planned again by <strong>Recompute</strong>, by a change in the <strong>Pickup</strong> panel or another station&#8217;s panel, by
+<strong>Next heading</strong>, by a new thickness, and when a solution is planned again as it opens. As in TRUMPF Flux, FRobot keeps
+your edits on the new plan:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>an edited waypoint stays where you put it, in its configuration, with your <strong>Interpolate</strong>, <strong>Speed</strong> and <strong>Rounding</strong>;</p>
+</li>
+<li>
+<p>a waypoint you inserted comes back after the same waypoint, as far from it as before.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Check the waypoints around an edited one: the new plan may reach it from elsewhere.</p>
+</div>
+<div class="paragraph">
+<p>Edits are let go in four cases:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The grip changed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All of them: another robot, gripper or part, a new thickness, or the gripper moved or turned on
+  the part, by you or by the planner.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A stage was set up anew</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">That stage&#8217;s edits: its station moved, the part placed, turned or stacked there anew, or
+  the machine&#8217;s bend plan changed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The waypoint is gone</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An edit whose waypoint the new plan no longer has as before.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The edit now strikes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An edit whose moves now strike something, where the new plan&#8217;s own moves there are clear.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Home</strong> is one pose wherever it stands: its copies are kept or let go together.</p>
+</div>
+<div class="paragraph">
+<p>The message history (<strong>View</strong> ▸ <strong>Show Message History</strong>) says how many edits were kept, and which were let go and why,
+for example <strong>… — your 3 waypoint edit(s) kept.</strong></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_simulate_waypoints">Simulate waypoints</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <strong>Simulate</strong> slider rests in the middle. That is the waypoint you are on.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Drag it to the left: the robot moves back towards the previous waypoint.</p>
+</li>
+<li>
+<p>Drag it to the right: the robot moves on towards the next waypoint.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>On the first waypoint of a phase, left shows the move that comes in from the phase before. On the last waypoint,
+right shows the move into the next phase.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Phase</strong> slider and the path in the cell do not change while you simulate.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_waypoints_panel">Waypoints panel</a>
+  </li>
+  <li level="2">
+   <a href="#_advanced">Advanced</a>
+  </li>
+  <li level="1">
+   <a href="#_properties_of_waypoints">Properties of waypoints</a>
+  </li>
+  <li level="1">
+   <a href="#_modify_waypoints">Modify waypoints</a>
+  </li>
+  <li level="1">
+   <a href="#_insert_and_remove_waypoints">Insert and remove waypoints</a>
+  </li>
+  <li level="1">
+   <a href="#_examples_edit_insert_and_reset">Examples: edit, insert and reset</a>
+  </li>
+  <li level="2">
+   <a href="#_raise_a_waypoint_pickapproach_100_mm_higher">Raise a waypoint: PickApproach 100 mm higher</a>
+  </li>
+  <li level="2">
+   <a href="#_insert_a_waypoint_a_point_after_pickretract">Insert a waypoint: a point after PickRetract</a>
+  </li>
+  <li level="2">
+   <a href="#_reset_all_waypoints">Reset all waypoints</a>
+  </li>
+  <li level="1">
+   <a href="#_edits_and_a_new_plan">Edits and a new plan</a>
+  </li>
+  <li level="1">
+   <a href="#_simulate_waypoints">Simulate waypoints</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Recompute.html">Recompute</a></span>
+ <span class="next"><a href="Pickup.html">Pickup</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

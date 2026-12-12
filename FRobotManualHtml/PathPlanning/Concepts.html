@@ -1,0 +1,819 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Concepts</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Path Planning</a>
+   <ul>
+    <li><button class="tree blank"></button><a class="active" href="Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Path Planning</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Concepts.html">Concepts</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Concepts</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This page explains the words the path-planning pages use. Read it once; the planner pages build on it.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_j_and_l_moves_movj_and_movl">J and L moves (MOVJ and MOVL)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Every waypoint stores how the robot moves <strong>into</strong> it.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>L</strong> (linear, MOVL)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The TCP (the gripper&#8217;s working point) moves on a <strong>straight line</strong>, the tool turning about one
+axis along it. Used near the part: approach, contact, lift, retract. The path must be exact there.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>J</strong> (joint, MOVJ)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Each <strong>joint angle</strong> moves evenly from its start value to its end value. The TCP then moves on a
+curve. Used for free-space moves: Home and the swings between stations. It is faster and never passes a singularity.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Three rules follow from this:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>The arm&#8217;s configuration may change only on a J move.</strong> A configuration change on an L move would spin J4 and J6
+and bend the straight line.</p>
+</li>
+<li>
+<p><strong>The waypoint a swing lands on is reached by a J move</strong>, because the swing was planned and checked as a joint move all
+the way.</p>
+</li>
+<li>
+<p><strong>An L move must be one the robot can follow.</strong> The phase glob walks every straight move as the controller runs it:
+the TCP on the line, the arm solved step by step, each step the solution nearest the last. It reports an error when
+J5 passes through 0° on the way, when J4 swings more than 90° with the wrist within 15° of its singularity, when an
+axis snaps more than 20° between two steps, or when the line leaves the arm&#8217;s reach. The glob then says <em>the wrist
+flips on the straight move</em> (J4–J6), <em>the arm jumps on the straight move</em> (J1–J3) or <em>out of reach on the way</em>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_waypoint_names">Waypoint names</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Most names follow TRUMPF Flux&#8217;s step names. The prefix tells in which frame the waypoint is measured: <strong>Pick</strong> = the pickup
+frame, <strong>Cen</strong> = the centering table frame, <strong>Drop</strong> = the deposit (drop-off) frame. Machine phases use <strong>Load</strong>, <strong>Unload</strong>
+and <strong>Regrip</strong>; the bends at a press brake use <strong>Insert</strong>, <strong>Bent</strong> and <strong>Extract</strong>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it is</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Home</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot&#8217;s rest pose (set with <strong>Set Home</strong> or the cell file). Every cycle starts and ends here.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PickApproach</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Above the stack, on the pallet frame&#8217;s perpendicular: placed by the standoff search, at least
+50 mm above the part.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PickHeight</strong> (Height)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30 mm above the part.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PickContact</strong> (Contact)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On the part. The gripper grips (vacuum on).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PickLift</strong> (PartLift)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Straight up 30 mm with the part, slowly off the stack.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PickRetract</strong> (Retract)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fully away from the station, so the part can turn for the swing without hitting it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Transition</strong> / <strong>TransitionSafe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The swing between two frames. Its many vias are hidden; the list shows one
+<code>TransitionSafe</code> waypoint.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CenDropApproach</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Above the centering table, where the swing lands (at least 150 mm; placed by the standoff
+search).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CenDropPos</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part put down; the gripper lets go and the part slides into the table&#8217;s corner.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CenDropRetract</strong>, <strong>CenPickApproach</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The empty gripper backs off and comes back for the centred part.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>CenPartContact</strong>, <strong>CenPartLift</strong>, <strong>CenRetract</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part gripped again, lifted, taken away.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>DropApproach</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Above the deposit, where the swing lands.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>DropPartPos</strong>, <strong>DropRetract</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Down onto the deposit, let go, back off.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Each planned waypoint also gets a <strong>Speed</strong> and a <strong>Rounding</strong>, as TRUMPF Flux&#8217;s strategies set them for its step. The steps
+that touch the part are slower and stop exactly where the part is gripped or let go: PickContact at Medium speed;
+PickLift, CenDropPos, CenPartContact and DropPartPos Slow; CenDropPos, CenPartContact and DropPartPos stop Exact. Every
+other waypoint runs at Max speed with Max rounding. You change them in the <strong>Advanced</strong> part of the Waypoints window.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/Seq1.png" alt="The ESTUN ER50B-2700 at Home" width="PickApproach" height="PickContact">
+</div>
+<div class="title">Figure 1. The waypoints of a cycle, from Home to CenDropPos: the ESTUN ER50B-2700 in <code>6bendboxEstunCell.fr</code></div>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/Seq2.png" alt="The ESTUN ER50B-2700 at CenPartContact" width="CenPartLift" height="CenRetract">
+</div>
+<div class="title">Figure 2. … and from CenPartContact to DropRetract, seen from above: the re-pick at the centering table, then the part put down on the deposit</div>
+</div>
+<div class="sect2">
+<h3 id="_at_a_press_brake">At a press brake</h3>
+<div class="paragraph">
+<p>Each bend is a stage of its own. The robot follows the bend by default; <strong>Robot follows the bend</strong> under <strong>Bend plan</strong> in
+the press brake&#8217;s <strong>Frames</strong> panel switches that off.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it is</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>InsertFront</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The front of station, where the swing lands: the part already turned to its insert pose, 300 mm
+further out of the mouth than InsertApproach (nearer where the robot needs it).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>InsertApproach</strong>, <strong>InsertSlide</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">In front of the tools at the insert height, then slid in over the die. Where
+the straight way strikes, the part comes in beside the tools first (<strong>InsertSide</strong>) and slides along the die.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>InsertPos</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part on the die, against the gauges. The press pinches it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Bending</strong> … <strong>BentHold</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot follows the flange as the press bends it, one waypoint for every 5° of the
+flange&#8217;s turn; at BentHold the bend is done.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>BentOpen</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The press opens, the part still held.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>BentRelease</strong>, <strong>BentPick</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Instead of BentOpen, a regrip: the part let go and gripped again, from below while the
+press still holds it, or from above once it has opened (<strong>PressOpen</strong>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>BentLift</strong>, <strong>Extract</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lifted off the die, then pulled out towards the operator: level, lifted less or sloping
+down, or beside the tools (<strong>ExtractSide</strong>) where the straight way strikes.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>See <a href="PressBrakePlanning.html">At a press brake</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_phases_and_the_phase_glob">Phases and the phase glob</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The cycle is cut into <strong>phases</strong>, each a stage of the phase strip (the phase glob) with a letter:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>P</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pickup</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>C</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Centering</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>L</strong>, <strong>U</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Loading and Unloading a machine (panel bender)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>R</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Regrip at the Overturner</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>B1</strong> … <strong>Bn</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The bends at a press brake</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>D</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deposit</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Each stage is grey when it is fine, yellow on a warning and red on an error:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Warning</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A move within 10 mm of a cell element or of the floor; a joint within 3° of its limit; the J4 and J6
+axes within 5° of lining up (the wrist singularity, J5 near 0°); a swing that turns J4 or J6 more than half round where
+it need not.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Error</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A collision (with a cell element, the floor, the pickup stack, a part lying in a machine, or the robot
+itself); a pose out of reach or past a joint limit; the arm reconfiguring or the wrist flipping on a straight move.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Click a stage to open its waypoints; the <strong>Advanced</strong> part of the waypoints window shows the waypoint&#8217;s
+<strong>Configuration</strong>, <strong>Interpolate</strong> (<strong>Linear</strong> or <strong>Axis</strong>), <strong>Speed</strong> and <strong>Rounding</strong>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/phaseglob.png" alt="The phase strip and the Waypoints window of phase P" width="420">
+</div>
+</div>
+<div class="paragraph">
+<p>See also <a href="../FRobot/Solution/Waypoints.html">Waypoints</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_arms_configuration">The arm&#8217;s configuration</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>One TCP pose can often be reached in up to eight arm postures. The <strong>configuration</strong> names the posture, in FANUC&#8217;s
+notation: three letters for the joint placement and three turn numbers. FRobot uses this notation for every robot,
+the ESTUN ER50B-2700 too.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>F</strong> / <strong>N</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wrist FLIP or NOFLIP (the sign of J5&#8217;s bend)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>U</strong> / <strong>D</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Elbow UP or DOWN (the elbow above or below the line shoulder &#8594; wrist)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>T</strong> / <strong>B</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arm FRONT or BACK (the wrist centre in front of the J1 axis, or reaching back over the shoulder)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">turn numbers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whole turns of J1, J4 and J6: <code>0</code> while the angle is between −180° and +180°, <code>1</code> from 180° to
+539° …</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Example: <code>F U T, 0, 0, 0</code>. FRobot works this out from the arm&#8217;s geometry, so it works for any robot.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/Config1.png" alt="FANUC&#8217;s notation" width="from FANUC's manual: the configuration's joint placement and turn numbers" height="620">
+</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/Config2.png" alt="FANUC&#8217;s notation" width="from FANUC's manual: FLIP/NOFLIP" height="UP/DOWN">
+</div>
+</div>
+<div class="paragraph">
+<p>The two pictures are taken from FANUC&#8217;s manual; the letters mean the same on the ESTUN in FRobot.</p>
+</div>
+<div class="paragraph">
+<p><strong>In the planner:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Each phase&#8217;s configuration is fixed by its key contact (PickContact, CenPartContact, DropPartPos), solved in cycle
+order, each seeded by the phase before, so each change of configuration is the smallest joint travel. All straight
+moves of the phase use it. A change happens only during a swing.</p>
+</li>
+<li>
+<p>Of the configurations nearest the seed, one in which the gripper or the carried part strikes the robot itself is
+passed over where another reaches the whole phase clear. Often the next one is the elbow-down one.</p>
+</li>
+<li>
+<p>Only postures the arm can really get into count: one with the forearm folded through the upper arm is left out.</p>
+</li>
+<li>
+<p>The end of a straight move is solved from its start, so J4 and J6 take the turn nearest to where the move starts.</p>
+</li>
+<li>
+<p>In a panel bender&#8217;s cycle, the wrist&#8217;s turns from the Unloading to the Deposit are chosen together, so the wrist
+turns least over the whole chain.</p>
+</li>
+<li>
+<p>At a press brake, each run (an insert with its follow, a pick with its way out) keeps the configuration of the run
+before where it can: one configuration between bends.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="collisions">What the planner keeps clear of</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Every pose and every move is checked with the part in hand:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cell elements</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot&#8217;s links from J2 outward, the gripper and the carried part keep a safe distance from every
+element the robot does not work in: 40 mm where there is room, relaxed to 25 mm and then 10 mm where a swing cannot be
+cleared. The 10 mm zone round the element&#8217;s outline is never entered. The stations (pickup, centering table, deposit)
+keep their exact shape, as the robot works in them, and the element the robot stands on gets no zone.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The floor</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A half-space 1 mm under the cell&#8217;s lowest point: the robot&#8217;s foot or the lowest cell element, whichever
+lies lower. It is found by itself, with no setting, and found again when the robot or an element changes. The carried
+part, the gripper and the arm from J2 outward may not reach into it, and keep the elements' safe distance from it. Over
+and beside a low station (its surface within 40 mm of the floor), where the part is put down and picked up, the floor
+keeps no distance.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The pickup stack</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The sheets left on the pickup are one obstacle for the planner, the phase glob, playback and the
+live colours. The sheet just picked may touch the stack as it is lifted off, never cut into it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>A part lying somewhere</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part on the Overturner&#8217;s cups (one obstacle with the station), a folded part on a panel
+bender&#8217;s table, the part in a press brake, the parts already put on the deposit grid.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The machine</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A panel bender and a press brake as each stands at that waypoint: its moving parts, its tools and its
+gauges.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The robot itself</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The gripper and the carried part against the arm, and the arm&#8217;s links against each other.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A collision with any of these is an error in the phase glob, for example <em>carried part↔floor</em>. Coming within 10 mm of
+an element or of the floor is a warning, for example <em>carried part within 10 mm of the floor (safe distance)</em>. Coming
+closer than the preferred 40 mm is not a warning. Playback shows real collisions only: what strikes turns red.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="votes">The votes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Two votes decide how the part is held.</p>
+</div>
+<div class="paragraph">
+<p><strong>The grip-turn vote (line 43 of the spec).</strong> A gripper that holds the part the same way at 0° and 180° (or every 90°
+for a square one) is turned the way that needs the fewest twists: the joint travel from Home to the pickup contact and
+on to the next stage, J4 and J6 counted in full, the other axes a tenth. The angle you set is kept unless another turn
+saves more than 10°. An off-centre (eccentric) gripper is turned so that it holds the part away from the arm.</p>
+</div>
+<div class="paragraph">
+<p><strong>The retake vote.</strong> A plan with a waypoint in error (a collision, out of reach, past a joint limit, the arm
+reconfiguring, the wrist flipping on a straight move) or at the wrist singularity is planned again with the part
+turned:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>its other quarter turns on the centering table, nearest first (only where a fault lies past the pickup);</p>
+</li>
+<li>
+<p>then the pickup grip turned by the gripper&#8217;s symmetric turns; at a press brake, its grips turned to their other half
+turn. Where every fault lies in the press brake&#8217;s cycle, only the press brake&#8217;s grips are turned.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>At most 3 more plans are made, and none after 5 minutes. A clean plan wins (the fewest swings by the RRT, then the
+shortest swings). With none clean, a plan that is no worse than the first on every figure and better on its faults is
+kept; else the plan as planned. The message history (<span class="menuseq"><b class="menu">View</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Show Message History</b></span>) says which, and why.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="cost">The cost of a route</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>The rules</strong> take the first clear candidate in their order: no cost decides.</p>
+</li>
+<li>
+<p><strong>The RRT</strong> keeps the cheapest of its attempts: the TCP&#8217;s path length, plus 0.25 mm for each degree the wrist (J4–J6)
+turns.</p>
+</li>
+<li>
+<p><strong>Whole plans</strong> (the centering turns tried, the retakes) are compared by their stages in error first, then by their
+swings made by the RRT, then by the length of their swings: a plan must be more than 100 mm shorter to be better.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_in_the_code">In the code</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The pickup and centering waypoints</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GeneratePickPlaceCycleCore</code>, <code>FRobot/RobotScene.cs:3196</code>-<code>3242</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A swing lands by a J move</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot/RobotScene.cs:4167</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Each step&#8217;s speed and rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sStepLevels</code>, <code>ApplyStepLevels</code>, <code>FRobot/RobotScene.Phases.cs:592</code>, <code>:615</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A press brake&#8217;s bend steps</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PressBendSteps</code>, <code>PressFollowSteps</code>, <code>PressInsert</code>, <code>PressOut</code>, <code>FRobot/RobotScene.PressBrake.cs:446</code>, <code>:475</code>, <code>:511</code>, <code>:545</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The straight-move walk (wrist flip)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WristFlip</code>, <code>LegWalk</code>, <code>FRobot/RobotScene.Phases.cs:317</code>, <code>:350</code>; limits <code>:334</code>, <code>:342</code>-<code>343</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A waypoint&#8217;s warnings (limit 3°, wrist 5°)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WaypointStatus</code>, <code>FRobot/RobotScene.Phases.cs:297</code>; <code>:474</code>-<code>475</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A swing turning the wrist half round</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SwingWristTurn</code>, <code>FRobot/RobotScene.Phases.cs:407</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The configuration string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WaypointConfig</code>, <code>ConfigOf</code>, <code>FRobot/RobotScene.cs:7066</code>, <code>:7070</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One configuration per phase, clear of the robot itself</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PhaseConfig</code>, <code>StanceFor</code>, <code>ClearOfItself</code>, <code>FRobot/RobotScene.cs:3393</code>, <code>:3436</code>, <code>:3412</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Only reachable postures; the stance of a pose</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ArmReachable</code>, <code>FRobot/RobotScene.cs:638</code>; <code>StanceOf</code>, <code>:9364</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A straight move&#8217;s end solved from its start</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot/RobotScene.cs:3934</code>; <code>NearestTurns</code>, <code>:5370</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The wrist chain of a panel bender&#8217;s cycle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ChooseWristChain</code>, <code>FRobot/RobotScene.WristChain.cs:37</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The collision check</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>HasCollisionCore</code>, <code>FRobot/RobotScene.cs:9536</code>; <code>CollisionWhat</code>, <code>:9415</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The safe distance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KeepOutWhat</code>, <code>FRobot/RobotScene.cs:9748</code>; <code>sZoneMargin</code>, <code>sSafeDistance</code>, <code>sKeepOutLadder</code>, <code>:9603</code>-<code>9606</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The floor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Floor</code>, <code>FloorTop</code>, <code>ReachesBelow</code>, <code>FloorKeepOutWhat</code>, <code>FRobot/RobotScene.Floor.cs:128</code>, <code>:76</code>, <code>:85</code>, <code>:100</code>; <code>sFloorGap</code>, <code>:202</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The pickup stack</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StackObstacle</code>, <code>StackHitWhat</code>, <code>FRobot/RobotScene.PickupStack.cs:39</code>, <code>:71</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Playback&#8217;s collisions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CheckCollisions</code>, <code>PlaybackCollisions</code>, <code>FRobot/RobotScene.cs:1741</code>, <code>:7983</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The grip-turn vote</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VotePickSpin</code>, <code>FRobot/RobotScene.cs:8902</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The retake vote</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RetakeVote</code>, <code>FRobot/RobotScene.GripTurn.cs:663</code>; <code>FaultsInPressCycle</code>, <code>:833</code>; <code>sRetakeBudget</code>, <code>sRetakeMaxPlans</code>, <code>:818</code>-<code>819</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whole plans compared</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PlanGrade.Beats</code>, <code>FRobot/RobotScene.GripTurn.cs:921</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The RRT&#8217;s cost</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RrtCost</code>, <code>FRobot/RobotScene.cs:6282</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_j_and_l_moves_movj_and_movl">J and L moves (MOVJ and MOVL)</a>
+  </li>
+  <li level="1">
+   <a href="#_waypoint_names">Waypoint names</a>
+  </li>
+  <li level="2">
+   <a href="#_at_a_press_brake">At a press brake</a>
+  </li>
+  <li level="1">
+   <a href="#_phases_and_the_phase_glob">Phases and the phase glob</a>
+  </li>
+  <li level="1">
+   <a href="#_the_arms_configuration">The arm&#8217;s configuration</a>
+  </li>
+  <li level="1">
+   <a href="#collisions">What the planner keeps clear of</a>
+  </li>
+  <li level="1">
+   <a href="#votes">The votes</a>
+  </li>
+  <li level="1">
+   <a href="#cost">The cost of a route</a>
+  </li>
+  <li level="1">
+   <a href="#_in_the_code">In the code</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Index.html">Path Planning</a></span>
+ <span class="next"><a href="RulesOnly.html">Rules only</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

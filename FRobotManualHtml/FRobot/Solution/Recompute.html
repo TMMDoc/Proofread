@@ -1,0 +1,389 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Recompute</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">Solution</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a class="active" href="Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">Solution</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Recompute.html">Recompute</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Recompute</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="imageblock right">
+<div class="content">
+<img src="img/recompute.png" alt="Recompute panel" width="301">
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Recompute</strong> plans the robot&#8217;s cycle again. You can select the path-planning strategy it uses.</p>
+</div>
+<div class="paragraph">
+<p>Use it:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>when the bend navigator shows a collision that the plan should get around;</p>
+</li>
+<li>
+<p>after you changed the cell under a solution: a station moved, a cell element added or removed, another gripper or
+TCP;</p>
+</li>
+<li>
+<p>to compare the strategies on the same part.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Open it with <strong>recompute</strong> on the tool rail. The button is there once a solution exists.
+Click the button again, or work somewhere else in FRobot, and the panel closes.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_fields">Fields</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_planner">Planner</h3>
+<div class="paragraph">
+<p>Pick one of the three strategies. Hover over a row to read its tooltip.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Rules only</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The rule-based planner alone, as a fresh FRobot plans. A move the rules cannot clear is kept as
+  it is and reported in the phase glob. See <a href="../../PathPlanning/RulesOnly.html">Rules only</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>RRT fallback</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The rules first. Where they cannot clear a joint move, an RRT search in joint space routes just
+  the blocked legs; moves the rules clear stay as they are. See <a href="../../PathPlanning/RrtFallback.html">RRT fallback</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Rules-guided RRT (faster)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The quick rules lay out each swing, and where it is still blocked the RRT bridges
+  that gap at once, sampling around the rule path. The slow rules run only if that fails.
+  See <a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>When the panel opens, it shows the planner in use now. The picture shows <strong>Rules only</strong>, the planner FRobot starts
+with.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_buttons">Buttons</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cancel</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Close the panel. The planner stays as it was.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Recompute</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set the planner you picked and plan the cycle again.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_by_step">Step by step</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Create a solution first (see <a href="Workflow.html">Workflow</a>).</p>
+</li>
+<li>
+<p>Click <strong>recompute</strong> on the tool rail.</p>
+</li>
+<li>
+<p>Under <strong>Planner</strong>, click the strategy you want.</p>
+</li>
+<li>
+<p>Click <strong>Recompute</strong>.</p>
+<div class="paragraph">
+<p>FRobot plans the cycle again; the card <strong>Creating the solution …</strong> shows while it plans. The toast says, for
+example, <strong>Recomputed with RRT fallback — trajectories updated</strong>.</p>
+</div>
+</li>
+<li>
+<p>Check the result in the <a href="BendNavigator.html">bend navigator</a>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The planner you picked stays in use for the session. Later plans use it too (<strong>Pick &amp; Place Tech</strong>, a change in the
+<strong>Pickup</strong> panel, a cell config loaded, another robot), until you pick another one. It is not saved: when FRobot
+starts, it is back to <strong>Rules only</strong>.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+The same planners are switches in <strong>Help</strong> ▸ <strong>Experimental Features&#8230;&#8203;</strong>: <strong>Sampling fallback for blocked moves
+(RRT)</strong> and <strong>Rules-guided RRT (faster)</strong>. With both off, the planner is <strong>Rules only</strong>. Both places set the same switches.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_recompute_keeps">What Recompute keeps</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The gripper</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Recompute</strong> keeps the mounted gripper. It does not run the automatic gripper choice.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Your waypoint edits</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kept on the new plan where they still fit, as in TRUMPF Flux. The message history says how many
+  were kept, and which were let go and why. See <a href="Waypoints.html">Waypoints</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The bend plan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">With a press brake or a panel bender, it plans with the machine&#8217;s bend plan for the part. A plan
+  that an earlier wait did not get (<kbd>Esc</kbd>, or longer than 5 minutes) is asked of TRUMPF Flux again. A solution that
+  was planned without its machine&#8217;s plan is planned with it (the bend navigator warns: <strong>planned without Flux&#8217;s plan
+  on '…' (…) — Recompute plans it with Flux&#8217;s</strong>).</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Like every plan, <strong>Recompute</strong> may plan again with the part turned when the plan has faults (the retake vote, see
+<a href="Workflow.html">Workflow</a>).</p>
+</div>
+<div class="paragraph">
+<p>See <a href="../../PathPlanning/Index.html">Path planning</a> for how the strategies work.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_fields">Fields</a>
+  </li>
+  <li level="2">
+   <a href="#_planner">Planner</a>
+  </li>
+  <li level="2">
+   <a href="#_buttons">Buttons</a>
+  </li>
+  <li level="1">
+   <a href="#_step_by_step">Step by step</a>
+  </li>
+  <li level="1">
+   <a href="#_what_recompute_keeps">What Recompute keeps</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="BendNavigator.html">Bend navigator</a></span>
+ <span class="next"><a href="Waypoints.html">Waypoints</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

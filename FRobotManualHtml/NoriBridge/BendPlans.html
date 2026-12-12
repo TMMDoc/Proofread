@@ -1,0 +1,667 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Bend plans from Flux</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Nori Bridge</a>
+   <ul>
+    <li><button class="tree blank"></button><a class="active" href="BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Nori Bridge</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="BendPlans.html">Bend plans from Flux</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Bend plans from Flux</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>When a cell bends the part, on a press brake or a panel bender, the robot&#8217;s cycle depends on how the part is bent:
+where it goes into the machine, in which order the bends are made, how it comes back out. TRUMPF Flux knows that. This
+page shows how FRobot uses the <strong>Nori Bridge</strong> to get TRUMPF Flux&#8217;s bend plan without becoming part of TRUMPF Flux. It is
+the first optional package of the Nori Bridge in use: the <strong>Flux bending technology package</strong> (see
+<a href="Index.html">Nori Bridge</a>).</p>
+</div>
+<div class="paragraph">
+<p>The details for each machine:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="PanelBender.html">Panel bender</a> - the plan for a TruBend Center: load, fold, unload (flowchart 1).</p>
+</li>
+<li>
+<p><a href="PressBrake.html">Press brake</a> - the plan for a TruBend B42 press brake, bend by bend (flowchart 2).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The flowcharts as one PDF: <a href="img/FluxBridgeFlows.pdf">download</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+In the code the bridge program still has its first name: <code>FluxBridge.exe</code>, built from <code>Tools\FluxBridge</code>.
+"Flux Bridge" and "Nori Bridge" are the same thing.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_idea_in_plain_words">The idea in plain words</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRobot never links TRUMPF Flux. When a bending machine needs a plan for the part, FRobot starts the bridge, a small
+separate program (<code>FluxBridge.exe</code>), in the background. The bridge loads the installed TRUMPF Flux, has it make the bend
+plan, and writes the plan to a file: a <code>.bendplan.curl</code> with STL meshes beside it. FRobot reads that file and plans
+the robot&#8217;s cycle from it.</p>
+</div>
+<div class="paragraph">
+<p>So TRUMPF Flux and FRobot only share a file. If TRUMPF Flux is not installed, has no licence, or fails, FRobot keeps
+running and says why in the message history (<span class="menuseq"><b class="menu">View</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Show Message History</b></span>).</p>
+</div>
+<div class="paragraph">
+<p>The order is always the same: the part, its 3D model with its sheet (thickness and material), TRUMPF Flux&#8217;s plan for that
+sheet, and only then the robot&#8217;s moves by that plan.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/overview.png" alt="Nori Bridge Flows: what Flux&#8217;s plan gives and what FRobot works out" width="for each machine" height="900">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_the_plan_gives_and_what_frobot_works_out">What the plan gives, and what FRobot works out</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Panel bender (TruBend Center)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Press brake (TruBend B42)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TRUMPF Flux&#8217;s plan gives</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the folds, where the part goes on the table, where the folded part comes back out and its
+shape, the machine&#8217;s own motion, and TRUMPF Flux&#8217;s crash flags</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the bend order, tools and setups, the part on the die and
+bent for each bend with its shape, the gauges and their retraction, the ram&#8217;s steps</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>FRobot works out</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the machine opened for the robot, the way to the table and back, the feed-in from the side,
+the wait clear of the machine, where the folded part is left and the grip on it, the deposit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the place along the
+die, the gripper, every grip, each insert and way out, following the bend, the regrips at the pinch, the turns and
+swings between bends</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A panel bender does all the folding itself: the robot only puts the part down and takes it back. A press brake gives
+no robot motion at all: FRobot builds every robot move around each bend.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_it_works">How it works</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>A plan is wanted.</strong> When a cell or a solution opens, a part is imported or a machine is added, every bending machine
+of the cell without a plan for the part on the pickup gets one by itself, one machine after the other. A solution
+being created settles its own machine&#8217;s plan first, before it plans any move.</p>
+</li>
+<li>
+<p><strong>Is the machine&#8217;s plan for this part?</strong> A plan is for the part when its flat part has the sheet&#8217;s outline, and it was
+made for the sheet&#8217;s thickness and material. If it is, nothing more is done.</p>
+</li>
+<li>
+<p><strong>Did TRUMPF Flux make one before?</strong> Plans are kept under <code>%LOCALAPPDATA%\FRobot\BendPlans</code>, one folder per part file
+content, machine and sheet (thickness, material). The same file in another folder is the same part; another sheet is
+another plan, and a press brake&#8217;s plan asked at another place along the die has a folder of its own. A kept plan is
+opened at once. The three newest plans of a part on a machine are kept; older ones are let go.</p>
+</li>
+<li>
+<p><strong>Run the bridge.</strong> Otherwise FRobot starts <code>Bin\FluxBridge\FluxBridge.exe &lt;part&gt; &lt;machine id&gt; -out &lt;plan&gt;</code> hidden,
+in the background, one run at a time. It passes <code>-thickness</code> and <code>-material</code> (the sheet FRobot shows) and, for a
+press brake, <code>-x</code> when the part is to be bent at another place along the die. The message history says
+<em>Flux is making &lt;part&gt;'s bend plan on &lt;machine&gt; …</em></p>
+</li>
+<li>
+<p><strong>The solution waits.</strong> A solution being made waits for its machine&#8217;s plan, at most 5 minutes. The card on the dimmed
+window says <em>Flux is making the bend plan for &lt;part&gt;, &lt;thickness&gt; mm, on &lt;machine&gt; … — Esc cancels</em>: <kbd>Esc</kbd>
+cancels the wait.</p>
+</li>
+<li>
+<p><strong>The bridge makes the plan</strong> (inside TRUMPF Flux): it finds TRUMPF Flux and its wads, reads the machine kind from
+<code>Machines.wad</code>, installs the machine in the user&#8217;s TRUMPF Flux if it is missing, loads the part, gives it FRobot&#8217;s sheet
+and folds it to 3D if it is flat, then makes the fold or bend technology and reads it out. Panel bender and press
+brake differ here; see their pages.</p>
+</li>
+<li>
+<p><strong>The bridge writes</strong> <code>&lt;part&gt;.&lt;id&gt;.bendplan.curl</code> and the STL meshes, and ends with one of these exit codes:</p>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Done.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>4</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The plan is written, but has TRUMPF Flux&#8217;s errors in it (shown with the plan).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>2</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No TRUMPF Flux on this PC, or no licence. FRobot runs the bridge by itself no more this session.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>3</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Failed. Not run again by itself for this part file and sheet; <b class="button">Make with Flux…</b> tries again.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wrong arguments (a programming error).</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The bridge&#8217;s last output line is always <code>FluxBridge exit &lt;code&gt;</code>.</p>
+</div>
+</li>
+<li>
+<p><strong>FRobot checks and opens the plan.</strong> Exit 0 or 4, the machine still in the cell, the part on the pickup unchanged:
+the plan is opened, checked for the machine&#8217;s kind and id, and embedded in the cell file with its meshes. The cycle
+is planned again with it.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>A panel bender&#8217;s kept plan without the hand-over poses or the machine&#8217;s motion is made again in the background when
+<code>FluxBridge</code> has been built since the plan was written: a newer bridge may read them.</p>
+</div>
+<div class="sect2">
+<h3 id="_a_part_saved_in_trumpf_flux_fx">A part saved in TRUMPF Flux (.fx)</h3>
+<div class="paragraph">
+<p>An <code>.fx</code> opens as a whole solution, in a cell with its machine:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>FRobot has the bridge write the part&#8217;s flat as a GEO (<code>FluxBridge &lt;part.fx&gt; -flat &lt;part.geo&gt;</code>), where its drawing
+lies. The flat is kept under <code>%LOCALAPPDATA%\FRobot\FluxParts</code>, with a file that names the machines the part&#8217;s fold
+tech or bend tech is for. It is read again only when the <code>.fx</code> changes.</p>
+</li>
+<li>
+<p>FRobot looks for the saved cell configs that hold such a machine. With several, it asks which one. With none, the
+part opens as a 2D drawing and a toast says why.</p>
+</li>
+<li>
+<p>The cell config is loaded with the part, at the thickness TRUMPF Flux has for it, and the solution is planned there.</p>
+</li>
+<li>
+<p>The machine&#8217;s plan is made from the <code>.fx</code> itself: a fold tech or bend tech it carries for that machine is used as
+programmed.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>An <code>.fx</code> made from a 3D model only, or one without a drawing, is refused; the bridge says why.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_kept_plans_for_the_test_hooks">Kept plans for the test hooks</h3>
+<div class="paragraph">
+<p>The test hooks never run TRUMPF Flux. They take the plans TRUMPF Flux made once, by <code>RunTests keptplans</code>, from the store
+<code>TData\BendPlans</code> in the repository: each plan zipped under its folder&#8217;s name, or a <code>.failed</code> file that says why
+TRUMPF Flux could not make it. A test hook&#8217;s own plans go into a temporary folder of its run, never into the user&#8217;s.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_without_a_usable_plan">Without a usable plan</h3>
+<div class="paragraph">
+<p>The cycle&#8217;s bending machine must have a usable plan: <strong>no usable TRUMPF Flux plan, no solution</strong>. A box and a toast say why,
+for example that TRUMPF Flux is not installed, that its plan has no load or unload pose, or that the part has no bend lines
+(<em>plan it in a cell without the machine</em>). You can then open a plan by hand or make it again in the <strong>Bend plan</strong> block.</p>
+</div>
+<div class="paragraph">
+<p>A press brake that is <strong>not</strong> the cycle&#8217;s machine (the cell has no Deposit, or also a machine to load) has its bends left
+out: the cycle runs without them, with a warning.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_a_solution_opened_again_the_plan_stamp">A solution opened again: the plan stamp</h3>
+<div class="paragraph">
+<p>A solution records the plans it was planned with: its panel bender&#8217;s and its press brake&#8217;s, each by the plan&#8217;s own
+content, and the turn its press brake&#8217;s grips were voted in. Opening a solution compares that stamp with the plans its
+machines have now:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The same plans</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">It opens as saved.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Another plan</strong> (stale)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">It is played back as it was planned, then planned again as it opens. A toast says why, for
+example <em>planned with another bend plan than its press brake has now</em>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Planned without its machine&#8217;s plan</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">It opens as saved, and its phase strip warns: <em>planned without Flux&#8217;s plan on
+'&lt;machine&gt;' … — Recompute plans it with Flux&#8217;s</em>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>A plan for the part opened only now</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">It is planned again with that plan.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Older panel bender rules</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A solution whose panel bender was loaded under older rules is planned again.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A solution saved before stamps is judged by what it shows: a panel bender&#8217;s part put down more than 0.5 mm or 0.1°
+from where TRUMPF Flux&#8217;s plan puts it, or a press brake&#8217;s bends not as many as its plan&#8217;s, is stale. A test hook&#8217;s run opens
+every solution as saved: it measures it, and only says why it would be planned again.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_bend_plan_block">The Bend plan block</h2>
+<div class="sectionbody">
+<div class="imageblock right">
+<div class="content">
+<img src="img/bend-plan.png" alt="The Frames panel with a TruBend 1060 B42 selected: its Bend plan block" width="with Flux's plan for twoBends.fx" height="240">
+</div>
+</div>
+<div class="paragraph">
+<p>Select the machine in the <strong>Frames</strong> panel: a click on the machine in the cell opens the panel on it. Its <strong>Bend plan</strong>
+block shows the plan in one line: the part, its bends or folds, TRUMPF Flux&#8217;s errors and, in brackets, a press brake&#8217;s tool
+catalog and where the bend or fold tech came from. The block offers:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Open…</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open a <code>.bendplan.curl</code> made before.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Make with Flux…</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Run the bridge by hand on a part file (shown when <code>Bin\FluxBridge</code> is built). It tries again
+whatever failed before for that part.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Show</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A press brake&#8217;s bend preview: <em>Bend k inserted</em> or <em>bent</em>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Robot follows the bend</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A press brake: the robot holds the part while it is bent (on by default).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Remove plan</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Take the plan off the machine. It is not made again by itself for this part. On a solution
+planned with it, it asks first.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>See also <a href="../FRobot/Settings/Frames.html">Frames</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_settings_and_limits">Settings and limits</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 66.6666%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plans kept</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%LOCALAPPDATA%\FRobot\BendPlans</code>; the 3 newest of a part on a machine (<code>sKeptPerPart</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The flat of a part saved in TRUMPF Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%LOCALAPPDATA%\FRobot\FluxParts</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The test hooks' plans</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TData\BendPlans</code> (read only; made by <code>RunTests keptplans</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The bridge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Bin\FluxBridge\FluxBridge.exe</code> (a separate process, one run at a time)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Longest wait of a solution for TRUMPF Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5 minutes (<code>sFluxWaitMax</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exit codes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 done, 4 with errors, 2 no TRUMPF Flux or licence, 3 failed, 1 usage</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_in_the_code">In the code</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plans sought by themselves</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AutoBendPlans</code>, <code>FRobot/RobotScene.BendPlan.cs:453</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One machine&#8217;s plan: kept, opened or made</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EnsureBendPlan</code>, <code>FRobot/RobotScene.BendPlan.cs:121</code>; made again for a newer bridge: <code>RemakeIfDue</code>, <code>:183</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The solution settles and waits for its machine&#8217;s plan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SettleMachinePlans</code>, <code>FRobot/RobotScene.BendPlan.cs:499</code>; <code>WaitForBridge</code>, <code>:760</code>; refused without one: <code>MachinePlanRefusal</code>, <code>:793</code>; <code>RefuseSolution</code>, <code>FRobot/RobotScene.cs:4245</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Run the bridge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MakeBendPlan</code>, <code>FRobot/RobotScene.BendPlan.cs:236</code>; <code>StartBridge</code>, <code>:945</code>; <code>FluxBridgeExe</code>, <code>:206</code>; by hand: <code>MakeBendPlanByHand</code>, <code>:302</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kept plans: folder and key</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BendPlanPaths</code>, <code>KeptBendPlan</code>, <code>PlanKey</code>, <code>FRobot/RobotScene.BendPlan.cs:852</code>, <code>:859</code>, <code>:907</code>; <code>PruneKeptPlans</code>, <code>:892</code>; <code>FRobot/BendPlanKey.cs</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The test hooks' store</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KeptPlanStores</code>, <code>StoredFailure</code>, <code>FRobot/RobotScene.BendPlan.cs:49</code>, <code>:877</code>; <code>MakeKeptPlans</code>, <code>FRobot/testscripts/KeptPlansMaker.cs:19</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Failed runs not repeated</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mFluxFailed</code>, <code>mNoFlux</code>, <code>FRobot/RobotScene.BendPlan.cs:1155</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open a plan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SetBendPlan</code>, <code>FRobot/RobotScene.BendPlan.cs:372</code>; <code>BendPlan.Load</code>, <code>FRobot/BendPlan.cs:29</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The plan file&#8217;s contract (compiled into the bridge too)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>BendPlan</code>, <code>FRobot/BendPlan.cs:26</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A part saved in TRUMPF Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpenFluxPart</code>, <code>FRobot/RobotScene.BendPlan.cs:320</code>; <code>OpenFluxSolution</code>, <code>FRobot/MainWindow.xaml.cs:387</code>; <code>CellConfigsWith</code>, <code>FRobot/CellStore.cs:37</code>; <code>AskFluxCell</code>, <code>FRobot/MainWindow.Cells.cs:208</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The plan stamp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StampNow</code>, <code>FoldStaleWhy</code>, <code>PressStaleWhy</code>, <code>PlannedWithoutWhy</code>, <code>FRobot/RobotScene.PlanStamp.cs:61</code>, <code>:74</code>, <code>:88</code>, <code>:103</code>; judged as a solution opens: <code>OpenSolution</code>, <code>FRobot/CellStore.cs:236</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Bend plan block</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot/RobotPanel.xaml:468</code>; <code>PublishBendPlan</code>, <code>FRobot/RobotScene.BendPlan.cs:1035</code>; <code>RemoveBendPlan</code>, <code>:352</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The bridge: arguments, exit codes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EExit</code>, <code>Main</code>, <code>Run</code>, <code>Tools/FluxBridge/Program.cs:12</code>, <code>:22</code>, <code>:29</code>; <code>Tools/FluxBridge/README.md</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The bridge: the plan made, the flat written</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PlanMaker.Make</code>, <code>Tools/FluxBridge/PlanMaker.cs:21</code>; <code>FlatExport.Write</code>, <code>Tools/FluxBridge/FlatExport.cs:21</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_idea_in_plain_words">The idea in plain words</a>
+  </li>
+  <li level="1">
+   <a href="#_what_the_plan_gives_and_what_frobot_works_out">What the plan gives, and what FRobot works out</a>
+  </li>
+  <li level="1">
+   <a href="#_how_it_works">How it works</a>
+  </li>
+  <li level="2">
+   <a href="#_a_part_saved_in_trumpf_flux_fx">A part saved in TRUMPF Flux (.fx)</a>
+  </li>
+  <li level="2">
+   <a href="#_kept_plans_for_the_test_hooks">Kept plans for the test hooks</a>
+  </li>
+  <li level="2">
+   <a href="#_without_a_usable_plan">Without a usable plan</a>
+  </li>
+  <li level="2">
+   <a href="#_a_solution_opened_again_the_plan_stamp">A solution opened again: the plan stamp</a>
+  </li>
+  <li level="1">
+   <a href="#_the_bend_plan_block">The Bend plan block</a>
+  </li>
+  <li level="1">
+   <a href="#_settings_and_limits">Settings and limits</a>
+  </li>
+  <li level="1">
+   <a href="#_in_the_code">In the code</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Index.html">Nori Bridge</a></span>
+ <span class="next"><a href="PanelBender.html">Panel bender</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

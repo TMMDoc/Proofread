@@ -1,0 +1,593 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Generate NC code</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">NC Code</a>
+     <ul>
+      <li><button class="tree blank"></button><a class="active" href="GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">NC Code</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="GenerateNC.html">Generate NC code</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Generate NC code</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The NC code is the output of FRobot: the robot program that goes to the robot controller.</p>
+</div>
+<div class="paragraph">
+<p>FRobot makes it in two steps:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>It writes the solution as an <strong>.rbc</strong> file into the <strong>Output</strong> folder. The <strong>.rbc</strong> file is FRobot&#8217;s own
+intermediate format: plain text, one waypoint after the other (see <a href="RbcFormat.html">RBC format</a>).</p>
+</li>
+<li>
+<p>It runs the <strong>post-processor</strong>, RobotPost, on that file. RobotPost turns it into FANUC programs (<strong>.LS</strong>) that the
+controller can load. Then FRobot writes each waypoint&#8217;s speed and rounding onto its line in them.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+RobotPost writes programs for a FANUC controller. FRobot runs it whatever robot the cell has: for the ESTUN
+ER50B-2700, too, the programs are FANUC programs.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_generate_the_code">Generate the code</h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="img/nc-confirm.png" alt="Generating NC Code" width="488">
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Create a solution and check it in the <a href="../Solution/BendNavigator.html">bend navigator</a>.</p>
+</li>
+<li>
+<p>Click <strong>nc code</strong> on the tool rail (tooltip <strong>Write the cycle as a .rbc program into the Output folder</strong>).</p>
+</li>
+<li>
+<p>The card <strong>Generating NC Code</strong> asks first:</p>
+<div class="paragraph">
+<p><strong>There are one or more collisions, or other issues with the bend solution (check the Navigator above for details).</strong><br>
+<strong>Do you want to generate code?</strong></p>
+</div>
+</li>
+<li>
+<p>Click <strong>Yes</strong> to write the code, or <strong>No</strong> to go back and check the navigator.</p>
+</li>
+<li>
+<p>The window <strong>Output NC</strong> shows the progress: <strong>Writing NC program… n / m waypoints</strong>.</p>
+</li>
+<li>
+<p>When the file is written, the window says <strong>NC file written:</strong> with its path, then <strong>Running post-processor…</strong>.</p>
+</li>
+<li>
+<p>When the post-processor is done, the window shows <strong>✔ Post-processed →</strong>, where the <strong>.LS</strong> program is, and how many
+lines got their waypoint&#8217;s speed and rounding. It closes by itself a moment later.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+The card asks every time, with the same words, also when the solution has no issues. Always check the bend
+navigator before you click <strong>Yes</strong>: red stages mean collisions or poses the robot cannot reach.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The <strong>Post-process</strong> step of the <a href="../Solution/Workflow.html">Workflow</a> panel does the same, without the card. After it,
+the <strong>Complete</strong> step shows the written file; click it to open the file.</p>
+</div>
+<div class="paragraph">
+<p>Before it writes, FRobot:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>makes a new plan that a change a moment ago asked for (in the <strong>Pickup</strong> panel, for example), so the program holds
+it;</p>
+</li>
+<li>
+<p>switches the continuous run off: the program holds one cycle, one part from pickup to deposit;</p>
+</li>
+<li>
+<p>leaves out the next part&#8217;s moves during the fold, which the simulation shows again after the write;</p>
+</li>
+<li>
+<p>stops a post-processor that is still running from an earlier write.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_where_the_files_go">Where the files go</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>.rbc</strong> file</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <strong>Output</strong> folder of the installation. It is named after the part&#8217;s drawing file, not after a name
+  typed in the bottom bar: the part <em>6bendbox</em> gives <em>Output\6bendbox.rbc</em>. Without a part, it is named after the
+  robot. An older file of the same name is overwritten.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>.LS</strong> programs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Written by RobotPost into a folder next to <strong>RobotPost.exe</strong>, named after the part:
+  <em>6bendbox\A_6bendbox.LS</em> and its sub-programs. A post-processor that writes the <strong>.ls</strong> next to the <strong>.rbc</strong> works too.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_speed_and_rounding_in_the_programs">Speed and rounding in the programs</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each waypoint has a speed and a rounding (see <a href="../Solution/Waypoints.html">Waypoints</a>). The <strong>.rbc</strong> file does not carry
+them. Once RobotPost has run, FRobot writes them onto the <strong>.LS</strong> lines of the waypoints that are not at <strong>Max.</strong> /
+<strong>Max.</strong>: the slow, exact steps where the gripper works the part, and your own settings. Every other line stays as
+RobotPost wrote it.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Speed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A share of the line&#8217;s own speed, held in a register of its own that is set just before the line from
+  <strong>SPD_J</strong> (a joint move) or <strong>SPD_L</strong> (a linear move). So the speed set on the controller still governs the whole
+  program.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rounding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The line&#8217;s termination.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Speed registers</caption>
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3335%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Speed</th>
+<th class="tableblock halign-left valign-top">Share</th>
+<th class="tableblock halign-left valign-top">Joint move</th>
+<th class="tableblock halign-left valign-top">Linear move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Fast</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75 %</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>R[21:SPD_J_FAST]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>R[25:SPD_L_FAST]</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Medium</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50 %</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>R[22:SPD_J_MEDIUM]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>R[26:SPD_L_MEDIUM]</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Reduced</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30 %</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>R[23:SPD_J_REDUCED]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>R[27:SPD_L_REDUCED]</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Slow</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20 %</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>R[24:SPD_J_SLOW]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>R[28:SPD_L_SLOW]</code></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. Terminations</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Rounding</th>
+<th class="tableblock halign-left valign-top">Termination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Exact</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FINE</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Fine</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CNT10</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Reduced</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CNT20</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Medium</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CNT40</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Large</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CNT70</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>For example, a <strong>PickContact</strong> line at <strong>Medium</strong> and <strong>Fine</strong> reads (line numbers left out):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>R[26:SPD_L_MEDIUM]=R[16:SPD_L]*50 ;
+R[26:SPD_L_MEDIUM]=R[26:SPD_L_MEDIUM] DIV 100 ;
+L P[3:PickContact] R[26:SPD_L_MEDIUM]mm/sec CNT10 ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The statements are numbered again, and the program&#8217;s <strong>LINE_COUNT</strong> grows by the lines added.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+Check that the registers <strong>R[21]</strong> to <strong>R[28]</strong> are free on your controller.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_set_up_the_post_processor">Set up the post-processor</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The post-processor is a separate program, <strong>RobotPost.exe</strong>. The installation brings it in its <strong>PostProcessor</strong> folder,
+and that copy is the installation&#8217;s value of <strong>NC-Code post-processor</strong> in <strong>Application Settings</strong>. RobotPost needs the
+.NET 8 runtime.</p>
+</div>
+<div class="paragraph">
+<p>To use another post-processor:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <strong>settings</strong> ▸ <strong>Application Settings</strong> on the tool rail, or <strong>File</strong> ▸ <strong>Tools</strong> ▸ <strong>Post-Processor&#8230;&#8203;</strong>.</p>
+</li>
+<li>
+<p>In <strong>NC-Code post-processor</strong>, type the path, or click <strong>…</strong> beside it and pick the <strong>.exe</strong>.</p>
+</li>
+<li>
+<p>Close the window with its <strong>✕</strong>, or press <kbd>Esc</kbd>. There is no <strong>OK</strong>: the change applies at once and is saved when
+the window closes.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The path is kept for the next start. A right-click on the <strong>•</strong> at the row&#8217;s end, or <strong>Reset&#8230;&#8203;</strong>, puts the installation&#8217;s
+RobotPost back. See <a href="../Settings/ApplicationSettings.html">Application Settings</a>.</p>
+</div>
+<div class="paragraph">
+<p><strong>RBC output format</strong>: choose <strong>New RBC format</strong> to write the new format (see <a href="RbcFormat.html">RBC format</a>). RobotPost
+reads only the original format, <strong>Original .rbc</strong>, so with the new one FRobot writes the <strong>.rbc</strong> file and does not run
+the post-processor. The window then says <strong>✔ NC file written:</strong> and the path, and no program gets the waypoints' speed
+and rounding.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/application-settings-nc.png" alt="Application Settings window" width="584">
+</div>
+<div class="title">Figure 1. Application Settings: the post-processor and the RBC output format</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_messages">Messages</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The window <strong>Output NC</strong> shows them; they go to the message history (<strong>View</strong> ▸ <strong>Show Message History</strong>) too.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>✔ Post-processed →</strong> path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All done. The path is the <strong>.LS</strong> program or its folder. It goes on with
+  <strong>— speed and rounding set on n line(s) of</strong> and the programs, or <strong>— every waypoint at its program&#8217;s own speed and
+  rounding</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>…; left as written, their waypoints not told apart: …</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Waypoints of one name with different speeds or
+  roundings, whose lines could not be paired with them one to one. Those lines stay as RobotPost wrote them.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>✔ Post-processor finished (exit 0).</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Done, but FRobot did not find the <strong>.LS</strong> program.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>✖ Post-processor not found:</strong> path <strong>Set it in Settings ▸ Application Settings.</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The path in
+  <strong>Application Settings</strong> is wrong. The <strong>.rbc</strong> file is written anyway.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>✖ Post-processor exited with code</strong> <em>n</em>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The post-processor failed. Check the <strong>.rbc</strong> file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>✖ Write failed:</strong> reason</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <strong>.rbc</strong> file could not be written, for example because it is open in another program.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>✖ Post-processor restarted — the previous run was stopped.</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">You generated the code again while the previous
+  post-processor was still running. FRobot stops the old run and starts again.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>✔ NC file written:</strong> path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The new RBC format: the file is written, the post-processor is not run.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The program holds one cycle: one part from pickup to deposit. A continuous run in the simulation is not
+written.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_generate_the_code">Generate the code</a>
+  </li>
+  <li level="1">
+   <a href="#_where_the_files_go">Where the files go</a>
+  </li>
+  <li level="1">
+   <a href="#_speed_and_rounding_in_the_programs">Speed and rounding in the programs</a>
+  </li>
+  <li level="1">
+   <a href="#_set_up_the_post_processor">Set up the post-processor</a>
+  </li>
+  <li level="1">
+   <a href="#_messages">Messages</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Index.html">NC Code</a></span>
+ <span class="next"><a href="RbcFormat.html">RBC format</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

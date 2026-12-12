@@ -1,0 +1,533 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>At a press brake</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">Path Planning</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a class="active" href="PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Path Planning</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="PressBrakePlanning.html">At a press brake</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>At a press brake</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>At a press brake the robot holds the part through every bend. It puts the part on the die, follows the flange up as the
+press bends it, takes the part out and turns it for the next bend. TRUMPF Flux&#8217;s bend plan says what each bend needs: the
+bend order, the tools, the part on the die and bent, the gauges and the ram&#8217;s steps. It gives no robot motion:
+FRobot plans every robot move round it. This page shows the rules the planner adds at a press brake. The cycle
+itself, bend by bend, is on <a href="../NoriBridge/PressBrake.html">Press brake</a>.</p>
+</div>
+<div class="paragraph">
+<p>The example is the ESTUN cell: the ESTUN ER50B-2700 at a TruBend 1100 (4-axes, Comfort) B42, with a pickup pallet, a
+centering table and a deposit. In the sample <code>6bendboxsolutionwithouterror.fr</code> it bends a six-bend box; as saved, its
+phase strip reads P, C, B1 … B6, D, all clean.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/insert-pos.png" alt="The part on the die at InsertPos" width="held by the ESTUN's gripper" height="900">
+</div>
+<div class="title">Figure 1. The ESTUN&#8217;s gripper at InsertPos: the part on the die against the back gauge, the TruBend 1100 B42 seen from the operator&#8217;s side</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_it_works">How it works</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Where along the die (line 137 of the spec).</strong> Right in front of the robot, its arm would fold over the machine into
+singularities and tight corners. So where a bend of TRUMPF Flux&#8217;s plan lies nearer than 500 mm to the robot&#8217;s line along
+the die, FRobot judges places at least 500 mm to the robot&#8217;s left and to its right, a whole cycle each, and asks
+TRUMPF Flux (through the Nori Bridge) for the plan at the best one. A plan off the line is judged where it is, and kept
+there when it has no motion error. The message history (<span class="menuseq"><b class="menu">View</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Show Message History</b></span>) says where the part is
+bent.</p>
+</li>
+<li>
+<p><strong>Each place is scored (line 138).</strong> In this order: the bends without a grip; the poses the robot misses, or reaches
+only striking something; the runs in which the part or the gripper strikes the robot itself in every arm
+configuration; the runs not made in one arm configuration, or whose straight moves jump; the swings between bends
+with no room to turn the part; the poses at the wrist singularity or within 3° of a joint limit; the changes of the
+arm&#8217;s configuration between bends; then the way to the press and from it.</p>
+</li>
+<li>
+<p><strong>The best place is climbed to (line 142).</strong> On each side the place moves 100 mm further out at a time while the score
+gets better, at most 5 steps. With no place free of motion errors, each side is scanned along the whole table until
+the tools would hang out of the machine. Judging stops after 2 minutes, the best so far kept. TRUMPF Flux is asked for at
+most 4 places, best first; the first one TRUMPF Flux plans without errors, with the tools where asked, is kept.</p>
+</li>
+<li>
+<p><strong>The places are judged at once.</strong> They are judged in up to 4 planning scenes on worker threads, the next 2 places on
+a side judged ahead. The places judged, their order and their scores are exactly those of judging them one after
+the other; the places judged ahead and not needed are let go.</p>
+</li>
+<li>
+<p><strong>The place is remembered.</strong> The place voted is kept for the part and the cell, so a re-plan goes straight there. Where
+3 or more parts were bent within 300 mm of each other in the cell, a new part&#8217;s plan is asked at their median at
+once. A place voted in an earlier session is scored again first. A plan from the part&#8217;s <code>.fx</code> is never moved: it is
+kept as programmed.</p>
+</li>
+<li>
+<p><strong>The gripper and the grips.</strong> A new solution chooses its gripper with the part: at a press brake, one that fits the
+finished part&#8217;s holding face first. For each bend, the grip is sought on the face down on the die: the cups in front
+of the lower tools at the insert and at the pick before it, every cup on the part, clear as the flange tilts, the
+spots farthest from the tools first. Then a grip at least 50 mm nearer the part&#8217;s centre of mass that the robot
+reaches no worse is taken instead (up to 8 are tried). A grip held through a bend is kept for the next one where it
+fits there. Where, so held, the robot would miss a pose of the next bend, strike something, or reach it clear only in
+another arm configuration, the part is let go after the bend and picked again in a grip of the next bend&#8217;s own, if
+that grip measures better. The grips as found and all of them turned 180° are voted: the fewer poses missed, then
+the fewer twists of J4 and J6. Where no grip fits a bend at all, the spot nearest to fitting is taken all the same,
+and the message history says so.</p>
+</li>
+<li>
+<p><strong>The ways out (line 139).</strong> The part is taken out with the ram at its top: lifted off the die, then pulled straight
+out. Where that strikes the machine, it is lifted less (5 mm at a time) or pulled out sloping down (its end 10, 20,
+30 mm lower), when the robot holding the part passes too. Else it slides along the die beside the tools, left or
+right, until its near edge is 25 mm past them, then comes out. Before another bend, the way out must also leave room
+to turn the part in front of the press (pulled straight out up to 600 mm); without it the part slides further out on
+that side, 100 mm at a time up to 600 mm, before the other side is tried. Of the ways that qualify, one whose pick
+keeps the insert&#8217;s arm configuration comes first. The way in is chosen alike: straight, else beside the tools.</p>
+</li>
+<li>
+<p><strong>A front of station before every insert (line 143).</strong> The swing into a bend ends at InsertFront, the part already in
+its insert pose; the rest of the insert is straight. InsertFront lies 300 mm further out of the mouth than
+InsertApproach, nearer (×0.75 at a time, down to 50 mm) where the robot cannot come straight in from it in the
+insert&#8217;s configuration, the way in strikes, or it does not walk without a jump. Where no length works, it is the
+approach itself.</p>
+</li>
+<li>
+<p><strong>One arm configuration between bends.</strong> Each run (an insert with its follow, a pick with its way out) is seeded from
+the run before, so the arm keeps its configuration where it can. Of the configurations that reach the run, one is
+taken whose straight moves walk without a jump and in which the gripper and the part stay clear of the robot itself.
+A run that would drive J4 or J6 into its limit starts a whole turn the other way.</p>
+</li>
+<li>
+<p><strong>The swings between bends (lines 140, 141).</strong> A swing at the press goes out of the mouth first: the end is taken
+straight out in its pose, then through a point straight out along the machine&#8217;s −Y, level with the swing&#8217;s ends. Its
+line grows ×1.5 on a strike and shrinks ×0.75 to fit the reach. The part turns there, in front of the press, never by
+the tools. Retries grow the line further out, then tilt it; then the safe distance relaxes; the rules-guided RRT comes
+last.</p>
+</li>
+<li>
+<p><strong>The press as an obstacle.</strong> Each waypoint is checked with the press as it then stands (open, pinching, bending, bent
+or opened), with that bend&#8217;s tools and gauges. The part may lie on the die where it is put down and picked up. There
+is no safe-distance zone round the press brake. The press brake&#8217;s own pose checks keep the carried part out of the
+floor too.</p>
+</li>
+<li>
+<p><strong>The retake vote.</strong> One of its tries turns every grip to its other half turn. Where every fault of the plan lies in
+the press brake&#8217;s cycle (from the first front of station on), only that try is made. See
+<a href="Concepts.html#votes">The votes</a>.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_settings_and_limits">Settings and limits</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 40%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Constant</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Off the robot&#8217;s line along the die</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">at least 500 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressOffLine</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Climbing a side</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100 mm a step, at most 5 steps</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressSideStep</code>, <code>sPressSideClimb</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Judging the places</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 minutes at most</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressJudgeBudget</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Places asked of TRUMPF Flux</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4 at most</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressSideTries</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Judged at once</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4 planning scenes, 2 places ahead</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPlaceScenes</code>, <code>sAheadPlaces</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Places remembered</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 parts within 300 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressPriorParts</code>, <code>sPressPriorSpread</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A grip nearer the centre of mass</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50 mm nearer, 8 tried</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sCentreGain</code>, <code>sCentreTries</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Follow waypoints</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">one per 5° of the flange&#8217;s turn, at least 2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sFollowStep</code>, <code>sMinFollow</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lifted less, sloping down</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5 mm steps; 10 mm steps, 30 mm at most</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressLowerStep</code>, <code>sPressDropStep</code>, <code>sPressDropMax</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot checked along a lowered way out</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">every 25 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressRobotStep</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beside the tools</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25 mm past them</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressSideClear</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Slid further out for room to turn</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100 mm steps, 600 mm at most</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressFurtherStep</code>, <code>sPressSlideFurther</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pulled straight out to turn</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">600 mm at most</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressTurnPull</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Front of station</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300 mm, at least 50 mm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressFront</code>, <code>sPressFrontMin</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A swing routed out of the mouth</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the gripper turning more than 10°</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sPressTurnRoute</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wrist singularity in a place&#8217;s score</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J5 within 10° of 0°</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sWristSingular</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_when_it_applies">When it applies</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>The cell has a press brake with a bend plan and a Deposit, and no machine to load.</p>
+</li>
+<li>
+<p>The robot follows the bend unless <strong>Robot follows the bend</strong> is switched off (<strong>Bend plan</strong> in the press brake&#8217;s <strong>Frames</strong>
+panel); then it lets go at the pinch and picks the part again after the bend.</p>
+</li>
+<li>
+<p>Where along the die is judged only for a plan TRUMPF Flux made for FRobot; a part&#8217;s own <code>.fx</code> is kept as programmed.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Measured in the ESTUN cell (<code>--presssidetest</code>, 2026-12-10): the part of <code>issues\4bendB43Estunextractissue.fr</code> is bent
+at +901 mm along the die, in 159 waypoints, with no swing between bends striking the machine and no run striking the
+robot itself. Planning the 8-bend part <code>8bendB43</code> there took 91 s before the places were judged at once, and 53 s
+after.</p>
+</div>
+<div class="paragraph">
+<p>Not solved yet, in the ESTUN cell: after bend 4 of <code>8bendB43</code> the part is picked again from above in the open press,
+and no grip that bend 5&#8217;s face gives lets the robot reach it clear.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_in_the_code">In the code</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where along the die: settled, asked of TRUMPF Flux, remembered</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SettlePressSide</code>, <code>FRobot/RobotScene.BendPlan.cs:572</code>; <code>PressPrior</code>, <code>:697</code>; constants <code>:1164</code>-<code>1165</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The places judged, climbed and scanned</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PressSide</code>, <code>FRobot/RobotScene.PressBrake.cs:1266</code>; <code>JudgePlace</code>, <code>:1392</code>; <code>PressScore</code>, <code>:1756</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The places judged at once</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PlacePool</code>, <code>FRobot/RobotScene.PressPlaces.cs:98</code>; <code>JudgeHere</code>, <code>:65</code>; <code>PlacesAtOnce</code>, <code>:22</code>; constants <code>:209</code>-<code>210</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The gripper by the holding face</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ChooseGripperForPart</code>, <code>PressRanked</code>, <code>FRobot/RobotScene.Gripper.cs:40</code>, <code>:210</code>; <code>HoldingArea.Fits</code>, <code>FRobot/HoldingArea.cs:52</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The cycle set up, kept per solution</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SetUpPressCycle</code>, <code>FRobot/RobotScene.PressBrake.cs:727</code>; <code>SolutionPressCycle</code>, <code>:1621</code>; <code>MountedPressCycle</code>, <code>:1661</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The grips</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PressBrakeCycle.Make</code>, <code>FRobot/PressBrakeCycle.cs:74</code>; <code>FindGrip</code>, <code>:396</code>; <code>MassCentre</code>, <code>:522</code>; <code>HardMiss</code>, <code>:160</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The grips' turn vote</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PressTurnVote</code>, <code>FRobot/RobotScene.PressBrake.cs:776</code>; <code>PressGripFaults</code>, <code>:852</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A bend&#8217;s steps</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PressBendSteps</code>, <code>PressFollowSteps</code>, <code>PressInsert</code>, <code>PressPick</code>, <code>PressOut</code>, <code>FRobot/RobotScene.PressBrake.cs:446</code>, <code>:475</code>, <code>:511</code>, <code>:535</code>, <code>:545</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ways in and out</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PressWays</code>, <code>FRobot/RobotScene.PressBrake.cs:1013</code>; its <code>Way</code>, <code>Lower</code>, <code>Room</code>, <code>Further</code>, <code>Keeps</code>, <code>:1048</code>, <code>:1103</code>, <code>:1129</code>, <code>:1138</code>, <code>:1157</code>; <code>PressTurnRoom</code>, <code>:1461</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The fronts of station</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PlacePressFronts</code>, <code>FRobot/RobotScene.cs:3733</code>; <code>IsPressFront</code>, <code>FRobot/RobotScene.PressBrake.cs:525</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One configuration between bends</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot/RobotScene.cs:3523</code>-<code>3544</code>; <code>RunWalksFrom</code>, <code>FRobot/RobotScene.PressBrake.cs:1554</code>; <code>RunClearOfItself</code>, <code>FRobot/RobotScene.cs:3510</code>; <code>PressRunTurns</code>, <code>:3966</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The swings out of the mouth</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PressSwingVia</code>, <code>PullOut</code>, <code>FRobot/RobotScene.cs:5548</code>, <code>:5698</code>; the standoffs along −Y <code>PressStandoffSpec</code>, <code>:3716</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The press as it stands</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PressNext</code>, <code>FRobot/RobotScene.PressBrake.cs:351</code>; <code>ApplyPress</code>, <code>:252</code>; <code>PressObstacle</code>, <code>:591</code>; <code>PressPoseClear</code>, <code>:925</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The press constants</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot/RobotScene.PressBrake.cs:1804</code>-<code>1839</code>; <code>sFollowStep</code>, <code>sMinFollow</code>, <code>FRobot/PressBrakeCycle.cs:586</code>, <code>:596</code>; <code>sCentreGain</code>, <code>sCentreTries</code>, <code>:591</code>-<code>592</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The retake vote&#8217;s press rule</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FaultsInPressCycle</code>, <code>FRobot/RobotScene.GripTurn.cs:833</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tests</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FRobot/testscripts/PressSideTest.cs</code> (<code>--presssidetest</code>), <code>PressPlaceTest.cs</code> (<code>--pressplacetest</code>), <code>PlacesAtOnceTest.cs</code> (<code>--placesatoncetest</code>), <code>PressBrakeCycleTest.cs</code> (<code>--pressbrakecycletest</code>), <code>RetakeVoteTest.cs</code> (<code>--retakevotetest</code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_how_it_works">How it works</a>
+  </li>
+  <li level="1">
+   <a href="#_settings_and_limits">Settings and limits</a>
+  </li>
+  <li level="1">
+   <a href="#_when_it_applies">When it applies</a>
+  </li>
+  <li level="1">
+   <a href="#_in_the_code">In the code</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="RulesGuidedRrt.html">Rules-guided RRT</a></span>
+ <span class="next"><a href="../NoriBridge/Index.html">Nori Bridge</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

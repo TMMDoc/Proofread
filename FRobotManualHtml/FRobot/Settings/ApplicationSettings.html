@@ -1,0 +1,431 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Application Settings</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">Settings</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a class="active" href="ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">Settings</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="ApplicationSettings.html">Application Settings</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Application Settings</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Application Settings</strong> sets the post-processor and the format of the robot program. The post-processor turns
+FRobot&#8217;s program into the robot&#8217;s own language. The window is built like TRUMPF Flux&#8217;s own <strong>Application Settings</strong>.</p>
+</div>
+<div class="paragraph">
+<p>FRobot writes every cycle first as an <em>.rbc</em> file. The RBC format is an internal intermediate format: it holds the
+waypoints, their moves and their stations, but no robot can run it. The post-processor, <em>RobotPost.exe</em>, reads the
+<em>.rbc</em> and writes a FANUC <em>.LS</em> program. See <a href="../NcCode/RbcFormat.html">RBC format</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+RobotPost writes FANUC programs only. For the ESTUN ER50B-2700, FRobot writes the <em>.rbc</em> and RobotPost a FANUC
+program, but an ESTUN controller needs a program of its own, which is not written yet.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Open it with <span class="menuseq"><b class="menu">settings</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Application Settings</b></span> on the tool rail, or with <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">Tools</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Post-Processor&#8230;&#8203;</b></span>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/application-settings.png" alt="Application Settings window" width="584">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_fields">Fields</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The window has one band, <strong>Code settings</strong>, with two rows. In each row the control comes first, then its label, then a
+mark. Point at a row to read what it does.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>NC-Code post-processor</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The full path of the post-processor program, <em>RobotPost.exe</em>. Type it into the box.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">…</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beside the path: pick the program in the file dialog <strong>Select the post-processor (RobotPost.exe)</strong>. The button
+  is FRobot&#8217;s own; TRUMPF Flux&#8217;s window has none.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>RBC output format</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Original .rbc</strong>: the <em>.rbc</em> is written in the original FRobot format, and the post-processor
+  runs on it. <strong>New RBC format</strong>: the <em>.rbc</em> is written in the new format, and the post-processor is not run.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>↳</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">At the row&#8217;s end: the value is the installation&#8217;s own. Its tooltip says <strong>Inherited from the installation
+  default</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>•</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">At the row&#8217;s end: the value is set here. Its tooltip says <strong>Modified here. Not inherited. Right click to inherit
+  default value.</strong> Right-click the <strong>•</strong> to put the installation&#8217;s value back.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Reset&#8230;&#8203;</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">At the bottom right: puts every setting back to the installation&#8217;s (see <a href="#_reset_the_settings">Reset the settings</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">✕</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The round button at the top right closes the window. <kbd>Esc</kbd>, or a click outside the window, closes it too.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>There is no <b class="button">OK</b> and no <b class="button">Cancel</b>. A change applies at once, and FRobot saves it when the window closes.</p>
+</div>
+<div class="paragraph">
+<p>The settings belong to the installation, not to a cell. They are kept in the application folder (<em>postproc.cfg</em> and
+<em>machine.cfg</em>), so they hold after a restart, and they apply to every robot.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_installations_values">The installation&#8217;s values</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>NC-Code post-processor</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <em>RobotPost.exe</em> that the setup puts in the installation&#8217;s <em>PostProcessor</em> folder.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>RBC output format</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Original .rbc</strong>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+When FRobot finds no <em>RobotPost.exe</em> in the installation&#8217;s <em>PostProcessor</em> folder, the installation&#8217;s value
+is a path from the developers' PC, which does not exist on yours. Set the right path once.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_set_the_post_processor">Set the post-processor</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The setup installs RobotPost in the folder <em>PostProcessor</em> of the installation and sets <strong>NC-Code post-processor</strong> to it,
+unless a post-processor was set before. RobotPost needs the .NET 8 runtime; the setup says so when the PC does not have
+it.</p>
+</div>
+<div class="paragraph">
+<p>To set it by hand, for example to another copy of RobotPost:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Open <span class="menuseq"><b class="menu">settings</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Application Settings</b></span>.</p>
+</li>
+<li>
+<p>Click <b class="button">…</b> beside the path.</p>
+</li>
+<li>
+<p>Go to the post-processor&#8217;s folder, pick <em>RobotPost.exe</em> and click <b class="button">Open</b>. The path shows in the box, and the mark
+at the row&#8217;s end turns to <strong>•</strong>.</p>
+</li>
+<li>
+<p>Leave <strong>RBC output format</strong> at <strong>Original .rbc</strong>: RobotPost reads the original format.</p>
+</li>
+<li>
+<p>Close the window with its ✕. The path is saved.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>To go back to the installation&#8217;s RobotPost, right-click the <strong>•</strong> at the row&#8217;s end.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_reset_the_settings">Reset the settings</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <strong>Reset&#8230;&#8203;</strong> at the bottom right.</p>
+</li>
+<li>
+<p>The card <strong>Reset Application Settings</strong> asks: <em>All application settings will be reset to installation defaults. Are
+you sure you want to proceed?</em></p>
+</li>
+<li>
+<p>Click <b class="button">Yes</b>. Both rows show the installation&#8217;s values again, each marked <strong>↳</strong>. <b class="button">No</b> leaves them as they were.</p>
+</li>
+<li>
+<p>Close the window. The settings are saved.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_happens_on_nc_code">What happens on <strong>nc code</strong></h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>FRobot writes the cycle as <em>Output\&lt;part&gt;.rbc</em> in the application folder, named after the part&#8217;s drawing.</p>
+</li>
+<li>
+<p>It starts the post-processor with that file. A post-processor still running from before is stopped first.</p>
+</li>
+<li>
+<p>The post-processor writes its programs into a folder named after the <em>.rbc</em>, next to the post-processor:
+<code>&lt;post-processor folder&gt;\&lt;part&gt;\A_&lt;part&gt;.LS</code>.</p>
+</li>
+<li>
+<p>FRobot then writes the speed and the rounding of each waypoint whose <strong>Speed</strong> or <strong>Rounding</strong> is not <strong>Max.</strong> into the
+program&#8217;s lines. See <a href="../Solution/Waypoints.html">Waypoints</a>.</p>
+</li>
+<li>
+<p>The <strong>Output NC</strong> window says where the program is. The message history keeps it.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>If the post-processor is not found, the <strong>Output NC</strong> window says <em>Post-processor not found</em>, names the path, and adds
+<em>Set it in Settings ▸ Application Settings.</em> Set the right path here and run <strong>nc code</strong> again.</p>
+</div>
+<div class="paragraph">
+<p>See also <a href="../NcCode/GenerateNC.html">Generate NC code</a>.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_fields">Fields</a>
+  </li>
+  <li level="1">
+   <a href="#_the_installations_values">The installation&#8217;s values</a>
+  </li>
+  <li level="1">
+   <a href="#_set_the_post_processor">Set the post-processor</a>
+  </li>
+  <li level="1">
+   <a href="#_reset_the_settings">Reset the settings</a>
+  </li>
+  <li level="1">
+   <a href="#_what_happens_on_nc_code">What happens on <strong>nc code</strong></a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="DisplayAndJog.html">Display and Jog</a></span>
+ <span class="next"><a href="CellConfiguration.html">Cell Configuration</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

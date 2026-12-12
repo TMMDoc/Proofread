@@ -1,0 +1,1043 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>User Interface</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a class="active" href="UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="UserInterface.html">User Interface</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>User Interface</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRobot has one main window. This page names its parts, lists every menu command that works in this version, and
+explains the tool rail, the bottom bar and where the messages go.</p>
+</div>
+<div class="paragraph">
+<p>The pictures show the ESTUN ER50B-2700 robot and its cell <em>Estuncell</em>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_window">The window</h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="img/start.png" alt="FRobot main window after start" width="720">
+</div>
+<div class="title">Figure 1. The window right after the start</div>
+</div>
+<div class="paragraph">
+<p>The window has five parts:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Menu bar</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">At the top: <strong>File</strong>, <strong>Edit</strong>, <strong>View</strong> and <strong>Help</strong>. Once a solution exists, the phase strip sits in the menu bar too (see <a href="#_the_phase_strip">The phase strip</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Tool rail</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The column of buttons on the left. Its buttons change with what is open (see <a href="#_the_tool_rail">The tool rail</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>3D view</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The large grey area. It shows the 2D part, the 3D part or the whole robot cell.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Bottom bar</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The dark strip at the bottom. It has a block for each open solution, with the part name, the sheet thickness and the robot. The unit (<em>mm</em>) is on the right.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Floating panels</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Panels and windows such as <strong>Frames</strong>, <strong>Gripper</strong> or <strong>Workflow</strong> open over the 3D view. Drag them by their header and close them with their ✕.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="imageblock">
+<div class="content">
+<img src="img/solution.png" alt="FRobot main window with a solution" width="720">
+</div>
+<div class="title">Figure 2. The window with a solution: the ESTUN robot, its cell with the press brake, and the phase strip</div>
+</div>
+<div class="paragraph">
+<p>The solution in the picture is the sample <em>6bendboxEstunCell.fr</em>: a box with six bends, planned in the ESTUN cell.</p>
+</div>
+<div class="sect2">
+<h3 id="_moving_the_view">Moving the view</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Turn</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drag with the left mouse button, starting on empty background. Near a straight view (front, top …) the view snaps to it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pan</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drag with the middle mouse button.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Zoom</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Turn the mouse wheel. The view zooms about the pointer.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Fit everything</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="menuseq"><b class="menu">View</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Zoom Extents</b></span>, or <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>E</kbd></span>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Standard views</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Press <kbd>F4</kbd> to open <span class="menuseq"><b class="menu">View</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Orientation&#8230;&#8203;</b></span>. Then press a number from <kbd>1</kbd> to <kbd>9</kbd>.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>1  Front</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Looks at the cell from the front (along +Y).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>2  Right</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Looks from the right (from +X).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>3  Back</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Looks from the back (from +Y).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>4  Left</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Looks from the left (from −X).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>5  Top</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Looks straight down.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>6  Front-left ISO</strong> to <strong>9  Back-left ISO</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Isometric views from the four corners.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Each standard view also fits the cell into the view, as <strong>Zoom Extents</strong> does.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+In a combo box <kbd>F4</kbd> opens its list instead. Click into the 3D view first.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_clicking_in_the_3d_view">Clicking in the 3D view</h3>
+<div class="paragraph">
+<p>A click selects what is under the pointer and opens the panel that belongs to it. A click on empty space clears the
+selection.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">You click</th>
+<th class="tableblock halign-left valign-top">What opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The part stack on the pickup pallet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot goes to the pickup and the <strong>Pickup</strong> panel opens. While the robot is at the centering table, the <strong>Centering</strong> panel opens instead.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The folded part on the deposit or the Overturner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">While the cycle is there: the <strong>Deposit</strong> or the <strong>Regrip</strong> panel.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The folded part on a panel bender</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">While the cycle unloads it: the <strong>Unloading</strong> panel.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The gripper</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <strong>Gripper</strong> panel. See <a href="Settings/GripperAndTcp.html">Gripper and TCP</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A cell element (a pallet, a table, a machine …)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The element is selected and the <strong>Frames</strong> panel opens beside it. See <a href="Settings/Frames.html">Frames</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The small sphere at the TCP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <strong>TCP Offset</strong> dialog. See <a href="Settings/GripperAndTcp.html">Gripper and TCP</a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_menus">Menus</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Only the commands that work in this version are listed.</p>
+</div>
+<div class="sect2">
+<h3 id="_file">File</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>New ▸ Create New Cell</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pick a robot and build a new cell. See <a href="Settings/CellConfiguration.html">Cell Configuration</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Open&#8230;&#8203;</strong> (<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>O</kbd></span>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open a solution (<em>.fr</em>), a cell config (<em>.curl</em>) or a part (<em>.dxf</em>, <em>.geo</em>, or a part saved in TRUMPF Flux, <em>.fx</em>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Save</strong> (<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>S</kbd></span>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">With a solution: save it as <em>.fr</em>. Without a solution: save the cell as a cell config (asks for a name).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Save Cell Config</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Save the cell under a name as a cell config (<em>.curl</em>) of the active robot.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Save As&#8230;&#8203;</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Save the solution under a new name. Always asks for the file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Import ▸ Gripper</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Import a gripper: a mesh (<em>.stl</em>, <em>.obj</em>) with its <em>.DAT</em> file. It is added to the gripper catalog and mounted. See <a href="Database/Grippers.html">Grippers</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Import ▸ Cell Component</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Import a cell element from a CAD file (<em>.step</em>, <em>.stp</em>, <em>.stl</em>, <em>.obj</em>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Import ▸ FRAME.DG</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Read the robot&#8217;s calibrated frames. <strong>Create New Cell ▸ From FRAME.DG…</strong> then builds from them.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Close</strong> (<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>W</kbd></span>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Close the solution on screen, as the ✕ of its block in the bottom bar does. Greyed out when no solution is open.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Tools ▸ Grippers&#8230;&#8203;</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open the <strong>Grippers</strong> window, as <span class="menuseq"><b class="menu">database</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Grippers</b></span> on the rail does. See <a href="Database/Grippers.html">Grippers</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Tools ▸ Post-Processor&#8230;&#8203;</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set the post-processor. It opens <strong>Application Settings</strong>, as <span class="menuseq"><b class="menu">settings</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Application Settings</b></span> on the rail does. See <a href="Settings/ApplicationSettings.html">Application Settings</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Exit</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Close FRobot. Unsaved solutions are asked about first.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>1</strong>, <strong>2</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The last two solutions or cell configs opened or saved in this session. Click one to open it again.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_view">View</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Zoom Extents</strong> (<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>E</kbd></span>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fit the whole cell into the 3D view.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Orientation&#8230;&#8203;</strong> (<kbd>F4</kbd>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Turn the view to one of nine standard views (then <kbd>1</kbd> to <kbd>9</kbd>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Next Window</strong> (<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Show the next open solution, as clicking its block in the bottom bar does. <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></span> shows the one before. Greyed out with only one solution open.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Close All Windows</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hide every floating panel. A toast says <em>All windows closed</em>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Show Message History</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This session&#8217;s messages, opened as a text file. See <a href="#_messages">Messages</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>World Frame</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Show or hide the world frame: the red, green and blue axes at the robot. The same switch as <strong>World frame</strong> in the <strong>Display</strong> panel.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TCP Legend</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A small window that shows the colours of the TCP axes: X red, Y green, Z blue.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_help">Help</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>About FRobot</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Version, release date and expiry date. Its <strong>Credits</strong> link lists the third-party components.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Experimental Features&#8230;&#8203;</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Switch features in development on or off (see below).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Documentation&#8230;&#8203;</strong> (<kbd>F1</kbd>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open the FRobot user manual: its HTML pages, installed beside the program. When they are not on this PC, a toast says so.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong>Experimental Features</strong> has five switches:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/experimental.png" alt="Experimental Features window" width="340">
+</div>
+<div class="title">Figure 3. Experimental Features</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Show via-computation geometry</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Draws how the planner builds each swing between two stations: the standoffs from the station frames (magenta lines) and the via points (black).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Show work envelope (min + max reach)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Draws the robot&#8217;s reach around J1: green the most it reaches, red the zone it cannot reach.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Sampling fallback for blocked moves (RRT)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plans a blocked joint move with a sampling search. The same as <strong>RRT fallback</strong> in <a href="Solution/Recompute.html">Recompute</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Rules-guided RRT (faster)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The quick rules lay out each swing, and the sampling search bridges only what is still blocked. The same as <strong>Rules-guided RRT (faster)</strong> in <strong>Recompute</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>FRAME.DG configurator (Create New Cell)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On by default: <strong>From FRAME.DG…</strong> opens the configurator. Off: it reads a hand-written <em>Frame.ini</em>. See <a href="Settings/CellConfiguration.html">Cell Configuration</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>FRobot does not keep these switches: every start begins with only the FRAME.DG configurator switched on.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_keyboard">Keyboard</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><kbd>F1</kbd></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open the user manual (<span class="menuseq"><b class="menu">Help</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Documentation&#8230;&#8203;</b></span>). It works everywhere, also while you type in a field.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><kbd>F4</kbd></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open <span class="menuseq"><b class="menu">View</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Orientation&#8230;&#8203;</b></span>. Then <kbd>1</kbd> to <kbd>9</kbd> picks a view.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="keyseq"><kbd>Ctrl</kbd>+<kbd>O</kbd></span>, <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>S</kbd></span>, <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>W</kbd></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Open&#8230;&#8203;</b></span>, <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Save</b></span>, <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Close</b></span>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="keyseq"><kbd>Ctrl</kbd>+<kbd>E</kbd></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="menuseq"><b class="menu">View</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Zoom Extents</b></span>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="menuseq"><b class="menu">View</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Next Window</b></span>. <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></span>: the solution before.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><kbd>W</kbd></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open the <strong>Waypoints</strong> panel on the current waypoint (once a cycle exists).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><kbd>Esc</kbd></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">While a solution waits for TRUMPF Flux to make the bend plan of a press brake or a panel bender: stop waiting.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="keyseq"><kbd>Alt</kbd>+<kbd>F</kbd></span>, <span class="keyseq"><kbd>Alt</kbd>+<kbd>E</kbd></span>, <span class="keyseq"><kbd>Alt</kbd>+<kbd>V</kbd></span>, <span class="keyseq"><kbd>Alt</kbd>+<kbd>H</kbd></span></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open the <strong>File</strong>, <strong>Edit</strong>, <strong>View</strong> and <strong>Help</strong> menus.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><kbd>Ctrl</kbd> + click</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">On some Workflow steps: the opposite action (for example, discard the solution on <strong>Pick &amp; Place Tech</strong>).</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><kbd>F4</kbd>, <kbd>W</kbd> and the <kbd>Ctrl</kbd> keys do not act while you type in a field: there they are keystrokes.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The <strong>Edit</strong> menu, and <strong>Export</strong> and <strong>Import ▸ Cell Config.</strong> in the <strong>File</strong> menu, do not work in this version.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_tool_rail">The tool rail</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The rail on the left holds the tools. Hover a button to see its tooltip. Click the small arrow at the top
+(<strong>Collapse the tool rail</strong>) to show the icons only.</p>
+</div>
+<div class="paragraph">
+<p>The rail changes with what is open. It always offers what makes sense at that moment.</p>
+</div>
+<table class="tableblock frame-none grid-none stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="img/rail.png" alt="Tool rail before a solution" width="68">
+</div>
+<div class="title">Figure 4. Before a solution</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="img/rail-solution.png" alt="Tool rail with a solution" width="68">
+</div>
+<div class="title">Figure 5. With a solution</div>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<div class="sect2">
+<h3 id="_before_a_solution">Before a solution</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>open</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open a solution, a cell config or a part (the same as <strong>File ▸ Open&#8230;&#8203;</strong>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>measure</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Measure the distance between two points. Appears once a part is open.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>workflow</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Workflow panel: the steps from the 2D part to the NC program. Appears once a part is open, or while a new cell is built.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>add</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add things to a new cell (see below). Appears while a new cell is built.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>jog</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move the robot by hand. Appears while a new cell is built.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>settings</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The settings menu (see below).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>database</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot and gripper databases.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>info</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>About FRobot</strong>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_with_a_solution">With a solution</h3>
+<div class="paragraph">
+<p>Once a pick-and-place solution exists, the rail shows the full tool set:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>open</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open a solution, a cell config or a part.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>measure</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Measure the distance between two picked points.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>settings</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The settings menu.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>database</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The robot and gripper databases.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>add</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add things to the cell.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>recompute</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Choose the planner and plan the cycle again. See <a href="Solution/Recompute.html">Recompute</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>workflow</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Workflow panel. See <a href="Solution/Workflow.html">Workflow</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>nc code</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Write the cycle as an <em>.rbc</em> program into the <em>Output</em> folder. See <a href="NcCode/GenerateNC.html">Generate NC code</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>display</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How each part of the cell is drawn. See <a href="Settings/DisplayAndJog.html">Display and Jog</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>jog</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move the robot by hand: joints and world Cartesian.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The rail button of an open tool is tinted blue. Click it again to close the tool.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_settings_menu">The settings menu</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Application Settings</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The post-processor and the RBC output format. See <a href="Settings/ApplicationSettings.html">Application Settings</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cancel</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Close the menu.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The cell&#8217;s own panels open from the cell: click a cell element for <strong>Frames</strong>, the gripper for <strong>Gripper</strong>, and the small
+sphere at the TCP for <strong>TCP Offset</strong> (see <a href="#_clicking_in_the_3d_view">Clicking in the 3D view</a>). <strong>display</strong> and <strong>jog</strong> are on the rail.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_database_menu">The database menu</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Robots</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A list of every robot, by its folder name, for example <strong>ER50B_2700</strong>. Click one to switch to it. See <a href="Database/Robots.html">Robots</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Grippers</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <strong>Grippers</strong> window: every gripper as a tile, with its priority. Select one and click <b class="button">Assign</b> to mount it. See <a href="Database/Grippers.html">Grippers</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cancel</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Close the menu.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_the_add_menu">The add menu</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Setup from File</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Open a solution, a cell config or a part (the same as <strong>open</strong>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cell Item (Library)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add an item from the cell-item library: a pallet, a centering table, a conveyor, a chute, a regripping station, a base, a double-sheet detector, a gripper station …</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Machine (Library)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add a bending machine from the machine library: a TruBend Center panel bender or a TruBend press brake.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cell Component (File)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add a cell element from a CAD file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>2D Sheet (DXF / GEO)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Import a 2D part (<em>.dxf</em>, <em>.geo</em>, or a part saved in TRUMPF Flux, <em>.fx</em>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cancel</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Close the menu.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The two library commands open a list. Type into the box to filter it, then click a row (or press <kbd>Enter</kbd> for the
+first row). Each cell item shows its kind, its size in mm, its flags and the role it takes (for example
+<em>→ Pickup or Deposit</em>). A toast confirms the item added, for example <em>Added FlexCell Centering Table as Centering</em>, and
+the <strong>Frames</strong> panel opens on it.</p>
+</div>
+<table class="tableblock frame-none grid-none stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="img/add-cell-item.png" alt="Add Cell Item dialog" width="420">
+</div>
+<div class="title">Figure 6. Add Cell Item</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="img/add-machine.png" alt="Add Machine dialog" width="420">
+</div>
+<div class="title">Figure 7. Add Machine</div>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_bottom_bar">The bottom bar</h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="img/bottom-bar.png" alt="Bottom bar with the part name" width="thickness and robot" height="900">
+</div>
+<div class="title">Figure 8. The block of the solution 6bendboxEstunCell: its name, its thickness and its robot</div>
+</div>
+<div class="paragraph">
+<p>The bottom bar shows one block for each open solution. The active block shows up to three fields:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Part name</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shown once a part is open. Click it, type a new name and press <kbd>Enter</kbd>. The next <strong>Save</strong> writes the solution under this name. The robot program keeps the name of the part&#8217;s drawing.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Thickness</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shown once the 3D part exists. Type a value in mm and press <kbd>Enter</kbd>: the part is made again at that thickness, and a solution is planned again. Leaving the box without <kbd>Enter</kbd> keeps the old value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Robot</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shown once a solution exists. Click it to open the robot selector: each robot with its saved cell configs under it. Click a robot to switch to it, or a cell config to load it. See <a href="Database/Robots.html">Robots</a>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist">
+<ul>
+<li>
+<p>Click another block, or press <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>, to switch to that solution. It comes back as you left it.</p>
+</li>
+<li>
+<p>Click the ✕ in a block to close that solution. <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>W</kbd></span> closes the active one.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Opening another part or another solution, or creating a new cell, opens a new block when the current one holds
+something. The one before stays open. A cell config loads into the current block.</p>
+</div>
+<div class="paragraph">
+<p>When you close a solution with changes that are not saved, or close FRobot, the card <strong>Unsaved changes</strong> asks first:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/unsaved.png" alt="Unsaved changes card" width="480">
+</div>
+<div class="title">Figure 9. The card when FRobot closes with a solution not saved</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Save</b> (<b class="button">Save all</b> for several)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Save, then close.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Don&#8217;t save</b> (<b class="button">Exit without saving</b> when FRobot closes)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Close without saving.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Cancel</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stay where you are.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_phase_strip">The phase strip</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Once a solution exists, a row of columns appears in the menu bar: one column per phase of the cycle. In the ESTUN cell
+they are <strong>P</strong> (pickup), <strong>C</strong> (centering), <strong>B1</strong>, <strong>B2</strong> … (one per bend at the press brake) and <strong>D</strong> (deposit). A grey column
+is fine, a yellow one has a warning, a red one an error.</p>
+</div>
+<div class="paragraph">
+<p>Point at the strip to open the tray with <strong>Play</strong>, <strong>Stop</strong>, <strong>Reset</strong>, <strong>Edit</strong>, the cycle scrubber and the speed. Click a
+column to move the robot to that phase and open its waypoints. See <a href="Solution/BendNavigator.html">Bend navigator</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_messages">Messages</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRobot tells you what happened in these ways:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Toasts</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A dark card at the bottom centre of the window, for a few seconds. For example <em>Solution saved: 2Fold.fr</em>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cards and boxes</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Questions and warnings, for example <strong>Generating NC Code</strong> or <strong>No solution</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The phase strip</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The colour of each phase, and what is wrong in it (see above).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>The message history</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What each action did, or why it could not. <span class="menuseq"><b class="menu">View</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Show Message History</b></span> opens it.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>There is no status line. The messages of the cell, for example <em>Cell config 'Estuncell' saved for ER50B_2700</em>, go to the
+message history.</p>
+</div>
+<div class="paragraph">
+<p><span class="menuseq"><b class="menu">View</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Show Message History</b></span> writes this session&#8217;s messages, each with its time, to a text file, and opens it in the
+program your PC opens text files with. Every toast is in it too. The oldest message is at the top. The history starts
+empty each time FRobot starts.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_window">The window</a>
+  </li>
+  <li level="2">
+   <a href="#_moving_the_view">Moving the view</a>
+  </li>
+  <li level="2">
+   <a href="#_clicking_in_the_3d_view">Clicking in the 3D view</a>
+  </li>
+  <li level="1">
+   <a href="#_menus">Menus</a>
+  </li>
+  <li level="2">
+   <a href="#_file">File</a>
+  </li>
+  <li level="2">
+   <a href="#_view">View</a>
+  </li>
+  <li level="2">
+   <a href="#_help">Help</a>
+  </li>
+  <li level="2">
+   <a href="#_keyboard">Keyboard</a>
+  </li>
+  <li level="1">
+   <a href="#_the_tool_rail">The tool rail</a>
+  </li>
+  <li level="2">
+   <a href="#_before_a_solution">Before a solution</a>
+  </li>
+  <li level="2">
+   <a href="#_with_a_solution">With a solution</a>
+  </li>
+  <li level="2">
+   <a href="#_the_settings_menu">The settings menu</a>
+  </li>
+  <li level="2">
+   <a href="#_the_database_menu">The database menu</a>
+  </li>
+  <li level="2">
+   <a href="#_the_add_menu">The add menu</a>
+  </li>
+  <li level="1">
+   <a href="#_the_bottom_bar">The bottom bar</a>
+  </li>
+  <li level="1">
+   <a href="#_the_phase_strip">The phase strip</a>
+  </li>
+  <li level="1">
+   <a href="#_messages">Messages</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="Index.html">FRobot</a></span>
+ <span class="next"><a href="FirstSolution.html">Your First Solution</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

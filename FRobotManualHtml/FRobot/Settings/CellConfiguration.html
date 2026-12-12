@@ -1,0 +1,1002 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../res/bento.css">
+  <link rel="stylesheet" href="../../res/site.css">
+  <link rel="stylesheet" href="../../res/tree.css">
+  <link rel="stylesheet" href="../../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Cell Configuration</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="../Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="../UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree open"></button>
+     <a href="Index.html">Settings</a>
+     <ul>
+      <li><button class="tree blank"></button><a href="GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a class="active" href="CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="../Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="Index.html">Settings</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="CellConfiguration.html">Cell Configuration</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Cell Configuration</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>A <strong>cell config</strong> is a robot cell without a cycle: the robot, its cell elements with their roles and user frames, the
+gripper, Home and the display settings. Each robot keeps its cell configs as <em>.curl</em> files in the folder
+<em>CellConfigs\&lt;robot&gt;</em> of the application, for example <em>CellConfigs\ER50B_2700\Estuncell.curl</em>. A config named
+<em>Default</em> is the one the robot starts with; none ships with FRobot. The cell configs of each robot are listed in
+<a href="../Database/Robots.html">Robots</a>.</p>
+</div>
+<div class="paragraph">
+<p>This page shows how to create a new cell, build it from the robot&#8217;s calibrated frames, check it with a calibration
+program, and save it. The pictures show cells built on the ESTUN ER50B-2700.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview">Overview</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Step</th>
+<th class="tableblock halign-left valign-top">Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1. Pick the robot</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">New</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Create New Cell</b></span></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2. Start empty or from FRAME.DG</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <strong>Create New Cell</strong> card</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3. Add and place the cell elements</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>add</strong> on the rail, the <strong>Frames</strong> panel, or the FRAME.DG configurator</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4. Check the frames on the real robot</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cell workflow</strong> ▸ <strong>Calibration program</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5. Document the cell</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cell workflow</strong> ▸ <strong>Cell report</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6. Save it</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Save Cell Config</b></span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_create_a_new_cell">Create a new cell</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">New</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Create New Cell</b></span>.</p>
+</li>
+<li>
+<p>The card <strong>Create New Cell</strong> lists every robot: <strong>Select the robot for the new cell</strong>. Click one.</p>
+<div class="imageblock">
+<div class="content">
+<img src="img/new-cell.png" alt="Create New Cell: select the robot" width="368">
+</div>
+</div>
+</li>
+<li>
+<p>The second card asks <strong>How should the cell on &lt;robot&gt; start?</strong> Click one of the two rows:</p>
+<div class="imageblock">
+<div class="content">
+<img src="img/new-cell-start.png" alt="Create New Cell: how should the cell start" width="448">
+</div>
+</div>
+</li>
+</ol>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Empty cell</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add the stations, then place them in the <strong>Frames</strong> panel.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>From FRAME.DG…</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The stations and the gripper at the frames calibrated on the robot, chosen in the configurator.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>To change your mind, close the card with its round ✕ or <kbd>Esc</kbd>, or click outside it.</p>
+</div>
+<div class="paragraph">
+<p>The new cell opens in a new block of the bottom bar. The cell you had before stays open in its own block.
+The <strong>Cell workflow</strong> panel opens (see <a href="#_the_cell_workflow">The cell workflow</a>).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_start_with_an_empty_cell">Start with an empty cell</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The robot stands alone. A toast says <em>New cell on ER50B_2700 — use Add to import cell components</em> (with the robot you
+picked). The gripper, its TCP and Home come from the cell you had before. The rail now has <strong>workflow</strong>, <strong>add</strong> and <strong>jog</strong>.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <strong>add</strong> on the rail and choose:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Cell Item (Library)</strong> for a pallet, centering table, chute, conveyor, regripping station, base and more;</p>
+</li>
+<li>
+<p><strong>Machine (Library)</strong> for a TruBend panel bender or press brake;</p>
+</li>
+<li>
+<p><strong>Cell Component (File)</strong> for your own CAD file (<em>.step</em>, <em>.stp</em>, <em>.stl</em>, <em>.obj</em>).</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Repeat for each station. For a library item, a machine or a pallet, the <strong>Frames</strong> panel opens for it.</p>
+</li>
+<li>
+<p>Check each element&#8217;s <strong>Role</strong>. See <a href="CellElements.html">Cell Elements</a>.</p>
+</li>
+<li>
+<p>Type each element&#8217;s user frame and press <kbd>Enter</kbd>. See <a href="Frames.html">Frames</a>.</p>
+</li>
+<li>
+<p>Use <strong>jog</strong> to check that the robot reaches each station.</p>
+</li>
+<li>
+<p>Mount the gripper: <span class="menuseq"><b class="menu">database</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Grippers</b></span>, click its tile, then <b class="button">Assign</b>. See <a href="GripperAndTcp.html">Gripper and TCP</a>.</p>
+</li>
+<li>
+<p>Save the cell: <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Save Cell Config</b></span> (see <a href="#_save_the_cell_config">Save the cell config</a>).</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_build_the_cell_from_frame_dg">Build the cell from FRAME.DG</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_what_is_frame_dg">What is FRAME.DG?</h3>
+<div class="paragraph">
+<p>A FANUC robot keeps its calibrated frames in a file called <em>FRAME.DG</em>, part of a backup of the controller. It holds:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the <strong>user frames</strong>: one per station, each with X, Y, Z, W, P, R and a comment (for example <em>3 · PALLET</em>);</p>
+</li>
+<li>
+<p>the <strong>tool frames</strong>: the TCP of each gripper.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Copy <em>FRAME.DG</em> from the robot controller to your PC. A sample, with its <em>Frame.ini</em>, is in <em>Samples\Frames</em>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+<em>FRAME.DG</em> does not say which robot model wrote it. Pick the model of the real cell&#8217;s robot, so that the frames
+mean what they mean on the robot. The pictures on this page show the sample built on the ER50B_2700.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>FRobot uses these standard user frames:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UF 1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine (any bending machine)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UF 2</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pickup</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UF 3</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Centering table</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UF 4</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deposit</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>UF 5</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Regrip station</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Other frame numbers can still be chosen.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+<span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">Import</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">FRAME.DG</b></span> reads a <em>FRAME.DG</em> and keeps it for the whole session. A toast says what it read,
+for example <em>FRAME.DG of 07-JUL-25 14:26 read: 9 user frames, 10 tool frames</em> for the sample. Every
+<strong>From FRAME.DG…</strong> after that builds from it without asking for the file, and the start card names it.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_steps">Steps</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">New</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Create New Cell</b></span>, pick the robot, and click <strong>From FRAME.DG…</strong>.</p>
+</li>
+<li>
+<p>If no <em>FRAME.DG</em> was imported, pick it in the file dialog <strong>Open the robot&#8217;s FRAME.DG</strong>.</p>
+</li>
+<li>
+<p>The configurator <strong>Cell from FRAME.DG</strong> opens. Fill in one row per station (see below).</p>
+</li>
+<li>
+<p>When the line under the rows reads <strong>Ready to build</strong>, click <b class="button">Build cell</b>.</p>
+</li>
+<li>
+<p>If a machine is not named, the card <strong>Which machine?</strong> asks for it. Click the machine.</p>
+</li>
+<li>
+<p>The cell is built. Check the result (see <a href="#_the_result">The result</a>).</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_configurator">The configurator</h3>
+<div class="imageblock">
+<div class="content">
+<img src="img/frame-configurator.png" alt="Cell from FRAME.DG configurator" width="900">
+</div>
+</div>
+<div class="paragraph">
+<p>The configurator has one row for each station and one for the gripper, in the order of the standard frames:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Machine</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A bending machine from the machine library. Tick <strong>Used</strong> if the cell has one.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pickup</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The pickup station. Always used.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Centering table</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tick <strong>Used</strong> if the cell has one.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Deposit</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The deposit station. Always used. It offers the conveyors, baskets and chutes first, then the pallets.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Regrip station</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tick <strong>Used</strong> if the cell has one.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Robot base</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A base under the robot. Instead of a frame, choose its turn: <strong>turned 0°</strong>, <strong>90°</strong>, <strong>180°</strong> or <strong>270°</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Gripper</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A gripper from the gripper catalog, at a tool frame. Tick <strong>Used</strong> to mount it.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Each row has these columns:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Used</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ticked: the row&#8217;s station is in the cell. <strong>always</strong> for pickup and deposit.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Component</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The component from the library. A file chosen with <strong>Browse…</strong> shows as <em>File: &lt;name&gt;</em>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Browse…</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pick a component file (<em>.step</em>, <em>.stp</em>, <em>.stl</em>, <em>.obj</em>, <em>.mesh</em>). Not for the gripper.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Frame</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The frame of FRAME.DG the station sits at: <em>number · comment</em>. Each station starts at its standard frame, marked <strong>(standard)</strong>, unless a <em>Frame.ini</em> beside the FRAME.DG names another. Hover to see its values.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>On the right, a preview shows the component of the row you work on, with its name and its size in mm. A row that is
+not ticked says <em>Not used in this cell</em>.</p>
+</div>
+<div class="paragraph">
+<p>Below the rows:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Save as Frame.ini beside FRAME.DG</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ticked (the default): your choices are written as <em>Frame.ini</em> next to <em>FRAME.DG</em>. The next time, the configurator starts from it. An old <em>Frame.ini</em> is replaced and its comments are lost; lines it could not read are listed in orange first.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">(what is missing)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>To choose: …</strong> names what is still missing, for example <em>Pickup: choose its user frame</em>. <strong>Ready to build</strong> when nothing is.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Cancel</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Close. No cell is built.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><b class="button">Build cell</b></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Build the cell. Only active when nothing is missing.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_which_machine">Which machine?</h3>
+<div class="imageblock right">
+<div class="content">
+<img src="img/which-machine.png" alt="Which machine? card" width="488">
+</div>
+</div>
+<div class="paragraph">
+<p>A <em>Frame.ini</em> line can name a machine kind without a model, for example <code>PanelBenderMachine = 1</code>.
+Then FRobot asks <strong>Which machine?</strong> and lists the machines of that kind. Click the right one.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_result">The result</h3>
+<div class="paragraph">
+<p>Each element is placed at its frame: a pallet or a cell item 50 mm, 50 mm in from the corner of its top face, a machine
+at its bend line. The gripper is mounted with the TCP of its tool frame, and keeps it whenever it is mounted in this
+cell.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/frame-cell.png" alt="A cell built from FRAME.DG" width="720">
+</div>
+<div class="title">Figure 1. A cell built from the sample FRAME.DG on the ER50B_2700</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If everything was placed and nothing needs a check, a toast says so, for example
+<em>New cell on ER50B_2700 built from FRAME.DG: 4 placed</em>.</p>
+</li>
+<li>
+<p>Otherwise the card <strong>Cell built from FRAME.DG</strong> lists:</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/frame-cell-report.png" alt="Cell built from FRAME.DG card" width="608">
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Placed</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Each element and the frame it was placed at.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Check</strong> (orange)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What to check, for example a tool frame more than 50 mm from the gripper&#8217;s own TCP: most likely another tool&#8217;s frame.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Not used</strong> (red)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Each line that was not used, and why.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Click <b class="button">OK</b> to close the card.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_without_the_configurator_frame_ini_by_hand">Without the configurator: Frame.ini by hand</h3>
+<div class="paragraph">
+<p>When <strong>FRAME.DG configurator (Create New Cell)</strong> is switched off in <span class="menuseq"><b class="menu">Help</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Experimental Features&#8230;&#8203;</b></span>,
+<strong>From FRAME.DG…</strong> reads a hand-written <em>Frame.ini</em> next to <em>FRAME.DG</em>. If there is none, FRobot asks for one.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[User frame]
+PanelBenderMachine                 = 1
+PickupPallet/FlexCell Pallet V2    = 3
+CenteringTable/FlexCell Centering Table V2 = 4
+Deposit/FlexCell Conveyor          = 7
+
+[Tool frame]
+VacuumGripper/ConVac_270x200       = 3</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Each line is <code>Kind/&lt;name&gt; = &lt;frame number&gt;</code>. The number is the frame&#8217;s number in <em>FRAME.DG</em>, counting from 1. A line
+that starts with <code>;</code> is a comment.
+Kinds: <strong>PickupPallet</strong>, <strong>CenteringTable</strong>, <strong>Deposit</strong>, <strong>PanelBenderMachine</strong>, <strong>PressBrake</strong>, <strong>VacuumGripper</strong>,
+<strong>RobotBase</strong> (its number is the turn in degrees), and <strong>Overturner</strong>, <strong>DoubleSheet</strong>, <strong>ToolChanger</strong>, <strong>Other</strong>.
+The name is a library name, or the path of a component file.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_cell_workflow">The cell workflow</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>While you build a new cell, the <strong>workflow</strong> button opens the <strong>Cell workflow</strong>. Its steps lead from the robot to a checked
+cell.</p>
+</div>
+<table class="tableblock frame-none grid-none stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="img/cell-workflow.png" alt="Cell workflow" width="400">
+</div>
+<div class="title">Figure 2. Before the calibration program</div>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="imageblock">
+<div class="content">
+<img src="img/cell-workflow-calibration.png" alt="Cell workflow with the calibration program" width="400">
+</div>
+<div class="title">Figure 3. With the calibration program</div>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Robot</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The cell&#8217;s robot. Click to start a new cell on another robot. This one stays open.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cell components</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How many stations the cell has. Click to add one: the same rows as the <strong>add</strong> menu.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Calibration program</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mount the pointer and move it to each station&#8217;s origin. Ctrl+click puts the gripper back.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Update cell config</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pick the robot&#8217;s FRAME.DG again, check the configurator, and update the stations and the gripper.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Complete</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The calibration program&#8217;s <em>.rbc</em>, once written. Click to open it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Cell report</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Write the cell report (an HTML page) and open it. Once written, a <strong>Complete</strong> link under it opens it again.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A step that is due next glows.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The <strong>Cell workflow</strong> shows only while a new cell is built. Once you open a part, the Workflow shows the steps of
+the solution instead.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_calibration_program">The calibration program</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The calibration program checks the user frames on the real robot. A pointer is moved to the origin of each station&#8217;s
+frame. If the pointer tip touches the origin of the real station, the frame is right.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Make sure the stations are in the cell and placed at their frames.</p>
+</li>
+<li>
+<p>In the <strong>Cell workflow</strong>, click <strong>Calibration program</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>FRobot then:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Mounts the pointer tool. Its tip, 330 mm out from the flange, is the TCP. The cell&#8217;s gripper is kept aside.</p>
+</li>
+<li>
+<p>Plans a path from Home to each station, in the order of the standard frames:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>a swing to 100 mm above the frame&#8217;s origin, the pointer pointing down the frame&#8217;s Z axis
+(200 or 300 mm where 100 mm is not clear);</p>
+</li>
+<li>
+<p>a straight move down to the origin and back up;</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>and finally back to Home.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/calibration.png" alt="The calibration program with the pointer mounted" width="720">
+</div>
+<div class="title">Figure 4. The calibration program with the pointer mounted on the ER50B_2700</div>
+</div>
+<div class="paragraph">
+<p>Each station is a phase of the program (<strong>L</strong> a machine, <strong>P</strong>, <strong>C</strong>, <strong>D</strong>, <strong>R</strong>), so you can play it with the phase strip and
+look at it in the <strong>Waypoints</strong> panel, like a cycle. If a straight move down is not clear, the message history names the
+station.</p>
+</div>
+<div class="paragraph">
+<p>The program is written as <em>Output\&lt;cell&gt;_calibration.rbc</em>. A <strong>Complete</strong> link under the step opens it.
+FRobot also writes the FANUC program <code>A_&lt;cell&gt;_calibration.LS</code> for the controller, in a folder
+<code>&lt;cell&gt;_calibration</code> beside the post-processor. It sets the pointer&#8217;s tool frame, runs at slow speed, and pauses at each
+origin. An ESTUN controller needs a program of its own, which FRobot does not write yet.</p>
+</div>
+<div class="paragraph">
+<p>To end the calibration program, Ctrl+click <strong>Calibration program</strong>. The gripper is put back exactly. Opening a part,
+another cell or another robot, or a change of the tool, also puts it back. A station added, moved, removed or given
+another role makes the program again.</p>
+</div>
+<div class="sect2">
+<h3 id="_update_the_cell_from_frame_dg">Update the cell from FRAME.DG</h3>
+<div class="paragraph">
+<p>After the frames were measured again on the robot:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the <strong>Cell workflow</strong>, click <strong>Update cell config</strong>.</p>
+</li>
+<li>
+<p>Pick the new <em>FRAME.DG</em>.</p>
+</li>
+<li>
+<p>The configurator <strong>Update the cell from FRAME.DG</strong> opens. Its rows start from the cell as it is: each station at its
+standard frame. Check them.</p>
+</li>
+<li>
+<p>Click <b class="button">Update cell</b>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The stations and the gripper chosen are placed again at the new frames. The cell&#8217;s other elements stay.
+What was placed is told as for a new cell, and the calibration program is made again.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_cell_report">The cell report</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Click <strong>Cell report</strong> in the <strong>Cell workflow</strong>. FRobot writes <em>Output\&lt;cell&gt;_cell_report.html</em> and opens it in the
+browser. Print it from the browser to get a PDF.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/cell-report.png" alt="The cell report of Estuncell in the browser: robot" width="stations" height="elements">
+</div>
+<div class="title">Figure 5. The cell report of the ESTUN cell (Estuncell), as the browser shows it: the summary, then the layout drawing</div>
+</div>
+<div class="paragraph">
+<p>The report is a layout drawing on an A3 landscape sheet, drawn as engineering layouts are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the cell seen from the front and from above, in first-angle projection, at one standard scale, turned to the robot
+(the robot&#8217;s +X up the sheet);</p>
+</li>
+<li>
+<p>each frame drawn as axes (X red, Y green, Z blue) with a numbered balloon: its standard user frame, a letter for an
+element without one, 0 for the robot;</p>
+</li>
+<li>
+<p>dimensions from the robot reference 0: X and Y in the top view, Z (heights) in the front view;</p>
+</li>
+<li>
+<p>a title block, and tables with each element&#8217;s frame (X, Y, Z, W, P, R as on the controller), its distance from the
+robot, the tool frame and the robot&#8217;s mount.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Printed on A3 landscape, the sheet is alone on the first page, at its scale, and the tables follow.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_save_the_cell_config">Save the cell config</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Save Cell Config</b></span>. (Without a solution, <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Save</b></span> does the same.)</p>
+</li>
+<li>
+<p>The card <strong>Save Cell Config</strong> asks for the <strong>Name of the cell config for &lt;robot&gt;</strong>.</p>
+</li>
+<li>
+<p>Type the name and click <b class="button">Save</b> (or press <kbd>Enter</kbd>).</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/save-cell-config.png" alt="Save Cell Config card" width="388">
+</div>
+</div>
+<div class="paragraph">
+<p>The cell is saved as <em>CellConfigs\&lt;robot&gt;\&lt;name&gt;.curl</em>. A toast says <em>Cell config saved: &lt;name&gt;.curl</em>.
+Save it as <em>Default</em> to make it the cell the robot starts with.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+The name box starts with the current cell&#8217;s name, and a cell config of that name is replaced without asking.
+Type a new name unless you mean to replace it.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Changes to a cell opened from a cell config, while it has no part, do not count as unsaved: FRobot does not ask about
+them when you close it. Save the cell config yourself before you close it.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_use_a_saved_cell_config">Use a saved cell config</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Robot selector:</strong> click the robot name on the bottom bar (once a solution exists), or the stack icon on
+<strong>Pick &amp; Place Tech</strong> in the Workflow. Under each robot its cell configs are listed, for example <strong>Estuncell</strong>
+under <strong>ER50B_2700</strong>. Click one to load it; a part that is open is planned in it at once.</p>
+</li>
+<li>
+<p><strong>Open:</strong> <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Open&#8230;&#8203;</b></span> and pick the <em>.curl</em> file.</p>
+</li>
+<li>
+<p><strong>Flux parts:</strong> opening an <em>.fx</em> part looks for the cell configs that hold the machine of its technology. If one does,
+the part opens in it. If several do, the card <strong>Which cell?</strong> asks which one: click a cell config to open the part in
+it, or <strong>Only the 2D drawing</strong> to open the flat part without a cell. If none does, the part opens as a 2D drawing, and
+a toast says why.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/which-cell.png" alt="The Which cell? card listing Estuncell (ER50B_2700) and AB09Mock (M710iD_50M)" width="then Only the 2D drawing" height="488">
+</div>
+<div class="title">Figure 6. The <strong>Which cell?</strong> card for a part with bend techs for two press brakes, each in a saved cell</div>
+</div>
+<div class="paragraph">
+<p>A cell config loads into the current block of the bottom bar, and the robot switches to the config&#8217;s robot. Loading one
+over a solution plans its part again in the new cell, so waypoints edited by hand are lost.</p>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_overview">Overview</a>
+  </li>
+  <li level="1">
+   <a href="#_create_a_new_cell">Create a new cell</a>
+  </li>
+  <li level="1">
+   <a href="#_start_with_an_empty_cell">Start with an empty cell</a>
+  </li>
+  <li level="1">
+   <a href="#_build_the_cell_from_frame_dg">Build the cell from FRAME.DG</a>
+  </li>
+  <li level="2">
+   <a href="#_what_is_frame_dg">What is FRAME.DG?</a>
+  </li>
+  <li level="2">
+   <a href="#_steps">Steps</a>
+  </li>
+  <li level="2">
+   <a href="#_the_configurator">The configurator</a>
+  </li>
+  <li level="2">
+   <a href="#_which_machine">Which machine?</a>
+  </li>
+  <li level="2">
+   <a href="#_the_result">The result</a>
+  </li>
+  <li level="2">
+   <a href="#_without_the_configurator_frame_ini_by_hand">Without the configurator: Frame.ini by hand</a>
+  </li>
+  <li level="1">
+   <a href="#_the_cell_workflow">The cell workflow</a>
+  </li>
+  <li level="1">
+   <a href="#_the_calibration_program">The calibration program</a>
+  </li>
+  <li level="2">
+   <a href="#_update_the_cell_from_frame_dg">Update the cell from FRAME.DG</a>
+  </li>
+  <li level="1">
+   <a href="#_the_cell_report">The cell report</a>
+  </li>
+  <li level="1">
+   <a href="#_save_the_cell_config">Save the cell config</a>
+  </li>
+  <li level="1">
+   <a href="#_use_a_saved_cell_config">Use a saved cell config</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="ApplicationSettings.html">Application Settings</a></span>
+ <span class="next"><a href="../Database/Index.html">Database</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../../res/index.js"></script>
+    <script src="../../res/files.js"></script>
+    <script src="../../res/site.js"></script>
+
+    
+</body>
+</html>

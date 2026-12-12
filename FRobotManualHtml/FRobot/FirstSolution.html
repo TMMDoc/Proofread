@@ -1,0 +1,604 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Your First Solution</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree open"></button>
+   <a href="Index.html">FRobot</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a class="active" href="FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../NoriBridge/Index.html">Nori Bridge</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="../NoriBridge/PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">FRobot</a>
+ </div>
+ <div>/</div>
+ <div>
+  <a href="FirstSolution.html">Your First Solution</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Your First Solution</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This tutorial takes you from a sample part to a simulated pick-and-place cycle and its NC program, in the cell of the
+ESTUN ER50B-2700 robot. It takes about ten minutes.</p>
+</div>
+<div class="paragraph">
+<p>The sample part is <em>2Fold.geo</em>, a sheet with two 90° bends, in the folder <em>Samples\SampleParts\2d</em> of the installation.
+The cell is <em>Estuncell</em>: the robot, a pickup pallet, a centering table, a deposit pallet and a TruBend 1100 press brake
+that bends the part.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_1_open_the_cell">Step 1: Open the cell</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Start FRobot. The window is empty; the rail shows <strong>open</strong>, <strong>settings</strong>, <strong>database</strong> and <strong>info</strong>.</p>
+</li>
+<li>
+<p>Choose <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Open&#8230;&#8203;</b></span> (or click <strong>open</strong> on the rail).</p>
+</li>
+<li>
+<p>In the installation folder, go to <em>CellConfigs\ER50B_2700</em>, pick <em>Estuncell.curl</em> and click <b class="button">Open</b>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The robot switches to the ER50B_2700, and its cell appears in the 3D view. The <strong>Workflow</strong> window opens: it shows the
+steps from the part to the program, and you use it throughout.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Do not skip this step. FRobot starts with the cell config named <strong>Default</strong> of the robot used last, and none
+ships with FRobot: the cell is empty until you open one. Without a pickup pallet, <strong>Pick &amp; Place Tech</strong> cannot create
+a solution.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_2_open_the_part">Step 2: Open the part</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Open&#8230;&#8203;</b></span> again.</p>
+</li>
+<li>
+<p>Go to <em>Samples\SampleParts\2d</em>, pick <em>2Fold.geo</em> and click <b class="button">Open</b>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The flat part appears, seen from above; the cell is hidden while you look at it. Its two bend lines are drawn green and
+dashed, each with its angle (<em>+90°</em>). The bottom bar shows the part name, <em>2Fold</em>, and the rail now has <strong>measure</strong> and
+<strong>workflow</strong>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/first-2d-part.png" alt="The sample part 2Fold as a 2D drawing" width="720">
+</div>
+<div class="title">Figure 1. The sample part 2Fold as a 2D drawing</div>
+</div>
+<div class="paragraph">
+<p>The Workflow window shows the part under <strong>2D Part</strong>. If the window is not open, click <strong>workflow</strong> on the rail.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/workflow-2d.png" alt="Workflow window with a 2D part" width="400">
+</div>
+<div class="title">Figure 2. The Workflow window with the 2D part</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_3_measure_the_part_optional">Step 3: Measure the part (optional)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>You can check a size before you go on.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <strong>measure</strong> on the rail. The <strong>Measure</strong> window opens and the button turns blue.</p>
+</li>
+<li>
+<p>Move the pointer over the part. The point under it is marked in the view.</p>
+</li>
+<li>
+<p>Click a first point. It shows under <strong>Point 1</strong>.</p>
+</li>
+<li>
+<p>Click a second point. It shows under <strong>Point 2</strong>, and the distance under <strong>Distance</strong>.</p>
+</li>
+<li>
+<p>Click two more points to measure again.</p>
+</li>
+<li>
+<p>Close the <strong>Measure</strong> window with its ✕ when you are done. The tool switches off.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/measure.png" alt="Measure window" width="260">
+</div>
+</div>
+<div class="paragraph">
+<p>Each point shows its X, Y and Z in mm and the name of the object it lies on.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_4_make_the_3d_part">Step 4: Make the 3D part</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the Workflow, click the <strong>3D Model</strong> step.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The flat part is turned into a 3D sheet. It takes the thickness from the file (else 1 mm) and a stack of 5 sheets. A
+part with bend lines is shown folded, as the press brake will bend it. The bottom bar now shows the thickness, <em>1 mm</em>.
+You can type another thickness there and press <kbd>Enter</kbd>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/first-3d-model.png" alt="The sample part as a 3D model" width="720">
+</div>
+<div class="title">Figure 3. The sample part as a 3D model</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_5_create_the_solution">Step 5: Create the solution</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>In the Workflow, click the <strong>Pick &amp; Place Tech</strong> step. It glows blue.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>FRobot now does four things:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>It chooses a gripper that fits the part, and names it in a toast. For a part bent at the press brake it takes a
+gripper that fits the finished part&#8217;s holding face first. See <a href="Database/Grippers.html">Grippers</a>.</p>
+</li>
+<li>
+<p>It gets the press brake&#8217;s bend plan for the part from TRUMPF Flux: the order of the bends, the punch and the die, and where
+the back gauges stand. A plan TRUMPF Flux made before for this part, at its thickness and material, on this machine,
+opens at once. Otherwise TRUMPF Flux makes it, in a few seconds: the card at the bottom left then says
+<em>Flux is making the bend plan for 2Fold.geo …</em>, and <kbd>Esc</kbd> stops the wait.</p>
+</li>
+<li>
+<p>It plans the robot&#8217;s moves through the cell. The window dims, and the card <strong>Creating the solution …</strong> shows at the
+bottom left.</p>
+</li>
+<li>
+<p>It shows the solution: the cell, the robot with its gripper, the part on the pickup pallet and the path.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/busy.png" alt="Creating the solution card" width="338">
+</div>
+<div class="title">Figure 4. The card while the solution is created</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+Without TRUMPF Flux on this PC there is no solution for a part bent at the press brake: a box <strong>No solution</strong> says
+why. Open a sample solution planned on the ER50B_2700 instead, with <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Open&#8230;&#8203;</b></span> in <em>Samples\SampleParts\fr</em>:
+<em>6bendboxEstunCell.fr</em> (a box with six bends, in this cell: the pictures below show it), or <em>2FoldESTUN.fr</em> (this
+part, in an earlier version of the cell). A saved solution holds its part and its bend plan, so it opens without
+TRUMPF Flux.
+</td>
+</tr>
+</table>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/first-solution.png" alt="The solution: cell" width="robot and part" height="720">
+</div>
+<div class="title">Figure 5. A solution in the ESTUN cell: the sample 6bendboxEstunCell.fr, a box with six bends</div>
+</div>
+<div class="paragraph">
+<p>After the solution:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The rail shows the full tool set: <strong>add</strong>, <strong>recompute</strong>, <strong>nc code</strong>, <strong>display</strong> and <strong>jog</strong> are new.</p>
+</li>
+<li>
+<p>The bottom bar shows the robot, <em>ER50B_2700</em>. Click it to choose another robot or cell config.</p>
+</li>
+<li>
+<p>The phase strip appears in the menu bar, with one column per phase: <strong>P</strong> (pickup), <strong>C</strong> (centering), <strong>B1</strong> and <strong>B2</strong> (the
+two bends at the press brake) and <strong>D</strong> (deposit). The six-bend box in the picture has <strong>B1</strong> to <strong>B6</strong>.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+Ctrl+click on <strong>Pick &amp; Place Tech</strong> discards the solution and keeps the 3D part.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_6_play_the_cycle">Step 6: Play the cycle</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Point at the phase strip in the menu bar. The tray drops out under it.</p>
+</li>
+<li>
+<p>Click the play button (▷). The robot runs the cycle once: it picks the part, puts it on the centering table and picks
+it again, bends it at the press brake bend by bend, and puts it on the deposit.</p>
+</li>
+<li>
+<p>Drag the speed slider on the right of the tray for 1×, 4× or 8×.</p>
+</li>
+<li>
+<p>Click the stop button (□) to pause, or the reset button (↻) to go back to the first waypoint.</p>
+</li>
+<li>
+<p>Click the double arrow on the right (<strong>Expand matrix</strong>) to show the matrix under the strip.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/first-phase-tray.png" alt="The phase strip and its tray" width="448">
+</div>
+<div class="title">Figure 6. The phase strip and its tray, with the matrix: the six-bend box</div>
+</div>
+<div class="paragraph">
+<p>The matrix has a row for the <strong>Robot</strong>, the <strong>Gripper</strong> and the <strong>Part</strong>, and a column per phase. A tick means all is clear.
+A yellow or red cell has a problem: click it to read what. Click a column of the strip to move the robot to that phase
+and open its waypoints. All controls are explained in <a href="Solution/BendNavigator.html">Bend navigator</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_7_write_the_nc_code">Step 7: Write the NC code</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Click <strong>nc code</strong> on the rail.</p>
+</li>
+<li>
+<p>The card <strong>Generating NC Code</strong> asks <strong>Do you want to generate code?</strong> Click <b class="button">Yes</b>.</p>
+</li>
+<li>
+<p>The window <strong>Output NC</strong> shows the progress, waypoint by waypoint, and closes by itself.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The card always says there are collisions or other issues, even for a clean cycle. Check the phase strip
+instead: when every column is grey, the cycle is clean.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>FRobot writes the program as <em>&lt;part&gt;.rbc</em> into the <em>Output</em> folder of the installation, here <em>2Fold.rbc</em>. Then it
+runs the post-processor, which turns the <em>.rbc</em> into a FANUC <em>.LS</em> program. Set up the post-processor in
+<a href="Settings/ApplicationSettings.html">Application Settings</a>. Details are in <a href="NcCode/GenerateNC.html">Generate NC code</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+The post-processor writes FANUC programs. An ESTUN controller needs a program of its own, which FRobot does
+not write yet.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The <strong>Post-process</strong> step in the Workflow writes the program too, without asking. A <strong>Complete</strong> link then appears under
+it: click it to open the written file.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_8_save_the_solution">Step 8: Save the solution</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Save</b></span>.</p>
+</li>
+<li>
+<p>The <strong>Save Solution</strong> dialog suggests the part name, <em>2Fold.fr</em>. Pick a folder of your own and click <b class="button">Save</b>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>A toast says <em>Solution saved: 2Fold.fr</em>. The <em>.fr</em> file holds the whole solution: the cell, the part with its bend
+plan, the gripper and the cycle. Open it later with <strong>open</strong>, and it comes back as saved.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+A solution opened from a file is saved back into that file, without asking. To keep a sample as it is, save your
+copy with <span class="menuseq"><b class="menu">File</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Save As&#8230;&#8203;</b></span>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_next">What next</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Change the cell: <a href="Settings/Index.html">Settings</a>.</p>
+</li>
+<li>
+<p>Change how the cycle is planned: <a href="Solution/Recompute.html">Recompute</a>.</p>
+</li>
+<li>
+<p>Look at each phase and its problems: <a href="Solution/BendNavigator.html">Bend navigator</a>.</p>
+</li>
+<li>
+<p>How the press brake&#8217;s bend plan comes from TRUMPF Flux: <a href="../NoriBridge/BendPlans.html">Bend plans from Flux</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_step_1_open_the_cell">Step 1: Open the cell</a>
+  </li>
+  <li level="1">
+   <a href="#_step_2_open_the_part">Step 2: Open the part</a>
+  </li>
+  <li level="1">
+   <a href="#_step_3_measure_the_part_optional">Step 3: Measure the part (optional)</a>
+  </li>
+  <li level="1">
+   <a href="#_step_4_make_the_3d_part">Step 4: Make the 3D part</a>
+  </li>
+  <li level="1">
+   <a href="#_step_5_create_the_solution">Step 5: Create the solution</a>
+  </li>
+  <li level="1">
+   <a href="#_step_6_play_the_cycle">Step 6: Play the cycle</a>
+  </li>
+  <li level="1">
+   <a href="#_step_7_write_the_nc_code">Step 7: Write the NC code</a>
+  </li>
+  <li level="1">
+   <a href="#_step_8_save_the_solution">Step 8: Save the solution</a>
+  </li>
+  <li level="1">
+   <a href="#_what_next">What next</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="UserInterface.html">User Interface</a></span>
+ <span class="next"><a href="Settings/Index.html">Settings</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>

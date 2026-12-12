@@ -1,0 +1,470 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../res/bento.css">
+  <link rel="stylesheet" href="../res/site.css">
+  <link rel="stylesheet" href="../res/tree.css">
+  <link rel="stylesheet" href="../res/sibling.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <title>Nori Bridge</title>
+</head>
+<body id="site-body" onload="sLoaded()">
+    <script>
+        // Restore the TOC panel state before first paint (default: collapsed).
+        try { if (localStorage.getItem("bento-toc") == "open") document.body.classList.add("toc-open"); } catch (e) { }
+    </script>
+    <header id="site-header">
+        <div id="header-logo"><img src="../img/white-logo.png" width="103" height="34" /></div>
+        <div><p>FRobot based on NoriBridge</p></div>
+    </header>
+    <div id="site-main">
+        <nav id="site-nav">
+            <div class="treesite">
+ <ul>
+  <li><button class="tree blank"></button><a href="../Index.html">FRobot Design Manual</a></li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../FRobot/Index.html">FRobot</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../FRobot/UserInterface.html">User Interface</a></li>
+    <li><button class="tree blank"></button><a href="../FRobot/FirstSolution.html">Your First Solution</a></li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Settings/Index.html">Settings</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/GripperAndTcp.html">Gripper and TCP</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Frames.html">Frames</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellElements.html">Cell Elements</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/Obstacles.html">Obstacles</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/DisplayAndJog.html">Display and Jog</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/ApplicationSettings.html">Application Settings</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Settings/CellConfiguration.html">Cell Configuration</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Database/Index.html">Database</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Robots.html">Robots</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Database/Grippers.html">Grippers</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/Solution/Index.html">Solution</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Workflow.html">Workflow</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/BendNavigator.html">Bend navigator</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Recompute.html">Recompute</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Waypoints.html">Waypoints</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/Solution/Pickup.html">Pickup</a></li>
+     </ul>
+    </li>
+    <li>
+     <button class="tree closed"></button>
+     <a href="../FRobot/NcCode/Index.html">NC Code</a>
+     <ul class="hide">
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/GenerateNC.html">Generate NC code</a></li>
+      <li><button class="tree blank"></button><a href="../FRobot/NcCode/RbcFormat.html">RBC format</a></li>
+     </ul>
+    </li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../PathPlanning/Index.html">Path Planning</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../PathPlanning/Concepts.html">Concepts</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesOnly.html">Rules only</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RrtFallback.html">RRT fallback</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/RulesGuidedRrt.html">Rules-guided RRT</a></li>
+    <li><button class="tree blank"></button><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree open"></button>
+   <a class="active" href="Index.html">Nori Bridge</a>
+   <ul>
+    <li><button class="tree blank"></button><a href="BendPlans.html">Bend plans from Flux</a></li>
+    <li><button class="tree blank"></button><a href="PanelBender.html">Panel bender</a></li>
+    <li><button class="tree blank"></button><a href="PressBrake.html">Press brake</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../RightAngle/Index.html">RightAngle</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../RightAngle/RobotMode.html">Robot mode</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/Signals.html">Signals</a></li>
+    <li><button class="tree blank"></button><a href="../RightAngle/SynchronousBending.html">Synchronous bending</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../Practice/Index.html">Practical application</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../Practice/Basics.html">Robot basics</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/RobotFrames.html">Tool and user frames</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/BestPractices.html">Best practices</a></li>
+    <li><button class="tree blank"></button><a href="../Practice/Operation.html">Operation</a></li>
+   </ul>
+  </li>
+  <li>
+   <button class="tree closed"></button>
+   <a href="../CodeBase/Index.html">Code base</a>
+   <ul class="hide">
+    <li><button class="tree blank"></button><a href="../CodeBase/AppStructure.html">Application structure</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/Nori.html">Nori as a basis</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/RobotImplementation.html">Implementation of a robot</a></li>
+    <li><button class="tree blank"></button><a href="../CodeBase/PickupAndMeasure.html">Pickup, measure and collision</a></li>
+   </ul>
+  </li>
+ </ul>
+</div>
+
+        </nav>
+        <div id="site-nav-right">
+            <nav id="site-crumb">
+ <div>
+  <button>
+   <img src="../res/home.png">
+  </button>
+ </div>
+ <div>
+  <a href="Index.html">Nori Bridge</a>
+ </div>
+</nav>
+
+            <div id="site-crumb-below">
+                <div id="site-toc-left">
+                    <article id="article">
+                        <h1>Nori Bridge</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <strong>Nori Bridge</strong> is the foundation of an ecosystem of TRUMPF Metamation applications. Product teams and partners
+use it to build their own specialist applications, for robotics, welding, tube processing and other 3D work. They
+don&#8217;t have to push every feature through the TRUMPF Flux code. FRobot is such an application: an example that can be
+customized to the task.</p>
+</div>
+<div class="paragraph">
+<p>This chapter first explains the idea and the layers of the ecosystem. Then it shows how FRobot uses the Nori
+Bridge today:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="BendPlans.html">Bend plans from Flux</a> - how FRobot gets TRUMPF Flux&#8217;s bend plan for a bending machine: the bridge,
+the plans kept, a part saved in TRUMPF Flux opened as a whole solution, the plan stamp, exit codes and what happens
+without a plan.</p>
+</li>
+<li>
+<p><a href="PanelBender.html">Panel bender</a> - the plan for a TruBend Center: load, fold, unload, and the next part during the
+fold (flowchart 1).</p>
+</li>
+<li>
+<p><a href="PressBrake.html">Press brake</a> - the plan for a TruBend B42 press brake, bend by bend: the place along the die, the
+gripper, the grips and the ways out (flowchart 2).</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/ecosystem.png" alt="Oseon" width="ERP or cloud applications on top; Praxis and Flux on the left; the customized application on Nori Bridge" height="Nori and Spatial on the right">
+</div>
+<div class="title">Figure 1. A customized application in the TRUMPF Flux ecosystem</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_layers">The layers</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The picture above shows the layers from top to bottom and from left to right.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Oseon, ERP or cloud applications</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The customer&#8217;s planning and business systems. <strong>Praxeon</strong> connects them to
+Praxis.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Praxis</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The database module, for professional data security. Specialist applications reach it through the
+<strong>Praxis API</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>TRUMPF Flux</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20 years of TRUMPF technology. It stays the base application of every TRUMPF customer: data
+management, backup and the technology functions. Customers trust it as a professional application. Specialist
+applications reach it through the <strong>Flux API</strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Customized application</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A specialist application such as FRobot, built on the Nori Bridge.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Nori Bridge</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The functional and integration layer, with <strong>FX data exchange</strong>. It holds TRUMPF&#8217;s know-how and is
+the commercial product of the ecosystem.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Nori</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The open-source base: 3D geometry, display and collision checks.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Spatial</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A commercial 3D importer (STEP and other CAD formats), reached through an adapter in the Nori Bridge.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect2">
+<h3 id="_nori_the_open_3d_core">Nori: the open 3D core</h3>
+<div class="paragraph">
+<p>Nori is the open-source library at the bottom of the ecosystem. To begin with it provides:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>geometry modelling</strong> for 3D applications;</p>
+</li>
+<li>
+<p><strong>visualization</strong> of the geometry and of what the application needs to show;</p>
+</li>
+<li>
+<p><strong>collision calculations</strong>, including the fast collision checks that robots and other 3D workflows need;</p>
+</li>
+<li>
+<p>a <strong>web visualization</strong> foundation, based on Blazor;</p>
+</li>
+<li>
+<p>basic <strong>data handling</strong> with the <strong>.FX</strong> data format.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Being <strong>open source</strong> is part of the idea. Developers can read the source and see exactly how things are done,
+including how .FX data is handled. .FX should become an open standard, or come with rights beyond the licence and data
+terms, so that many customers and application developers come on board.</p>
+</div>
+<div class="paragraph">
+<p><strong>Nori.Inlay</strong> is planned as a platform-neutral UI framework on top of Nori&#8217;s rendering engine. It does the same job as
+WPF or Windows Forms, but applications built with it look and behave the same on Windows, Linux, Mac and in a
+browser. That makes it a good base for portable applications.</p>
+</div>
+<div class="paragraph">
+<p>See <a href="../CodeBase/Nori.html">Nori as a basis</a> for how FRobot uses Nori today.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_nori_bridge_functions_and_integration">Nori Bridge: functions and integration</h3>
+<div class="paragraph">
+<p>The Nori Bridge builds on Nori. It adds the TRUMPF-specific functions an application needs to work in the Metamation
+ecosystem. It is the <strong>commercial library and product layer</strong>: it holds TRUMPF&#8217;s intellectual property and the
+supported integration logic.</p>
+</div>
+<div class="paragraph">
+<p>TRUMPF Flux keeps its role as the base application for central data management, backup and technology. The Nori Bridge
+does not replace it. It passes on and exchanges the technology information a specialist application needs.</p>
+</div>
+<div class="ulist">
+<div class="title">Base functions</div>
+<ul>
+<li>
+<p>a <strong>.geo reader</strong>;</p>
+</li>
+<li>
+<p>ways to <strong>store, map and exchange laser and bending technology data</strong> for specialist applications (TRUMPF Flux stays the
+base for the core technology functions);</p>
+</li>
+<li>
+<p>an <strong>adapter for the Spatial</strong> import library.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Optional packages</div>
+<ul>
+<li>
+<p>the <strong>TRUMPF Flux bending technology package</strong>;</p>
+</li>
+<li>
+<p>the <strong>TRUMPF Flux laser technology package</strong>;</p>
+</li>
+<li>
+<p><strong>FANUC robot path creation</strong>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The Nori Bridge offers these through <strong>stable interfaces</strong>. It also gives every application one consistent way to
+<strong>check imported data and operations</strong>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_specialist_applications">Specialist applications</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A specialist application uses the Nori Bridge for its own workflow and keeps its own code. For example, a robot
+application can:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>load a TRUMPF Flux .FX file,</p>
+</li>
+<li>
+<p>apply its robot strategy,</p>
+</li>
+<li>
+<p>use the fast collision checks,</p>
+</li>
+<li>
+<p>adjust the bend sequence or the tools when the workflow needs it,</p>
+</li>
+<li>
+<p>write the result back for TRUMPF Flux to read.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_frobot_on_the_nori_bridge">FRobot on the Nori Bridge</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRobot is the first such application: robotic pick-and-place and bending-cell loading. It shows each layer at work:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Layer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What FRobot uses</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Read more</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Nori</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the 3D scene, rendering, the robot&#8217;s kinematics, the oriented-box collision checks used by every path
+planner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../CodeBase/Nori.html">Nori as a basis</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>.geo reader, .FX</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">opening a flat part as DXF or GEO; a part saved in TRUMPF Flux (<code>.fx</code>) opens as a whole solution, in a
+saved cell with the machine its bend or fold tech is for</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="BendPlans.html">Bend plans from Flux</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Flux bending technology package</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TRUMPF Flux&#8217;s bend plan for a press brake or a panel bender, made by the bridge in a
+separate process</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="BendPlans.html">Bend plans from Flux</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Robot path creation</strong> (the package is named for FANUC)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the pick-and-place and bending cycles and the path planners,
+for every robot folder: the ESTUN ER50B-2700 in its press-brake cell as much as the FANUC robots. The program
+FRobot writes is FANUC&#8217;s (<code>.rbc</code> → RobotPost → <code>.LS</code>), whatever the robot.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../PathPlanning/Index.html">Path planning</a>, <a href="../FRobot/NcCode/Index.html">NC code</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Flux API</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">how TRUMPF Flux&#8217;s ideas map to FRobot&#8217;s code</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../CodeBase/FluxApi.html">How to work with the Flux API</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+In FRobot the bridge program is still called <code>FluxBridge.exe</code> (<code>Tools\FluxBridge</code>). "Flux Bridge" and
+"Nori Bridge" mean the same thing.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+
+                    </article>
+                </div>
+                <div id="site-toc-holder">
+                    <aside id="site-toc">
+ <h3>Contents</h3>
+ <ul>
+  <li level="1">
+   <a href="#_the_layers">The layers</a>
+  </li>
+  <li level="2">
+   <a href="#_nori_the_open_3d_core">Nori: the open 3D core</a>
+  </li>
+  <li level="2">
+   <a href="#_nori_bridge_functions_and_integration">Nori Bridge: functions and integration</a>
+  </li>
+  <li level="1">
+   <a href="#_specialist_applications">Specialist applications</a>
+  </li>
+  <li level="1">
+   <a href="#_frobot_on_the_nori_bridge">FRobot on the Nori Bridge</a>
+  </li>
+ </ul>
+</aside>
+
+                    <button id="toc-toggle" type="button" onclick="sTocToggle()" title="Show contents" aria-controls="site-toc" aria-expanded="false"><i class="fa fa-angle-double-left"></i></button>
+                </div>
+            </div>
+            <nav class="pagination">
+ <span class="prev"><a href="../PathPlanning/PressBrakePlanning.html">At a press brake</a></span>
+ <span class="next"><a href="BendPlans.html">Bend plans from Flux</a></span>
+</nav>
+
+        </div>
+        <div id="searchbox">
+          <input id="searchinput" type="search" placeholder="Search... (Key: F)" autocomplete="false" size="30" />
+          <ul id="results"></ul>
+        </div>
+    </div>
+    <footer id="site-footer">
+        <div class="left">
+            <p>&nbsp;&nbsp;Copyright &copy; 2026 TRUMPF Metamation. All rights reserved.</p>
+        </div>
+        <div class="middle"></div>
+        <div class="right">
+            <p>Compiled by Bento</p>
+            <img src="../res/bento.png" />
+        </div>
+    </footer>
+    <script>
+        // The baseLevel is used to assign the search result pages.
+        var baseLevel = "../res".replace("res", "");
+    </script>
+    <script src="https://unpkg.com/lunr/lunr.js"></script>
+    <script src="../res/index.js"></script>
+    <script src="../res/files.js"></script>
+    <script src="../res/site.js"></script>
+
+    
+</body>
+</html>
